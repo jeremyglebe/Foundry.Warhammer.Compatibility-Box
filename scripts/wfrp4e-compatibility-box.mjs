@@ -1059,29 +1059,29 @@ function Ln(e) {
 		xn = -1, P.length = 0, Nn(e), En = null, (P.length || Sn.length) && Ln(e);
 	}
 }
-var Rn = null, zn = null;
-function Bn(e) {
-	let t = Rn;
-	return Rn = e, zn = e && e.type.__scopeId || null, t;
+var F = null, Rn = null;
+function zn(e) {
+	let t = F;
+	return F = e, Rn = e && e.type.__scopeId || null, t;
 }
-function Vn(e, t = Rn, n) {
+function Bn(e, t = F, n) {
 	if (!t || e._n) return e;
 	let r = (...n) => {
-		r._d && ea(-1);
-		let i = Bn(t), a = Zi.length, o;
+		r._d && $i(-1);
+		let i = zn(t), a = Xi.length, o;
 		try {
 			o = e(...n);
 		} finally {
-			for (let e = Zi.length; e > a; e--) Qi();
-			Bn(i), r._d && ea(1);
+			for (let e = Xi.length; e > a; e--) Zi();
+			zn(i), r._d && $i(1);
 		}
 		return o;
 	};
 	return r._n = !0, r._c = !0, r._d = !0, r;
 }
-function Hn(e, t) {
-	if (Rn === null) return e;
-	let n = Ia(Rn), r = e.dirs ||= [];
+function Vn(e, t) {
+	if (F === null) return e;
+	let n = Fa(F), r = e.dirs ||= [];
 	for (let e = 0; e < t.length; e++) {
 		let [i, o, s, c = a] = t[e];
 		i && (y(i) && (i = {
@@ -1098,7 +1098,7 @@ function Hn(e, t) {
 	}
 	return e;
 }
-function Un(e, t, n, r) {
+function Hn(e, t, n, r) {
 	let i = e;
 	if (r === "beforeMount") e._mount = e;
 	else if (r === "beforeUpdate") {
@@ -1121,58 +1121,58 @@ function Un(e, t, n, r) {
 		]), et());
 	}
 }
-function Wn(e, t) {
-	if (H) {
-		let n = H.provides, r = H.parent && H.parent.provides;
-		r === n && (n = H.provides = Object.create(r)), n[e] = t;
+function Un(e, t) {
+	if (U) {
+		let n = U.provides, r = U.parent && U.parent.provides;
+		r === n && (n = U.provides = Object.create(r)), n[e] = t;
 	}
 }
-function Gn(e, t, n = !1) {
-	let r = Sa();
-	if (r || ti) {
-		let i = ti ? ti._context.provides : r ? r.parent == null || r.ce ? r.vnode.appContext && r.vnode.appContext.provides : r.parent.provides : void 0;
+function Wn(e, t, n = !1) {
+	let r = xa();
+	if (r || ei) {
+		let i = ei ? ei._context.provides : r ? r.parent == null || r.ce ? r.vnode.appContext && r.vnode.appContext.provides : r.parent.provides : void 0;
 		if (i && e in i) return i[e];
 		if (arguments.length > 1) return n && y(t) ? t.call(r && r.proxy) : t;
 	}
 }
-var Kn = /* @__PURE__ */ Symbol.for("v-scx"), qn = () => Gn(Kn);
-function Jn(e, t) {
-	return Xn(e, null, { flush: "sync" });
+var Gn = /* @__PURE__ */ Symbol.for("v-scx"), Kn = () => Wn(Gn);
+function qn(e, t) {
+	return Yn(e, null, { flush: "sync" });
 }
-function Yn(e, t, n) {
-	return Xn(e, t, n);
+function Jn(e, t, n) {
+	return Yn(e, t, n);
 }
-function Xn(e, t, n = a) {
+function Yn(e, t, n = a) {
 	let { immediate: r, deep: i, flush: o, once: c } = n, l = d({}, n), u = t && r || !t && o !== "post", f;
-	if (Oa) {
+	if (Da) {
 		if (o === "sync") {
-			let e = qn();
+			let e = Kn();
 			f = e.__watcherHandles ||= [];
 		} else if (!u) {
 			let e = () => {};
 			return e.stop = s, e.resume = s, e.pause = s, e;
 		}
 	}
-	let p = H;
+	let p = U;
 	l.call = (e, t, n) => vn(e, p, t, n);
 	let m = !1;
 	o === "post" ? l.scheduler = (e) => {
-		e.i = p, I(e, p && p.suspense);
+		e.i = p, L(e, p && p.suspense);
 	} : o !== "sync" && (m = !0, l.scheduler = (e, t) => {
 		t ? e() : kn(e);
 	}), l.augmentJob = (e) => {
 		t && (e.flags |= 4), m && (e.flags |= 2, p && (e.id = p.uid, e.i = p));
 	};
 	let h = hn(e, t, l);
-	return Oa && (f ? f.push(h) : u && h()), h;
+	return Da && (f ? f.push(h) : u && h()), h;
 }
-function Zn(e, t, n) {
-	let r = this.proxy, i = b(e) ? e.includes(".") ? Qn(r, e) : () => r[e] : e.bind(r, r), a;
+function Xn(e, t, n) {
+	let r = this.proxy, i = b(e) ? e.includes(".") ? Zn(r, e) : () => r[e] : e.bind(r, r), a;
 	y(t) ? a = t : (a = t.handler, n = t);
-	let o = Ta(this), s = Xn(i, a.bind(r), n);
+	let o = wa(this), s = Yn(i, a.bind(r), n);
 	return o(), s;
 }
-function Qn(e, t) {
+function Zn(e, t) {
 	let n = t.split(".");
 	return () => {
 		let t = e;
@@ -1180,19 +1180,19 @@ function Qn(e, t) {
 		return t;
 	};
 }
-var $n = /* @__PURE__ */ Symbol("_vte"), er = (e) => e.__isTeleport, tr = /* @__PURE__ */ Symbol("_leaveCb");
-function nr(e) {
+var Qn = /* @__PURE__ */ Symbol("_vte"), $n = (e) => e.__isTeleport, er = /* @__PURE__ */ Symbol("_leaveCb");
+function tr(e) {
 	let t = e[0];
 	if (e.length > 1) {
-		for (let n of e) if (n.type !== Yi) {
+		for (let n of e) if (n.type !== Ji) {
 			t = n;
 			break;
 		}
 	}
 	return t;
 }
-function rr(e) {
-	if (!pr(e)) return er(e.type) && e.children ? nr(e.children) : e;
+function nr(e) {
+	if (!fr(e)) return $n(e.type) && e.children ? tr(e.children) : e;
 	if (e.component) return e.component.subTree;
 	let { shapeFlag: t, children: n } = e;
 	if (n) {
@@ -1200,58 +1200,58 @@ function rr(e) {
 		if (t & 32 && y(n.default)) return n.default();
 	}
 }
-function ir(e, t) {
+function rr(e, t) {
 	if (e.shapeFlag & 6 && e.component) {
 		e.transition = t;
 		let n = e.component.subTree;
-		ir(er(n.type) && rr(n) || n, t);
+		rr($n(n.type) && nr(n) || n, t);
 	} else if (e.shapeFlag & 128) {
 		let n = e.suspense;
 		if (n) {
 			let e = n.isHydrating ? n.pendingBranch : n.activeBranch;
-			e && ir(e, t.clone(e));
+			e && rr(e, t.clone(e));
 		} else e.ssContent.transition = t.clone(e.ssContent), e.ssFallback.transition = t.clone(e.ssFallback);
-	} else if (e.transition = t, e.type === L && h(e.children)) {
-		let n = li(e.children, !1);
-		n && ir(n, t);
+	} else if (e.transition = t, e.type === R && h(e.children)) {
+		let n = ci(e.children, !1);
+		n && rr(n, t);
 	}
 }
-function ar(e) {
-	if (e.component) return ar(e.component.subTree);
-	if (e.type === L) {
-		let t = h(e.children) && li(e.children, !1);
-		return t ? ar(t) : void 0;
+function ir(e) {
+	if (e.component) return ir(e.component.subTree);
+	if (e.type === R) {
+		let t = h(e.children) && ci(e.children, !1);
+		return t ? ir(t) : void 0;
 	}
-	if (e.type !== Yi) return e;
+	if (e.type !== Ji) return e;
 }
 // @__NO_SIDE_EFFECTS__
-function or(e, t) {
+function ar(e, t) {
 	return y(e) ? /* @__PURE__ */ d({ name: e.name }, t, { setup: e }) : e;
 }
-function sr(e) {
+function or(e) {
 	e.ids = [
 		e.ids[0] + e.ids[2]++ + "-",
 		0,
 		0
 	];
 }
-function cr(e, t) {
+function sr(e, t) {
 	let n;
 	return !!((n = Object.getOwnPropertyDescriptor(e, t)) && !n.configurable);
 }
-var lr = /* @__PURE__ */ new WeakMap();
-function ur(e, t, n, r, i = !1) {
+var cr = /* @__PURE__ */ new WeakMap();
+function lr(e, t, n, r, i = !1) {
 	if (h(e)) {
-		e.forEach((e, a) => ur(e, t && (h(t) ? t[a] : t), n, r, i));
+		e.forEach((e, a) => lr(e, t && (h(t) ? t[a] : t), n, r, i));
 		return;
 	}
-	if (fr(r) && !i) {
-		r.shapeFlag & 512 && r.type.__asyncResolved && r.component.subTree.component && ur(e, t, n, r.component.subTree);
+	if (dr(r) && !i) {
+		r.shapeFlag & 512 && r.type.__asyncResolved && r.component.subTree.component && lr(e, t, n, r.component.subTree);
 		return;
 	}
-	let o = r.shapeFlag & 4 ? Ia(r.component) : r.el, s = i ? null : o, { i: l, r: u } = e, d = t && t.r, p = l.refs === a ? l.refs = {} : l.refs, g = l.setupState, _ = /* @__PURE__ */ j(g), v = g === a ? c : (e) => !cr(p, e) && m(_, e), x = (e, t) => !(t && cr(p, t));
+	let o = r.shapeFlag & 4 ? Fa(r.component) : r.el, s = i ? null : o, { i: l, r: u } = e, d = t && t.r, p = l.refs === a ? l.refs = {} : l.refs, g = l.setupState, _ = /* @__PURE__ */ j(g), v = g === a ? c : (e) => !sr(p, e) && m(_, e), x = (e, t) => !(t && sr(p, t));
 	if (d != null && d !== u) {
-		if (dr(t), b(d)) p[d] = null, v(d) && (g[d] = null);
+		if (ur(t), b(d)) p[d] = null, v(d) && (g[d] = null);
 		else if (/* @__PURE__ */ N(d)) {
 			let e = t;
 			x(d, e.k) && (d.value = null), e.k && (p[e.k] = null);
@@ -1275,26 +1275,26 @@ function ur(e, t, n, r, i = !1) {
 			};
 			if (s) {
 				let t = () => {
-					a(), lr.delete(e);
+					a(), cr.delete(e);
 				};
-				t.id = -1, lr.set(e, t), I(t, n);
-			} else dr(e), a();
+				t.id = -1, cr.set(e, t), L(t, n);
+			} else ur(e), a();
 		}
 	}
 }
-function dr(e) {
-	let t = lr.get(e);
-	t && (t.flags |= 8, lr.delete(e));
+function ur(e) {
+	let t = cr.get(e);
+	t && (t.flags |= 8, cr.delete(e));
 }
 he().requestIdleCallback, he().cancelIdleCallback;
-var fr = (e) => !!e.type.__asyncLoader, pr = (e) => e.type.__isKeepAlive;
+var dr = (e) => !!e.type.__asyncLoader, fr = (e) => e.type.__isKeepAlive;
+function pr(e, t) {
+	hr(e, "a", t);
+}
 function mr(e, t) {
-	gr(e, "a", t);
+	hr(e, "da", t);
 }
-function hr(e, t) {
-	gr(e, "da", t);
-}
-function gr(e, t, n = H) {
+function hr(e, t, n = U) {
 	let r = e.__wdc ||= () => {
 		let t = n;
 		for (; t;) {
@@ -1303,33 +1303,33 @@ function gr(e, t, n = H) {
 		}
 		return e();
 	};
-	if (vr(t, r, n), n) {
+	if (_r(t, r, n), n) {
 		let e = n.parent;
-		for (; e && e.parent;) pr(e.parent.vnode) && _r(r, t, n, e), e = e.parent;
+		for (; e && e.parent;) fr(e.parent.vnode) && gr(r, t, n, e), e = e.parent;
 	}
 }
-function _r(e, t, n, r) {
-	let i = vr(t, e, r, !0), a = vr("um", () => f(r[t], i), n);
+function gr(e, t, n, r) {
+	let i = _r(t, e, r, !0), a = _r("um", () => f(r[t], i), n);
 	a.flags = 16;
 }
-function vr(e, t, n = H, r = !1) {
+function _r(e, t, n = U, r = !1) {
 	if (n) {
 		let i = n[e] || (n[e] = []), a = t.__weh ||= (...r) => {
 			$e();
-			let i = Ta(n), a = vn(t, n, e, r);
+			let i = wa(n), a = vn(t, n, e, r);
 			return i(), et(), a;
 		};
 		return r ? i.unshift(a) : i.push(a), a;
 	}
 }
-var yr = (e) => (t, n = H) => {
-	Oa && e !== "sp" || vr(e, (...e) => t(...e), n);
-}, br = yr("bm"), xr = yr("m"), Sr = yr("bu"), Cr = yr("u"), wr = yr("bum"), Tr = yr("um"), Er = yr("sp"), Dr = yr("rtg"), Or = yr("rtc");
-function kr(e, t = H) {
-	vr("ec", e, t);
+var vr = (e) => (t, n = U) => {
+	Da && e !== "sp" || _r(e, (...e) => t(...e), n);
+}, yr = vr("bm"), br = vr("m"), xr = vr("bu"), Sr = vr("u"), Cr = vr("bum"), wr = vr("um"), Tr = vr("sp"), Er = vr("rtg"), Dr = vr("rtc");
+function Or(e, t = U) {
+	_r("ec", e, t);
 }
-var Ar = /* @__PURE__ */ Symbol.for("v-ndc");
-function jr(e, t, n, r) {
+var kr = /* @__PURE__ */ Symbol.for("v-ndc");
+function Ar(e, t, n, r) {
 	let i, a = n && n[r], o = h(e);
 	if (o || b(e)) {
 		let n = o && /* @__PURE__ */ Yt(e), r = !1, s = !1;
@@ -1354,7 +1354,7 @@ function jr(e, t, n, r) {
 	} else i = [];
 	return n && (n[r] = i), i;
 }
-var Mr = (e) => e ? Da(e) ? Ia(e) : Mr(e.parent) : null, Nr = /* @__PURE__ */ d(/* @__PURE__ */ Object.create(null), {
+var jr = (e) => e ? Ea(e) ? Fa(e) : jr(e.parent) : null, Mr = /* @__PURE__ */ d(/* @__PURE__ */ Object.create(null), {
 	$: (e) => e,
 	$el: (e) => e.vnode.el,
 	$data: (e) => e.data,
@@ -1362,17 +1362,17 @@ var Mr = (e) => e ? Da(e) ? Ia(e) : Mr(e.parent) : null, Nr = /* @__PURE__ */ d(
 	$attrs: (e) => e.attrs,
 	$slots: (e) => e.slots,
 	$refs: (e) => e.refs,
-	$parent: (e) => Mr(e.parent),
-	$root: (e) => Mr(e.root),
+	$parent: (e) => jr(e.parent),
+	$root: (e) => jr(e.root),
 	$host: (e) => e.ce,
 	$emit: (e) => e.emit,
-	$options: (e) => Ur(e),
+	$options: (e) => Hr(e),
 	$forceUpdate: (e) => e.f ||= () => {
 		kn(e.update);
 	},
 	$nextTick: (e) => e.n ||= Dn.bind(e.proxy),
-	$watch: (e) => Zn.bind(e)
-}), Pr = (e, t) => e !== a && !e.__isScriptSetup && m(e, t), Fr = {
+	$watch: (e) => Xn.bind(e)
+}), Nr = (e, t) => e !== a && !e.__isScriptSetup && m(e, t), Pr = {
 	get({ _: e }, t) {
 		if (t === "__v_skip") return !0;
 		let { ctx: n, setupState: r, data: i, props: o, accessCache: s, type: c, appContext: l } = e;
@@ -1384,13 +1384,13 @@ var Mr = (e) => e ? Da(e) ? Ia(e) : Mr(e.parent) : null, Nr = /* @__PURE__ */ d(
 				case 4: return n[t];
 				case 3: return o[t];
 			}
-			else if (Pr(r, t)) return s[t] = 1, r[t];
+			else if (Nr(r, t)) return s[t] = 1, r[t];
 			else if (i !== a && m(i, t)) return s[t] = 2, i[t];
 			else if (m(o, t)) return s[t] = 3, o[t];
 			else if (n !== a && m(n, t)) return s[t] = 4, n[t];
-			else Rr && (s[t] = 0);
+			else Lr && (s[t] = 0);
 		}
-		let u = Nr[t], d, f;
+		let u = Mr[t], d, f;
 		if (u) return t === "$attrs" && k(e.attrs, "get", ""), u(e);
 		if ((d = c.__cssModules) && (d = d[t])) return d;
 		if (n !== a && m(n, t)) return s[t] = 4, n[t];
@@ -1398,28 +1398,28 @@ var Mr = (e) => e ? Da(e) ? Ia(e) : Mr(e.parent) : null, Nr = /* @__PURE__ */ d(
 	},
 	set({ _: e }, t, n) {
 		let { data: r, setupState: i, ctx: o } = e;
-		return Pr(i, t) ? (i[t] = n, !0) : r !== a && m(r, t) ? (r[t] = n, !0) : m(e.props, t) || t[0] === "$" && t.slice(1) in e ? !1 : (o[t] = n, !0);
+		return Nr(i, t) ? (i[t] = n, !0) : r !== a && m(r, t) ? (r[t] = n, !0) : m(e.props, t) || t[0] === "$" && t.slice(1) in e ? !1 : (o[t] = n, !0);
 	},
 	has({ _: { data: e, setupState: t, accessCache: n, ctx: r, appContext: i, props: o, type: s } }, c) {
 		let l;
-		return !!(n[c] || e !== a && c[0] !== "$" && m(e, c) || Pr(t, c) || m(o, c) || m(r, c) || m(Nr, c) || m(i.config.globalProperties, c) || (l = s.__cssModules) && l[c]);
+		return !!(n[c] || e !== a && c[0] !== "$" && m(e, c) || Nr(t, c) || m(o, c) || m(r, c) || m(Mr, c) || m(i.config.globalProperties, c) || (l = s.__cssModules) && l[c]);
 	},
 	defineProperty(e, t, n) {
 		return n.get == null ? m(n, "value") && this.set(e, t, n.value, null) : e._.accessCache[t] = 0, Reflect.defineProperty(e, t, n);
 	}
 };
-function Ir(e) {
+function Fr(e) {
 	return h(e) ? e.reduce((e, t) => (e[t] = null, e), {}) : e;
 }
-function Lr(e, t) {
-	return !e || !t ? e || t : h(e) && h(t) ? e.concat(t) : d({}, Ir(e), Ir(t));
+function Ir(e, t) {
+	return !e || !t ? e || t : h(e) && h(t) ? e.concat(t) : d({}, Fr(e), Fr(t));
 }
-var Rr = !0;
-function zr(e) {
-	let t = Ur(e), n = e.proxy, r = e.ctx;
-	Rr = !1, t.beforeCreate && Vr(t.beforeCreate, e, "bc");
+var Lr = !0;
+function Rr(e) {
+	let t = Hr(e), n = e.proxy, r = e.ctx;
+	Lr = !1, t.beforeCreate && Br(t.beforeCreate, e, "bc");
 	let { data: i, computed: a, methods: o, watch: c, provide: l, inject: u, created: d, beforeMount: f, mounted: p, beforeUpdate: m, updated: g, activated: _, deactivated: v, beforeDestroy: b, beforeUnmount: x, destroyed: C, unmounted: ee, render: te, renderTracked: ne, renderTriggered: re, errorCaptured: ie, serverPrefetch: ae, expose: oe, inheritAttrs: se, components: w, directives: ce, filters: le } = t;
-	if (u && Br(u, r, null), o) for (let e in o) {
+	if (u && zr(u, r, null), o) for (let e in o) {
 		let t = o[e];
 		y(t) && (r[e] = t.bind(n));
 	}
@@ -1427,8 +1427,8 @@ function zr(e) {
 		let t = i.call(n, n);
 		S(t) && (e.data = /* @__PURE__ */ Gt(t));
 	}
-	if (Rr = !0, a) for (let e in a) {
-		let t = a[e], i = Ra({
+	if (Lr = !0, a) for (let e in a) {
+		let t = a[e], i = La({
 			get: y(t) ? t.bind(n, n) : y(t.get) ? t.get.bind(n, n) : s,
 			set: !y(t) && y(t.set) ? t.set.bind(n) : s
 		});
@@ -1439,18 +1439,18 @@ function zr(e) {
 			set: (e) => i.value = e
 		});
 	}
-	if (c) for (let e in c) Hr(c[e], r, n, e);
+	if (c) for (let e in c) Vr(c[e], r, n, e);
 	if (l) {
 		let e = y(l) ? l.call(n) : l;
 		Reflect.ownKeys(e).forEach((t) => {
-			Wn(t, e[t]);
+			Un(t, e[t]);
 		});
 	}
-	d && Vr(d, e, "c");
+	d && Br(d, e, "c");
 	function T(e, t) {
 		h(t) ? t.forEach((t) => e(t.bind(n))) : t && e(t.bind(n));
 	}
-	if (T(br, f), T(xr, p), T(Sr, m), T(Cr, g), T(mr, _), T(hr, v), T(kr, ie), T(Or, ne), T(Dr, re), T(wr, x), T(Tr, ee), T(Er, ae), h(oe)) {
+	if (T(yr, f), T(br, p), T(xr, m), T(Sr, g), T(pr, _), T(mr, v), T(Or, ie), T(Dr, ne), T(Er, re), T(Cr, x), T(wr, ee), T(Tr, ae), h(oe)) {
 		if (oe.length) {
 			let t = e.exposed ||= {};
 			oe.forEach((e) => {
@@ -1462,13 +1462,13 @@ function zr(e) {
 			});
 		} else e.exposed ||= {};
 	}
-	te && e.render === s && (e.render = te), se != null && (e.inheritAttrs = se), w && (e.components = w), ce && (e.directives = ce), ae && sr(e);
+	te && e.render === s && (e.render = te), se != null && (e.inheritAttrs = se), w && (e.components = w), ce && (e.directives = ce), ae && or(e);
 }
-function Br(e, t, n = s) {
-	h(e) && (e = Jr(e));
+function zr(e, t, n = s) {
+	h(e) && (e = qr(e));
 	for (let n in e) {
 		let r = e[n], i;
-		i = S(r) ? "default" in r ? Gn(r.from || n, r.default, !0) : Gn(r.from || n) : Gn(r), /* @__PURE__ */ N(i) ? Object.defineProperty(t, n, {
+		i = S(r) ? "default" in r ? Wn(r.from || n, r.default, !0) : Wn(r.from || n) : Wn(r), /* @__PURE__ */ N(i) ? Object.defineProperty(t, n, {
 			enumerable: !0,
 			configurable: !0,
 			get: () => i.value,
@@ -1476,71 +1476,71 @@ function Br(e, t, n = s) {
 		}) : t[n] = i;
 	}
 }
-function Vr(e, t, n) {
+function Br(e, t, n) {
 	vn(h(e) ? e.map((e) => e.bind(t.proxy)) : e.bind(t.proxy), t, n);
 }
-function Hr(e, t, n, r) {
-	let i = r.includes(".") ? Qn(n, r) : () => n[r];
+function Vr(e, t, n, r) {
+	let i = r.includes(".") ? Zn(n, r) : () => n[r];
 	if (b(e)) {
 		let n = t[e];
-		y(n) && Yn(i, n);
-	} else if (y(e)) Yn(i, e.bind(n));
+		y(n) && Jn(i, n);
+	} else if (y(e)) Jn(i, e.bind(n));
 	else if (S(e)) {
-		if (h(e)) e.forEach((e) => Hr(e, t, n, r));
+		if (h(e)) e.forEach((e) => Vr(e, t, n, r));
 		else {
 			let r = y(e.handler) ? e.handler.bind(n) : t[e.handler];
-			y(r) && Yn(i, r, e);
+			y(r) && Jn(i, r, e);
 		}
 	}
 }
-function Ur(e) {
+function Hr(e) {
 	let t = e.type, { mixins: n, extends: r } = t, { mixins: i, optionsCache: a, config: { optionMergeStrategies: o } } = e.appContext, s = a.get(t), c;
-	return s ? c = s : !i.length && !n && !r ? c = t : (c = {}, i.length && i.forEach((e) => Wr(c, e, o, !0)), Wr(c, t, o)), S(t) && a.set(t, c), c;
+	return s ? c = s : !i.length && !n && !r ? c = t : (c = {}, i.length && i.forEach((e) => Ur(c, e, o, !0)), Ur(c, t, o)), S(t) && a.set(t, c), c;
 }
-function Wr(e, t, n, r = !1) {
+function Ur(e, t, n, r = !1) {
 	let { mixins: i, extends: a } = t;
-	a && Wr(e, a, n, !0), i && i.forEach((t) => Wr(e, t, n, !0));
+	a && Ur(e, a, n, !0), i && i.forEach((t) => Ur(e, t, n, !0));
 	for (let i in t) if (!(r && i === "expose")) {
-		let r = Gr[i] || n && n[i];
+		let r = Wr[i] || n && n[i];
 		e[i] = r ? r(e[i], t[i]) : t[i];
 	}
 	return e;
 }
-var Gr = {
-	data: Kr,
-	props: Xr,
-	emits: Xr,
-	methods: Yr,
-	computed: Yr,
-	beforeCreate: F,
-	created: F,
-	beforeMount: F,
-	mounted: F,
-	beforeUpdate: F,
-	updated: F,
-	beforeDestroy: F,
-	beforeUnmount: F,
-	destroyed: F,
-	unmounted: F,
-	activated: F,
-	deactivated: F,
-	errorCaptured: F,
-	serverPrefetch: F,
-	components: Yr,
-	directives: Yr,
-	watch: Zr,
-	provide: Kr,
-	inject: qr
+var Wr = {
+	data: Gr,
+	props: Yr,
+	emits: Yr,
+	methods: Jr,
+	computed: Jr,
+	beforeCreate: I,
+	created: I,
+	beforeMount: I,
+	mounted: I,
+	beforeUpdate: I,
+	updated: I,
+	beforeDestroy: I,
+	beforeUnmount: I,
+	destroyed: I,
+	unmounted: I,
+	activated: I,
+	deactivated: I,
+	errorCaptured: I,
+	serverPrefetch: I,
+	components: Jr,
+	directives: Jr,
+	watch: Xr,
+	provide: Gr,
+	inject: Kr
 };
-function Kr(e, t) {
+function Gr(e, t) {
 	return t ? e ? function() {
 		return d(y(e) ? e.call(this, this) : e, y(t) ? t.call(this, this) : t);
 	} : t : e;
 }
-function qr(e, t) {
-	return Yr(Jr(e), Jr(t));
+function Kr(e, t) {
+	return Jr(qr(e), qr(t));
 }
-function Jr(e) {
+function qr(e) {
 	if (h(e)) {
 		let t = {};
 		for (let n = 0; n < e.length; n++) t[e[n]] = e[n];
@@ -1548,23 +1548,23 @@ function Jr(e) {
 	}
 	return e;
 }
-function F(e, t) {
+function I(e, t) {
 	return e ? [...new Set([].concat(e, t))] : t;
 }
-function Yr(e, t) {
+function Jr(e, t) {
 	return e ? d(/* @__PURE__ */ Object.create(null), e, t) : t;
 }
-function Xr(e, t) {
-	return e ? h(e) && h(t) ? [.../* @__PURE__ */ new Set([...e, ...t])] : d(/* @__PURE__ */ Object.create(null), Ir(e), Ir(t ?? {})) : t;
+function Yr(e, t) {
+	return e ? h(e) && h(t) ? [.../* @__PURE__ */ new Set([...e, ...t])] : d(/* @__PURE__ */ Object.create(null), Fr(e), Fr(t ?? {})) : t;
 }
-function Zr(e, t) {
+function Xr(e, t) {
 	if (!e) return t;
 	if (!t) return e;
 	let n = d(/* @__PURE__ */ Object.create(null), e);
-	for (let r in t) n[r] = F(e[r], t[r]);
+	for (let r in t) n[r] = I(e[r], t[r]);
 	return n;
 }
-function Qr() {
+function Zr() {
 	return {
 		app: null,
 		config: {
@@ -1585,18 +1585,18 @@ function Qr() {
 		emitsCache: /* @__PURE__ */ new WeakMap()
 	};
 }
-var $r = 0;
-function ei(e, t) {
+var Qr = 0;
+function $r(e, t) {
 	return function(n, r = null) {
 		y(n) || (n = d({}, n)), r != null && !S(r) && (r = null);
-		let i = Qr(), a = /* @__PURE__ */ new WeakSet(), o = [], s = !1, c = i.app = {
-			_uid: $r++,
+		let i = Zr(), a = /* @__PURE__ */ new WeakSet(), o = [], s = !1, c = i.app = {
+			_uid: Qr++,
 			_component: n,
 			_props: r,
 			_container: null,
 			_context: i,
 			_instance: null,
-			version: za,
+			version: Ra,
 			get config() {
 				return i.config;
 			},
@@ -1615,8 +1615,8 @@ function ei(e, t) {
 			},
 			mount(a, o, l) {
 				if (!s) {
-					let u = c._ceVNode || sa(n, r);
-					return u.appContext = i, l === !0 ? l = "svg" : l === !1 && (l = void 0), o && t ? t(u, a) : e(u, a, l), s = !0, c._container = a, a.__vue_app__ = c, Ia(u.component);
+					let u = c._ceVNode || oa(n, r);
+					return u.appContext = i, l === !0 ? l = "svg" : l === !1 && (l = void 0), o && t ? t(u, a) : e(u, a, l), s = !0, c._container = a, a.__vue_app__ = c, Fa(u.component);
 				}
 			},
 			onUnmount(e) {
@@ -1629,23 +1629,23 @@ function ei(e, t) {
 				return i.provides[e] = t, c;
 			},
 			runWithContext(e) {
-				let t = ti;
-				ti = c;
+				let t = ei;
+				ei = c;
 				try {
 					return e();
 				} finally {
-					ti = t;
+					ei = t;
 				}
 			}
 		};
 		return c;
 	};
 }
-var ti = null;
-function ni(e, t, n = a) {
-	let r = Sa(), i = w(t), o = le(t), s = ri(e, i), c = cn((s, c) => {
+var ei = null;
+function ti(e, t, n = a) {
+	let r = xa(), i = w(t), o = le(t), s = ni(e, i), c = cn((s, c) => {
 		let l, u = a, d;
-		return Jn(() => {
+		return qn(() => {
 			let t = e[i];
 			E(l, t) && (l = t, c());
 		}), {
@@ -1670,10 +1670,10 @@ function ni(e, t, n = a) {
 		} };
 	}, c;
 }
-var ri = (e, t) => t === "modelValue" || t === "model-value" ? e.modelModifiers : e[`${t}Modifiers`] || e[`${w(t)}Modifiers`] || e[`${le(t)}Modifiers`];
-function ii(e, t, ...n) {
+var ni = (e, t) => t === "modelValue" || t === "model-value" ? e.modelModifiers : e[`${t}Modifiers`] || e[`${w(t)}Modifiers`] || e[`${le(t)}Modifiers`];
+function ri(e, t, ...n) {
 	if (e.isUnmounted) return;
-	let r = e.vnode.props || a, i = n, o = t.startsWith("update:"), s = o && ri(r, t.slice(7));
+	let r = e.vnode.props || a, i = n, o = t.startsWith("update:"), s = o && ni(r, t.slice(7));
 	s && (s.trim && (i = n.map((e) => b(e) ? e.trim() : e)), s.number && (i = i.map(pe)));
 	let c, l = r[c = ue(t)] || r[c = ue(w(t))];
 	!l && o && (l = r[c = ue(le(t))]), l && vn(l, e, 6, i);
@@ -1684,53 +1684,53 @@ function ii(e, t, ...n) {
 		e.emitted[c] = !0, vn(u, e, 6, i);
 	}
 }
-var ai = /* @__PURE__ */ new WeakMap();
-function oi(e, t, n = !1) {
-	let r = n ? ai : t.emitsCache, i = r.get(e);
+var ii = /* @__PURE__ */ new WeakMap();
+function ai(e, t, n = !1) {
+	let r = n ? ii : t.emitsCache, i = r.get(e);
 	if (i !== void 0) return i;
 	let a = e.emits, o = {}, s = !1;
 	if (!y(e)) {
 		let r = (e) => {
-			let n = oi(e, t, !0);
+			let n = ai(e, t, !0);
 			n && (s = !0, d(o, n));
 		};
 		!n && t.mixins.length && t.mixins.forEach(r), e.extends && r(e.extends), e.mixins && e.mixins.forEach(r);
 	}
 	return !a && !s ? (S(e) && r.set(e, null), null) : (h(a) ? a.forEach((e) => o[e] = null) : d(o, a), S(e) && r.set(e, o), o);
 }
-function si(e, t) {
+function oi(e, t) {
 	return !e || !l(t) ? !1 : (t = t.slice(2), t = t === "Once" ? t : t.replace(/Once$/, ""), m(e, t[0].toLowerCase() + t.slice(1)) || m(e, le(t)) || m(e, t));
 }
-function ci(e) {
-	let { type: t, vnode: n, proxy: r, withProxy: i, propsOptions: [a], slots: o, attrs: s, emit: c, render: l, renderCache: d, props: f, data: p, setupState: m, ctx: h, inheritAttrs: g } = e, _ = Bn(e), v, y;
+function si(e) {
+	let { type: t, vnode: n, proxy: r, withProxy: i, propsOptions: [a], slots: o, attrs: s, emit: c, render: l, renderCache: d, props: f, data: p, setupState: m, ctx: h, inheritAttrs: g } = e, _ = zn(e), v, y;
 	try {
 		if (n.shapeFlag & 4) {
 			let e = i || r, t = e;
-			v = pa(l.call(t, e, d, f, m, p, h)), y = s;
+			v = fa(l.call(t, e, d, f, m, p, h)), y = s;
 		} else {
 			let e = t;
-			v = pa(e.length > 1 ? e(f, {
+			v = fa(e.length > 1 ? e(f, {
 				attrs: s,
 				slots: o,
 				emit: c
-			}) : e(f, null)), y = t.props ? s : di(s);
+			}) : e(f, null)), y = t.props ? s : li(s);
 		}
 	} catch (t) {
-		Zi.length = 0, yn(t, e, 1), v = sa(Yi);
+		Xi.length = 0, yn(t, e, 1), v = oa(Ji);
 	}
 	let b = v;
 	if (y && g !== !1) {
 		let e = Object.keys(y), { shapeFlag: t } = b;
-		e.length && t & 7 && (a && e.some(u) && (y = fi(y, a)), b = ua(b, y, !1, !0));
+		e.length && t & 7 && (a && e.some(u) && (y = di(y, a)), b = la(b, y, !1, !0));
 	}
-	return n.dirs && (b = ua(b, null, !1, !0), b.dirs = b.dirs ? b.dirs.concat(n.dirs) : n.dirs), n.transition && ir(er(b.type) && rr(b) || b, n.transition), v = b, Bn(_), v;
+	return n.dirs && (b = la(b, null, !1, !0), b.dirs = b.dirs ? b.dirs.concat(n.dirs) : n.dirs), n.transition && rr($n(b.type) && nr(b) || b, n.transition), v = b, zn(_), v;
 }
-function li(e, t = !0) {
+function ci(e, t = !0) {
 	let n;
 	for (let t = 0; t < e.length; t++) {
 		let r = e[t];
-		if (ra(r)) {
-			if (r.type !== Yi || r.children === "v-if") {
+		if (na(r)) {
+			if (r.type !== Ji || r.children === "v-if") {
 				if (n) return;
 				n = r;
 			}
@@ -1738,45 +1738,45 @@ function li(e, t = !0) {
 	}
 	return n;
 }
-var di = (e) => {
+var li = (e) => {
 	let t;
 	for (let n in e) (n === "class" || n === "style" || l(n)) && ((t ||= {})[n] = e[n]);
 	return t;
-}, fi = (e, t) => {
+}, di = (e, t) => {
 	let n = {};
 	for (let r in e) u(r) && r.slice(9) in t || (n[r] = e[r]);
 	return n;
 };
-function pi(e, t, n) {
+function fi(e, t, n) {
 	let { props: r, children: i, component: a } = e, { props: o, children: s, patchFlag: c } = t, l = a.emitsOptions;
 	if (t.dirs || t.transition) return !0;
 	if (n && c >= 0) {
 		if (c & 1024) return !0;
-		if (c & 16) return r ? mi(r, o, l) : !!o;
+		if (c & 16) return r ? pi(r, o, l) : !!o;
 		if (c & 8) {
 			let e = t.dynamicProps;
 			for (let t = 0; t < e.length; t++) {
 				let n = e[t];
-				if (hi(o, r, n) && !si(l, n)) return !0;
+				if (mi(o, r, n) && !oi(l, n)) return !0;
 			}
 		}
-	} else return (i || s) && (!s || !s.$stable) ? !0 : r === o ? !1 : r ? !o || mi(r, o, l) : !!o;
+	} else return (i || s) && (!s || !s.$stable) ? !0 : r === o ? !1 : r ? !o || pi(r, o, l) : !!o;
 	return !1;
 }
-function mi(e, t, n) {
+function pi(e, t, n) {
 	let r = Object.keys(t);
 	if (r.length !== Object.keys(e).length) return !0;
 	for (let i = 0; i < r.length; i++) {
 		let a = r[i];
-		if (!m(e, a) || hi(t, e, a) && !si(n, a)) return !0;
+		if (!m(e, a) || mi(t, e, a) && !oi(n, a)) return !0;
 	}
 	return !1;
 }
-function hi(e, t, n) {
+function mi(e, t, n) {
 	let r = e[n], i = t[n];
 	return n === "style" && S(r) && S(i) ? !Oe(r, i) : r !== i;
 }
-function gi({ vnode: e, parent: t, suspense: n }, r) {
+function hi({ vnode: e, parent: t, suspense: n }, r) {
 	for (; t;) {
 		let n = t.subTree;
 		if (n.suspense && n.suspense.activeBranch === e && (n.suspense.vnode.el = n.el = r, e = n), n === e) (e = t.vnode).el = r, t = t.parent;
@@ -1784,56 +1784,56 @@ function gi({ vnode: e, parent: t, suspense: n }, r) {
 	}
 	n && n.activeBranch === e && (n.vnode.el = r);
 }
-var _i = {}, vi = () => Object.create(_i), yi = (e) => Object.getPrototypeOf(e) === _i;
-function bi(e, t, n, r = !1) {
-	let i = {}, a = vi();
-	e.propsDefaults = /* @__PURE__ */ Object.create(null), Si(e, t, i, a);
+var gi = {}, _i = () => Object.create(gi), vi = (e) => Object.getPrototypeOf(e) === gi;
+function yi(e, t, n, r = !1) {
+	let i = {}, a = _i();
+	e.propsDefaults = /* @__PURE__ */ Object.create(null), xi(e, t, i, a);
 	for (let t in e.propsOptions[0]) t in i || (i[t] = void 0);
 	e.props = n ? r ? i : /* @__PURE__ */ Kt(i) : e.type.props ? i : a, e.attrs = a;
 }
-function xi(e, t, n, r) {
+function bi(e, t, n, r) {
 	let { props: i, attrs: a, vnode: { patchFlag: o } } = e, s = /* @__PURE__ */ j(i), [c] = e.propsOptions, l = !1;
 	if ((r || o > 0) && !(o & 16)) {
 		if (o & 8) {
 			let n = e.vnode.dynamicProps;
 			for (let r = 0; r < n.length; r++) {
 				let o = n[r];
-				if (si(e.emitsOptions, o)) continue;
+				if (oi(e.emitsOptions, o)) continue;
 				let u = t[o];
 				if (c) {
 					if (m(a, o)) u !== a[o] && (a[o] = u, l = !0);
 					else {
 						let t = w(o);
-						i[t] = Ci(c, s, t, u, e, !1);
+						i[t] = Si(c, s, t, u, e, !1);
 					}
 				} else u !== a[o] && (a[o] = u, l = !0);
 			}
 		}
 	} else {
-		Si(e, t, i, a) && (l = !0);
+		xi(e, t, i, a) && (l = !0);
 		let r;
-		for (let a in s) t && (m(t, a) || (r = le(a)) !== a && m(t, r)) || (c ? n && (n[a] !== void 0 || n[r] !== void 0) && (i[a] = Ci(c, s, a, void 0, e, !0)) : delete i[a]);
+		for (let a in s) t && (m(t, a) || (r = le(a)) !== a && m(t, r)) || (c ? n && (n[a] !== void 0 || n[r] !== void 0) && (i[a] = Si(c, s, a, void 0, e, !0)) : delete i[a]);
 		if (a !== s) for (let e in a) t && m(t, e) || (delete a[e], l = !0);
 	}
 	l && ut(e.attrs, "set", "");
 }
-function Si(e, t, n, r) {
+function xi(e, t, n, r) {
 	let [i, o] = e.propsOptions, s = !1, c;
 	if (t) for (let a in t) {
 		if (ae(a)) continue;
 		let l = t[a], u;
-		i && m(i, u = w(a)) ? !o || !o.includes(u) ? n[u] = l : (c ||= {})[u] = l : si(e.emitsOptions, a) || a in r && l === r[a] || (r[a] = l, s = !0);
+		i && m(i, u = w(a)) ? !o || !o.includes(u) ? n[u] = l : (c ||= {})[u] = l : oi(e.emitsOptions, a) || a in r && l === r[a] || (r[a] = l, s = !0);
 	}
 	if (o) {
 		let t = /* @__PURE__ */ j(n), r = c || a;
 		for (let a = 0; a < o.length; a++) {
 			let s = o[a];
-			n[s] = Ci(i, t, s, r[s], e, !m(r, s));
+			n[s] = Si(i, t, s, r[s], e, !m(r, s));
 		}
 	}
 	return s;
 }
-function Ci(e, t, n, r, i, a) {
+function Si(e, t, n, r, i, a) {
 	let o = e[n];
 	if (o != null) {
 		let e = m(o, "default");
@@ -1843,7 +1843,7 @@ function Ci(e, t, n, r, i, a) {
 				let { propsDefaults: a } = i;
 				if (n in a) r = a[n];
 				else {
-					let o = Ta(i);
+					let o = wa(i);
 					r = a[n] = e.call(null, t), o();
 				}
 			} else r = e;
@@ -1853,15 +1853,15 @@ function Ci(e, t, n, r, i, a) {
 	}
 	return r;
 }
-var wi = /* @__PURE__ */ new WeakMap();
-function Ti(e, t, n = !1) {
-	let r = n ? wi : t.propsCache, i = r.get(e);
+var Ci = /* @__PURE__ */ new WeakMap();
+function wi(e, t, n = !1) {
+	let r = n ? Ci : t.propsCache, i = r.get(e);
 	if (i) return i;
 	let s = e.props, c = {}, l = [], u = !1;
 	if (!y(e)) {
 		let r = (e) => {
 			u = !0;
-			let [n, r] = Ti(e, t, !0);
+			let [n, r] = wi(e, t, !0);
 			d(c, n), r && l.push(...r);
 		};
 		!n && t.mixins.length && t.mixins.forEach(r), e.extends && r(e.extends), e.mixins && e.mixins.forEach(r);
@@ -1869,11 +1869,11 @@ function Ti(e, t, n = !1) {
 	if (!s && !u) return S(e) && r.set(e, o), o;
 	if (h(s)) for (let e = 0; e < s.length; e++) {
 		let t = w(s[e]);
-		Ei(t) && (c[t] = a);
+		Ti(t) && (c[t] = a);
 	}
 	else if (s) for (let e in s) {
 		let t = w(e);
-		if (Ei(t)) {
+		if (Ti(t)) {
 			let n = s[e], r = c[t] = h(n) || y(n) ? { type: n } : d({}, n), i = r.type, a = !1, o = !0;
 			if (h(i)) for (let e = 0; e < i.length; ++e) {
 				let t = i[e], n = y(t) && t.name;
@@ -1890,69 +1890,69 @@ function Ti(e, t, n = !1) {
 	let f = [c, l];
 	return S(e) && r.set(e, f), f;
 }
-function Ei(e) {
+function Ti(e) {
 	return e[0] !== "$" && !ae(e);
 }
-var Di = (e) => e === "_" || e === "_ctx" || e === "$stable", Oi = (e) => h(e) ? e.map(pa) : [pa(e)], ki = (e, t, n) => {
+var Ei = (e) => e === "_" || e === "_ctx" || e === "$stable", Di = (e) => h(e) ? e.map(fa) : [fa(e)], Oi = (e, t, n) => {
 	if (t._n) return t;
-	let r = Vn((...e) => Oi(t(...e)), n);
+	let r = Bn((...e) => Di(t(...e)), n);
 	return r._c = !1, r;
-}, Ai = (e, t, n) => {
+}, ki = (e, t, n) => {
 	let r = e._ctx;
 	for (let n in e) {
-		if (Di(n)) continue;
+		if (Ei(n)) continue;
 		let i = e[n];
-		if (y(i)) t[n] = ki(n, i, r);
+		if (y(i)) t[n] = Oi(n, i, r);
 		else if (i != null) {
-			let e = Oi(i);
+			let e = Di(i);
 			t[n] = () => e;
 		}
 	}
-}, ji = (e, t) => {
-	let n = Oi(t);
+}, Ai = (e, t) => {
+	let n = Di(t);
 	e.slots.default = () => n;
+}, ji = (e, t, n) => {
+	for (let r in t) (n || !Ei(r)) && (e[r] = t[r]);
 }, Mi = (e, t, n) => {
-	for (let r in t) (n || !Di(r)) && (e[r] = t[r]);
-}, Ni = (e, t, n) => {
-	let r = e.slots = vi();
+	let r = e.slots = _i();
 	if (e.vnode.shapeFlag & 32) {
 		let e = t._;
-		e ? (Mi(r, t, n), n && fe(r, "_", e, !0)) : Ai(t, r);
-	} else t && ji(e, t);
-}, Pi = (e, t, n) => {
+		e ? (ji(r, t, n), n && fe(r, "_", e, !0)) : ki(t, r);
+	} else t && Ai(e, t);
+}, Ni = (e, t, n) => {
 	let { vnode: r, slots: i } = e, o = !0, s = a;
 	if (r.shapeFlag & 32) {
 		let e = t._;
-		e ? n && e === 1 ? o = !1 : Mi(i, t, n) : (o = !t.$stable, Ai(t, i)), s = t;
-	} else t && (ji(e, t), s = { default: 1 });
-	if (o) for (let e in i) !Di(e) && s[e] == null && delete i[e];
-}, I = qi;
-function Fi(e) {
-	return Ii(e);
+		e ? n && e === 1 ? o = !1 : ji(i, t, n) : (o = !t.$stable, ki(t, i)), s = t;
+	} else t && (Ai(e, t), s = { default: 1 });
+	if (o) for (let e in i) !Ei(e) && s[e] == null && delete i[e];
+}, L = Ki;
+function Pi(e) {
+	return Fi(e);
 }
-function Ii(e, t) {
+function Fi(e, t) {
 	let n = he();
 	n.__VUE__ = !0;
 	let { insert: r, remove: i, patchProp: c, createElement: l, createText: u, createComment: d, setText: f, setElementText: p, parentNode: m, nextSibling: h, setScopeId: g = s, insertStaticContent: _ } = e, v = (e, t, n, r = null, i = null, a = null, s = void 0, c = null, l = !!t.dynamicChildren) => {
 		if (e === t) return;
-		e && !ia(e, t) && (r = Se(e), _e(e, i, a, !0), e = null), t.patchFlag === -2 && (l = !1, t.dynamicChildren = null), t.dynamicChildren && e && e.dynamicChildren && e.dynamicChildren.hasOnce && (t.dynamicChildren === o && (t.dynamicChildren = []), t.dynamicChildren.hasOnce = !0);
+		e && !ra(e, t) && (r = Se(e), _e(e, i, a, !0), e = null), t.patchFlag === -2 && (l = !1, t.dynamicChildren = null), t.dynamicChildren && e && e.dynamicChildren && e.dynamicChildren.hasOnce && (t.dynamicChildren === o && (t.dynamicChildren = []), t.dynamicChildren.hasOnce = !0);
 		let { type: u, ref: d, shapeFlag: f } = t;
 		switch (u) {
-			case Ji:
+			case qi:
 				y(e, t, n, r);
 				break;
-			case Yi:
+			case Ji:
 				b(e, t, n, r);
 				break;
-			case Xi:
+			case Yi:
 				e ?? x(t, n, r, s);
 				break;
-			case L:
+			case R:
 				w(e, t, n, r, i, a, s, c, l);
 				break;
 			default: f & 1 ? ee(e, t, n, r, i, a, s, c, l) : f & 6 ? ce(e, t, n, r, i, a, s, c, l) : (f & 64 || f & 128) && u.process(e, t, n, r, i, a, s, c, l, we);
 		}
-		d != null && i ? ur(d, e && e.ref, a, t || e, !t) : d == null && e && e.ref != null && ur(e.ref, null, a, e, !0);
+		d != null && i ? lr(d, e && e.ref, a, t || e, !t) : d == null && e && e.ref != null && lr(e.ref, null, a, e, !0);
 	}, y = (e, t, n, i) => {
 		if (e == null) r(t.el = u(t.children), n, i);
 		else {
@@ -1983,36 +1983,36 @@ function Ii(e, t) {
 		}
 	}, te = (e, t, n, i, a, o, s, u) => {
 		let d, f, { props: m, shapeFlag: h, transition: g, dirs: _ } = e;
-		if (d = e.el = l(e.type, o, m && m.is, m), h & 8 ? p(d, e.children) : h & 16 && re(e.children, d, null, i, a, Li(e, o), s, u), _ && Un(e, null, i, "created"), ne(d, e, e.scopeId, s, i), m) {
+		if (d = e.el = l(e.type, o, m && m.is, m), h & 8 ? p(d, e.children) : h & 16 && re(e.children, d, null, i, a, Ii(e, o), s, u), _ && Hn(e, null, i, "created"), ne(d, e, e.scopeId, s, i), m) {
 			for (let e in m) e !== "value" && !ae(e) && c(d, e, null, m[e], o, i);
-			"value" in m && c(d, "value", null, m.value, o), (f = m.onVnodeBeforeMount) && _a(f, i, e);
+			"value" in m && c(d, "value", null, m.value, o), (f = m.onVnodeBeforeMount) && ga(f, i, e);
 		}
-		_ && Un(e, null, i, "beforeMount");
-		let v = zi(a, g);
-		v ? g.beforeEnter(d) : g && !g.persisted && (d[Ki] = !0), r(d, t, n), ((f = m && m.onVnodeMounted) || v || _) && I(() => {
+		_ && Hn(e, null, i, "beforeMount");
+		let v = Ri(a, g);
+		v ? g.beforeEnter(d) : g && !g.persisted && (d[Gi] = !0), r(d, t, n), ((f = m && m.onVnodeMounted) || v || _) && L(() => {
 			try {
-				f && _a(f, i, e), v && g.enter(d), _ && Un(e, null, i, "mounted");
+				f && ga(f, i, e), v && g.enter(d), _ && Hn(e, null, i, "mounted");
 			} finally {}
 		}, a);
 	}, ne = (e, t, n, r, i) => {
 		if (n && g(e, n), r) for (let t = 0; t < r.length; t++) g(e, r[t]);
 		if (i) {
 			let n = i.subTree;
-			if (t === n || Gi(n.type) && (n.ssContent === t || n.ssFallback === t)) {
+			if (t === n || Wi(n.type) && (n.ssContent === t || n.ssFallback === t)) {
 				let t = i.vnode;
 				ne(e, t, t.scopeId, t.slotScopeIds, i.parent);
 			}
 		}
 	}, re = (e, t, n, r, i, a, o, s, c = 0) => {
 		for (let l = c; l < e.length; l++) {
-			let c = e[l] = s ? ma(e[l]) : pa(e[l]);
+			let c = e[l] = s ? pa(e[l]) : fa(e[l]);
 			v(null, c, t, n, r, i, a, o, s);
 		}
 	}, ie = (e, t, n, r, i, o, s) => {
 		let l = t.el = e.el, { patchFlag: u, dynamicChildren: d, dirs: f } = t;
 		u |= e.patchFlag & 16;
 		let m = e.props || a, h = t.props || a, g;
-		if (n && Ri(n, !1), (g = h.onVnodeBeforeUpdate) && _a(g, n, t, e), f && Un(t, e, n, "beforeUpdate"), n && Ri(n, !0), d && (!e.dynamicChildren || e.dynamicChildren.length !== d.length) && (u = 0, s = !1, d = null), (m.innerHTML && h.innerHTML == null || m.textContent && h.textContent == null) && p(l, ""), d ? oe(e.dynamicChildren, d, l, n, r, Li(t, i), o) : s || fe(e, t, l, null, n, r, Li(t, i), o, !1), u > 0) {
+		if (n && Li(n, !1), (g = h.onVnodeBeforeUpdate) && ga(g, n, t, e), f && Hn(t, e, n, "beforeUpdate"), n && Li(n, !0), d && (!e.dynamicChildren || e.dynamicChildren.length !== d.length) && (u = 0, s = !1, d = null), (m.innerHTML && h.innerHTML == null || m.textContent && h.textContent == null) && p(l, ""), d ? oe(e.dynamicChildren, d, l, n, r, Ii(t, i), o) : s || fe(e, t, l, null, n, r, Ii(t, i), o, !1), u > 0) {
 			if (u & 16) se(l, m, h, n, i);
 			else if (u & 2 && m.class !== h.class && c(l, "class", null, h.class, i), u & 4 && c(l, "style", m.style, h.style, i), u & 8) {
 				let e = t.dynamicProps;
@@ -2023,12 +2023,12 @@ function Ii(e, t) {
 			}
 			u & 1 && e.children !== t.children && p(l, t.children);
 		} else !s && d == null && se(l, m, h, n, i);
-		((g = h.onVnodeUpdated) || f) && I(() => {
-			g && _a(g, n, t, e), f && Un(t, e, n, "updated");
+		((g = h.onVnodeUpdated) || f) && L(() => {
+			g && ga(g, n, t, e), f && Hn(t, e, n, "updated");
 		}, r);
 	}, oe = (e, t, n, r, i, a, o) => {
 		for (let s = 0; s < t.length; s++) {
-			let c = e[s], l = t[s], u = c.el || Wi(c), d = u && (c.type === L || !ia(c, l) || c.shapeFlag & 198) ? m(u) : n;
+			let c = e[s], l = t[s], u = c.el || Ui(c), d = u && (c.type === R || !ra(c, l) || c.shapeFlag & 198) ? m(u) : n;
 			v(c, l, d, null, r, i, a, o, !0);
 		}
 	}, se = (e, t, n, r, i) => {
@@ -2043,20 +2043,20 @@ function Ii(e, t) {
 		}
 	}, w = (e, t, n, i, a, o, s, c, l) => {
 		let d = t.el = e ? e.el : u(""), f = t.anchor = e ? e.anchor : u(""), { patchFlag: p, dynamicChildren: m, slotScopeIds: h } = t;
-		h && (c = c ? c.concat(h) : h), e == null ? (r(d, n, i), r(f, n, i), re(t.children || [], n, f, a, o, s, c, l)) : p > 0 && p & 64 && m && e.dynamicChildren && e.dynamicChildren.length === m.length ? (oe(e.dynamicChildren, m, n, a, o, s, c), (t.key != null || a && t === a.subTree) && Bi(e, t, !0)) : fe(e, t, n, f, a, o, s, c, l);
+		h && (c = c ? c.concat(h) : h), e == null ? (r(d, n, i), r(f, n, i), re(t.children || [], n, f, a, o, s, c, l)) : p > 0 && p & 64 && m && e.dynamicChildren && e.dynamicChildren.length === m.length ? (oe(e.dynamicChildren, m, n, a, o, s, c), (t.key != null || a && t === a.subTree) && zi(e, t, !0)) : fe(e, t, n, f, a, o, s, c, l);
 	}, ce = (e, t, n, r, i, a, o, s, c) => {
 		t.slotScopeIds = s, e == null ? t.shapeFlag & 512 ? i.ctx.activate(t, n, r, o, c) : le(t, n, r, i, a, o, c) : T(e, t, c);
 	}, le = (e, t, n, r, i, a, o) => {
-		let s = e.component = xa(e, r, i);
-		if (pr(e) && (s.ctx.renderer = we), ka(s, !1, o), s.asyncDep) {
+		let s = e.component = ba(e, r, i);
+		if (fr(e) && (s.ctx.renderer = we), Oa(s, !1, o), s.asyncDep) {
 			if (i && i.registerDep(s, ue, o, a), !e.el) {
-				let r = s.subTree = sa(Yi);
+				let r = s.subTree = oa(Ji);
 				b(null, r, t, n), e.placeholder = r.el;
 			}
 		} else ue(s, e, t, n, i, a, o);
 	}, T = (e, t, n) => {
 		let r = t.component = e.component;
-		if (pi(e, t, n)) {
+		if (fi(e, t, n)) {
 			if (r.asyncDep && !r.asyncResolved) {
 				t.el = e.el, t.placeholder = e.placeholder, E(r, t, n);
 				return;
@@ -2068,49 +2068,49 @@ function Ii(e, t) {
 			if (e.isMounted) {
 				let { next: t, bu: n, u: r, parent: s, vnode: c } = e;
 				{
-					let n = Hi(e);
+					let n = Vi(e);
 					if (n) {
 						t && (t.el = c.el, E(e, t, o)), n.asyncDep.then(() => {
 							let t = () => {
-								e.job.flags & 8 || (i && i.pendingBranch ? I(t, i) : l());
+								e.job.flags & 8 || (i && i.pendingBranch ? L(t, i) : l());
 							};
-							t.flags = 48, I(t, i);
+							t.flags = 48, L(t, i);
 						});
 						return;
 					}
 				}
 				let u = t, d;
-				Ri(e, !1), t ? (t.el = c.el, E(e, t, o)) : t = c, n && de(n), (d = t.props && t.props.onVnodeBeforeUpdate) && _a(d, s, t, c), Ri(e, !0);
-				let f = ci(e), p = e.subTree;
-				e.subTree = f, v(p, f, m(p.el || Wi(p)), Se(p), e, i, a), t.el = f.el, u === null && gi(e, f.el), r && I(r, i), (d = t.props && t.props.onVnodeUpdated) && I(() => _a(d, s, t, c), i);
+				Li(e, !1), t ? (t.el = c.el, E(e, t, o)) : t = c, n && de(n), (d = t.props && t.props.onVnodeBeforeUpdate) && ga(d, s, t, c), Li(e, !0);
+				let f = si(e), p = e.subTree;
+				e.subTree = f, v(p, f, m(p.el || Ui(p)), Se(p), e, i, a), t.el = f.el, u === null && hi(e, f.el), r && L(r, i), (d = t.props && t.props.onVnodeUpdated) && L(() => ga(d, s, t, c), i);
 			} else {
-				let o, { el: s, props: c } = t, { bm: l, m: u, parent: d, root: f, type: p } = e, m = fr(t);
-				if (Ri(e, !1), l && de(l), !m && (o = c && c.onVnodeBeforeMount) && _a(o, d, t), Ri(e, !0), s && Ee) {
+				let o, { el: s, props: c } = t, { bm: l, m: u, parent: d, root: f, type: p } = e, m = dr(t);
+				if (Li(e, !1), l && de(l), !m && (o = c && c.onVnodeBeforeMount) && ga(o, d, t), Li(e, !0), s && Ee) {
 					let t = () => {
-						e.subTree = ci(e), Ee(s, e.subTree, e, i, null);
+						e.subTree = si(e), Ee(s, e.subTree, e, i, null);
 					};
 					m && p.__asyncHydrate ? p.__asyncHydrate(s, e, t) : t();
 				} else {
 					f.ce && f.ce._hasShadowRoot() && f.ce._injectChildStyle(p, e.parent ? e.parent.type : void 0);
-					let o = e.subTree = ci(e);
+					let o = e.subTree = si(e);
 					v(null, o, n, r, e, i, a), t.el = o.el;
 				}
-				if (u && I(u, i), !m && (o = c && c.onVnodeMounted)) {
+				if (u && L(u, i), !m && (o = c && c.onVnodeMounted)) {
 					let e = t;
-					I(() => _a(o, d, e), i);
+					L(() => ga(o, d, e), i);
 				}
-				(t.shapeFlag & 256 || d && fr(d.vnode) && d.vnode.shapeFlag & 256) && e.a && I(e.a, i), e.isMounted = !0, t = n = r = null;
+				(t.shapeFlag & 256 || d && dr(d.vnode) && d.vnode.shapeFlag & 256) && e.a && L(e.a, i), e.isMounted = !0, t = n = r = null;
 			}
 		};
 		e.scope.on();
 		let c = e.effect = new Re(s);
 		e.scope.off();
 		let l = e.update = c.run.bind(c), u = e.job = c.runIfDirty.bind(c);
-		u.i = e, u.id = e.uid, c.scheduler = () => kn(u), Ri(e, !0), l();
+		u.i = e, u.id = e.uid, c.scheduler = () => kn(u), Li(e, !0), l();
 	}, E = (e, t, n) => {
 		t.component = e;
 		let r = e.vnode.props;
-		e.vnode = t, e.next = null, xi(e, t.props, r, n), Pi(e, t.children, n), $e(), Mn(e), et();
+		e.vnode = t, e.next = null, bi(e, t.props, r, n), Ni(e, t.children, n), $e(), Mn(e), et();
 	}, fe = (e, t, n, r, i, a, o, s, c = !1) => {
 		let l = e && e.children, u = e ? e.shapeFlag : 0, d = t.children, { patchFlag: f, shapeFlag: m } = t;
 		if (f > 0) {
@@ -2128,34 +2128,34 @@ function Ii(e, t) {
 		e ||= o, t ||= o;
 		let u = e.length, d = t.length, f = Math.min(u, d), p = 0;
 		for (; p < f; p++) {
-			let r = t[p] = l ? ma(t[p]) : pa(t[p]);
+			let r = t[p] = l ? pa(t[p]) : fa(t[p]);
 			v(e[p], r, n, null, i, a, s, c, l);
 		}
 		u > d ? xe(e, i, a, !0, !1, f) : re(t, n, r, i, a, s, c, l, f);
 	}, me = (e, t, n, r, i, a, s, c, l) => {
 		let u = 0, d = t.length, f = e.length - 1, p = d - 1;
 		for (; u <= f && u <= p;) {
-			let r = e[u], o = t[u] = l ? ma(t[u]) : pa(t[u]);
-			if (ia(r, o)) v(r, o, n, null, i, a, s, c, l);
+			let r = e[u], o = t[u] = l ? pa(t[u]) : fa(t[u]);
+			if (ra(r, o)) v(r, o, n, null, i, a, s, c, l);
 			else break;
 			u++;
 		}
 		for (; u <= f && u <= p;) {
-			let r = e[f], o = t[p] = l ? ma(t[p]) : pa(t[p]);
-			if (ia(r, o)) v(r, o, n, null, i, a, s, c, l);
+			let r = e[f], o = t[p] = l ? pa(t[p]) : fa(t[p]);
+			if (ra(r, o)) v(r, o, n, null, i, a, s, c, l);
 			else break;
 			f--, p--;
 		}
 		if (u > f) {
 			if (u <= p) {
 				let e = p + 1, o = e < d ? t[e].el : r;
-				for (; u <= p;) v(null, t[u] = l ? ma(t[u]) : pa(t[u]), n, o, i, a, s, c, l), u++;
+				for (; u <= p;) v(null, t[u] = l ? pa(t[u]) : fa(t[u]), n, o, i, a, s, c, l), u++;
 			}
 		} else if (u > p) for (; u <= f;) _e(e[u], i, a, !0), u++;
 		else {
 			let m = u, h = u, g = /* @__PURE__ */ new Map();
 			for (u = h; u <= p; u++) {
-				let e = t[u] = l ? ma(t[u]) : pa(t[u]);
+				let e = t[u] = l ? pa(t[u]) : fa(t[u]);
 				e.key != null && g.set(e.key, u);
 			}
 			let _, y = 0, b = p - h + 1, x = !1, S = 0, C = Array(b);
@@ -2168,15 +2168,15 @@ function Ii(e, t) {
 				}
 				let o;
 				if (r.key != null) o = g.get(r.key);
-				else for (_ = h; _ <= p; _++) if (C[_ - h] === 0 && ia(r, t[_])) {
+				else for (_ = h; _ <= p; _++) if (C[_ - h] === 0 && ra(r, t[_])) {
 					o = _;
 					break;
 				}
 				o === void 0 ? _e(r, i, a, !0) : (C[o - h] = u + 1, o >= S ? S = o : x = !0, v(r, t[o], n, null, i, a, s, c, l), y++);
 			}
-			let ee = x ? Vi(C) : o;
+			let ee = x ? Bi(C) : o;
 			for (_ = ee.length - 1, u = b - 1; u >= 0; u--) {
-				let e = h + u, o = t[e], f = t[e + 1], p = e + 1 < d ? f.el || Wi(f) : r;
+				let e = h + u, o = t[e], f = t[e + 1], p = e + 1 < d ? f.el || Ui(f) : r;
 				C[u] === 0 ? v(null, o, n, p, i, a, s, c, l) : x && (_ < 0 || u !== ee[_] ? ge(o, n, p, 2) : _--);
 			}
 		}
@@ -2185,19 +2185,19 @@ function Ii(e, t) {
 		if (d & 6) ge(e.component.subTree, t, n, a);
 		else if (d & 128) e.suspense.move(t, n, a);
 		else if (d & 64) c.move(e, t, n, we);
-		else if (c === L) {
+		else if (c === R) {
 			r(s, t, n);
 			for (let e = 0; e < u.length; e++) ge(u[e], t, n, a);
 			r(e.anchor, t, n);
-		} else if (c === Xi) S(e, t, n);
+		} else if (c === Yi) S(e, t, n);
 		else if (a !== 2 && d & 1 && l) {
-			if (a === 0) l.persisted && !s[tr] ? r(s, t, n) : (l.beforeEnter(s), r(s, t, n), I(() => l.enter(s), o));
+			if (a === 0) l.persisted && !s[er] ? r(s, t, n) : (l.beforeEnter(s), r(s, t, n), L(() => l.enter(s), o));
 			else {
 				let { leave: a, delayLeave: o, afterLeave: c } = l, u = () => {
 					e.ctx.isUnmounted ? i(s) : r(s, t, n);
 				}, d = () => {
-					let e = s._isLeaving || !!s[tr];
-					s._isLeaving && s[tr](!0), l.persisted && !e ? u() : a(s, () => {
+					let e = s._isLeaving || !!s[er];
+					s._isLeaving && s[er](!0), l.persisted && !e ? u() : a(s, () => {
 						u(), c && c();
 					});
 				};
@@ -2206,31 +2206,31 @@ function Ii(e, t) {
 		} else r(s, t, n);
 	}, _e = (e, t, n, r = !1, i = !1) => {
 		let { type: a, props: o, ref: s, children: c, dynamicChildren: l, shapeFlag: u, patchFlag: d, dirs: f, cacheIndex: p, memo: m } = e;
-		if ((d === -2 || l && l.hasOnce) && (i = !1), s != null && ($e(), ur(s, null, n, e, !0), et()), p == null || e.ctx && e.ctx !== t || (t.renderCache[p] = void 0), u & 256 && t.ctx.deactivate(e)) return;
-		let h = u & 1 && f, g = !fr(e), _;
-		if (g && (_ = o && o.onVnodeBeforeUnmount) && _a(_, t, e), u & 6) be(e.component, n, r);
+		if ((d === -2 || l && l.hasOnce) && (i = !1), s != null && ($e(), lr(s, null, n, e, !0), et()), p == null || e.ctx && e.ctx !== t || (t.renderCache[p] = void 0), u & 256 && t.ctx.deactivate(e)) return;
+		let h = u & 1 && f, g = !dr(e), _;
+		if (g && (_ = o && o.onVnodeBeforeUnmount) && ga(_, t, e), u & 6) be(e.component, n, r);
 		else {
 			if (u & 128) {
 				e.suspense.unmount(n, r);
 				return;
 			}
-			h && Un(e, null, t, "beforeUnmount"), u & 64 ? e.type.remove(e, t, n, we, r) : l && !l.hasOnce && (a !== L || d > 0 && d & 64) ? xe(l, t, n, !1, !0) : (a === L && d & 384 || !i && u & 16) && xe(c, t, n), r && ve(e);
+			h && Hn(e, null, t, "beforeUnmount"), u & 64 ? e.type.remove(e, t, n, we, r) : l && !l.hasOnce && (a !== R || d > 0 && d & 64) ? xe(l, t, n, !1, !0) : (a === R && d & 384 || !i && u & 16) && xe(c, t, n), r && ve(e);
 		}
 		let v = m != null && p == null;
-		(g && (_ = o && o.onVnodeUnmounted) || h || v) && I(() => {
-			_ && _a(_, t, e), h && Un(e, null, t, "unmounted"), v && (e.el = null);
+		(g && (_ = o && o.onVnodeUnmounted) || h || v) && L(() => {
+			_ && ga(_, t, e), h && Hn(e, null, t, "unmounted"), v && (e.el = null);
 		}, n);
 	}, ve = (e) => {
-		let { type: t, el: n, anchor: r, transition: a } = e, o = t === L;
+		let { type: t, el: n, anchor: r, transition: a } = e, o = t === R;
 		if (o && !a) {
 			ye(n, r);
 			return;
 		}
-		if (t === Xi) {
+		if (t === Yi) {
 			C(e), a && !a.persisted && a.afterLeave && a.afterLeave();
 			return;
 		}
-		let s = o ? ar(e) : e, c = () => {
+		let s = o ? ir(e) : e, c = () => {
 			o ? m(n) && ye(n, r) : i(n), a && !a.persisted && a.afterLeave && a.afterLeave();
 		};
 		if (s && s.shapeFlag & 1 && a && !a.persisted) {
@@ -2243,22 +2243,22 @@ function Ii(e, t) {
 		i(t);
 	}, be = (e, t, n) => {
 		let { bum: r, scope: i, job: a, subTree: o, um: s, m: c, a: l } = e;
-		Ui(c), Ui(l), r && de(r), i.stop(), a ? (a.flags |= 8, _e(o, e, t, n)) : o && (o.transition = e.vnode.transition, _e(o, e, t, n)), s && I(s, t);
+		Hi(c), Hi(l), r && de(r), i.stop(), a ? (a.flags |= 8, _e(o, e, t, n)) : o && (o.transition = e.vnode.transition, _e(o, e, t, n)), s && L(s, t);
 		let u = () => {
 			e.isUnmounted = !0;
 		};
-		u.flags = 16, I(u, t);
+		u.flags = 16, L(u, t);
 	}, xe = (e, t, n, r = !1, i = !1, a = 0) => {
 		for (let o = a; o < e.length; o++) _e(e[o], t, n, r, i);
 	}, Se = (e) => {
 		if (e.shapeFlag & 6) return Se(e.component.subTree);
 		if (e.shapeFlag & 128) return e.suspense.next();
-		let t = h(e.anchor || e.el), n = t && t[$n];
+		let t = h(e.anchor || e.el), n = t && t[Qn];
 		return n ? h(n) : t;
 	}, Ce = (e, t, n) => {
 		Fn(() => {
 			e == null ? t._vnode && _e(t._vnode, null, null, !0) : v(t._vnode || null, e, t, null, null, null, n), t._vnode = e;
-		}, e && t._vnode ? void 0 : e && e.component ? e.component.uid : ba());
+		}, e && t._vnode ? void 0 : e && e.component ? e.component.uid : ya());
 	}, we = {
 		p: v,
 		um: _e,
@@ -2274,26 +2274,26 @@ function Ii(e, t) {
 	return t && ([Te, Ee] = t(we)), {
 		render: Ce,
 		hydrate: Te,
-		createApp: ei(Ce, Te)
+		createApp: $r(Ce, Te)
 	};
 }
-function Li({ type: e, props: t }, n) {
+function Ii({ type: e, props: t }, n) {
 	return n === "svg" && e === "foreignObject" || n === "mathml" && e === "annotation-xml" && t && t.encoding && t.encoding.includes("html") ? void 0 : n;
 }
-function Ri({ effect: e, job: t }, n) {
+function Li({ effect: e, job: t }, n) {
 	n ? (e.flags |= 32, t.flags |= 4) : (e.flags &= -33, t.flags &= -5);
 }
-function zi(e, t) {
+function Ri(e, t) {
 	return (!e || e && !e.pendingBranch) && t && !t.persisted;
 }
-function Bi(e, t, n = !1) {
+function zi(e, t, n = !1) {
 	let r = e.children, i = t.children;
 	if (h(r) && h(i)) for (let e = 0; e < r.length; e++) {
 		let t = r[e], a = i[e];
-		a.shapeFlag & 1 && !a.dynamicChildren && ((a.patchFlag <= 0 || a.patchFlag === 32) && (a = i[e] = ma(i[e]), a.el = t.el), !n && a.patchFlag !== -2 && Bi(t, a)), a.type === Ji && (a.patchFlag === -1 && (a = i[e] = ma(a)), a.el = t.el), a.type === Yi && !a.el && (a.el = t.el);
+		a.shapeFlag & 1 && !a.dynamicChildren && ((a.patchFlag <= 0 || a.patchFlag === 32) && (a = i[e] = pa(i[e]), a.el = t.el), !n && a.patchFlag !== -2 && zi(t, a)), a.type === qi && (a.patchFlag === -1 && (a = i[e] = pa(a)), a.el = t.el), a.type === Ji && !a.el && (a.el = t.el);
 	}
 }
-function Vi(e) {
+function Bi(e) {
 	let t = e.slice(), n = [0], r, i, a, o, s, c = e.length;
 	for (r = 0; r < c; r++) {
 		let c = e[r];
@@ -2309,65 +2309,65 @@ function Vi(e) {
 	for (a = n.length, o = n[a - 1]; a-- > 0;) n[a] = o, o = t[o];
 	return n;
 }
-function Hi(e) {
+function Vi(e) {
 	let t = e.subTree.component;
-	if (t) return t.asyncDep && !t.asyncResolved ? t : Hi(t);
+	if (t) return t.asyncDep && !t.asyncResolved ? t : Vi(t);
 }
-function Ui(e) {
+function Hi(e) {
 	if (e) for (let t = 0; t < e.length; t++) e[t].flags |= 8;
 }
-function Wi(e) {
+function Ui(e) {
 	if (e.placeholder) return e.placeholder;
 	let t = e.component;
-	if (t) return Wi(t.subTree);
+	if (t) return Ui(t.subTree);
 	let n = e.suspense;
-	return n && n.activeBranch ? Wi(n.activeBranch) : null;
+	return n && n.activeBranch ? Ui(n.activeBranch) : null;
 }
-var Gi = (e) => e.__isSuspense, Ki = /* @__PURE__ */ Symbol("_deferredEnter");
-function qi(e, t) {
+var Wi = (e) => e.__isSuspense, Gi = /* @__PURE__ */ Symbol("_deferredEnter");
+function Ki(e, t) {
 	t && t.pendingBranch ? h(e) ? t.effects.push(...e) : t.effects.push(e) : jn(e);
 }
-var L = /* @__PURE__ */ Symbol.for("v-fgt"), Ji = /* @__PURE__ */ Symbol.for("v-txt"), Yi = /* @__PURE__ */ Symbol.for("v-cmt"), Xi = /* @__PURE__ */ Symbol.for("v-stc"), Zi = [], R = null;
-function z(e = !1) {
-	Zi.push(R = e ? null : []);
+var R = /* @__PURE__ */ Symbol.for("v-fgt"), qi = /* @__PURE__ */ Symbol.for("v-txt"), Ji = /* @__PURE__ */ Symbol.for("v-cmt"), Yi = /* @__PURE__ */ Symbol.for("v-stc"), Xi = [], z = null;
+function B(e = !1) {
+	Xi.push(z = e ? null : []);
 }
-function Qi() {
-	Zi.pop(), R = Zi[Zi.length - 1] || null;
+function Zi() {
+	Xi.pop(), z = Xi[Xi.length - 1] || null;
 }
-var $i = 1;
-function ea(e, t = !1) {
-	$i += e, e < 0 && R && t && (R.hasOnce = !0);
+var Qi = 1;
+function $i(e, t = !1) {
+	Qi += e, e < 0 && z && t && (z.hasOnce = !0);
 }
-function ta(e) {
-	return e.dynamicChildren = $i > 0 ? R || o : null, Qi(), $i > 0 && R && R.push(e), e;
+function ea(e) {
+	return e.dynamicChildren = Qi > 0 ? z || o : null, Zi(), Qi > 0 && z && z.push(e), e;
 }
-function B(e, t, n, r, i, a) {
-	return ta(V(e, t, n, r, i, a, !0));
+function V(e, t, n, r, i, a) {
+	return ea(H(e, t, n, r, i, a, !0));
 }
-function na(e, t, n, r, i) {
-	return ta(sa(e, t, n, r, i, !0));
+function ta(e, t, n, r, i) {
+	return ea(oa(e, t, n, r, i, !0));
 }
-function ra(e) {
+function na(e) {
 	return e ? e.__v_isVNode === !0 : !1;
 }
-function ia(e, t) {
+function ra(e, t) {
 	return e.type === t.type && e.key === t.key;
 }
-var aa = ({ key: e }) => e ?? null, oa = ({ ref: e, ref_key: t, ref_for: n }) => (typeof e == "number" && (e = "" + e), e == null ? null : b(e) || /* @__PURE__ */ N(e) || y(e) ? {
-	i: Rn,
+var ia = ({ key: e }) => e ?? null, aa = ({ ref: e, ref_key: t, ref_for: n }) => (typeof e == "number" && (e = "" + e), e == null ? null : b(e) || /* @__PURE__ */ N(e) || y(e) ? {
+	i: F,
 	r: e,
 	k: t,
 	f: !!n
 } : e);
-function V(e, t = null, n = null, r = 0, i = null, a = e === L ? 0 : 1, o = !1, s = !1) {
+function H(e, t = null, n = null, r = 0, i = null, a = e === R ? 0 : 1, o = !1, s = !1) {
 	let c = {
 		__v_isVNode: !0,
 		__v_skip: !0,
 		type: e,
 		props: t,
-		key: t && aa(t),
-		ref: t && oa(t),
-		scopeId: zn,
+		key: t && ia(t),
+		ref: t && aa(t),
+		scopeId: Rn,
 		slotScopeIds: null,
 		children: n,
 		component: null,
@@ -2387,35 +2387,35 @@ function V(e, t = null, n = null, r = 0, i = null, a = e === L ? 0 : 1, o = !1, 
 		dynamicProps: i,
 		dynamicChildren: null,
 		appContext: null,
-		ctx: Rn
+		ctx: F
 	};
-	return s ? (ha(c, n), a & 128 && e.normalize(c)) : n && (c.shapeFlag |= b(n) ? 8 : 16), $i > 0 && !o && R && (c.patchFlag > 0 || a & 6) && c.patchFlag !== 32 && R.push(c), c;
+	return s ? (ma(c, n), a & 128 && e.normalize(c)) : n && (c.shapeFlag |= b(n) ? 8 : 16), Qi > 0 && !o && z && (c.patchFlag > 0 || a & 6) && c.patchFlag !== 32 && z.push(c), c;
 }
-var sa = ca;
-function ca(e, t = null, n = null, r = 0, i = null, a = !1) {
-	if (e && e !== Ar || (e = Yi), ra(e)) {
-		let r = ua(e, t, !0);
-		return n && ha(r, n), $i > 0 && !a && R && (r.shapeFlag & 6 ? R[R.indexOf(e)] = r : R.push(r)), r.patchFlag = -2, r;
+var oa = sa;
+function sa(e, t = null, n = null, r = 0, i = null, a = !1) {
+	if (e && e !== kr || (e = Ji), na(e)) {
+		let r = la(e, t, !0);
+		return n && ma(r, n), Qi > 0 && !a && z && (r.shapeFlag & 6 ? z[z.indexOf(e)] = r : z.push(r)), r.patchFlag = -2, r;
 	}
-	if (La(e) && (e = e.__vccOpts), t) {
-		t = la(t);
+	if (Ia(e) && (e = e.__vccOpts), t) {
+		t = ca(t);
 		let { class: e, style: n } = t;
 		e && !b(e) && (t.class = xe(e)), S(n) && (/* @__PURE__ */ Zt(n) && !h(n) && (n = d({}, n)), t.style = ge(n));
 	}
-	let o = b(e) ? 1 : Gi(e) ? 128 : er(e) ? 64 : S(e) ? 4 : y(e) ? 2 : 0;
-	return V(e, t, n, r, i, o, a, !0);
+	let o = b(e) ? 1 : Wi(e) ? 128 : $n(e) ? 64 : S(e) ? 4 : y(e) ? 2 : 0;
+	return H(e, t, n, r, i, o, a, !0);
 }
-function la(e) {
-	return e ? /* @__PURE__ */ Zt(e) ? d({}, e) : yi(e) ? d({}, e[Na] || e) : e : null;
+function ca(e) {
+	return e ? /* @__PURE__ */ Zt(e) ? d({}, e) : vi(e) ? d({}, e[Ma] || e) : e : null;
 }
-function ua(e, t, n = !1, r = !1) {
-	let { props: i, ref: a, patchFlag: o, children: s, transition: c } = e, l = t ? ga(i || {}, t) : i, u = {
+function la(e, t, n = !1, r = !1) {
+	let { props: i, ref: a, patchFlag: o, children: s, transition: c } = e, l = t ? ha(i || {}, t) : i, u = {
 		__v_isVNode: !0,
 		__v_skip: !0,
 		type: e.type,
 		props: l,
-		key: l && aa(l),
-		ref: t && t.ref ? n && a ? h(a) ? a.concat(oa(t)) : [a, oa(t)] : oa(t) : a,
+		key: l && ia(l),
+		ref: t && t.ref ? n && a ? h(a) ? a.concat(aa(t)) : [a, aa(t)] : aa(t) : a,
 		scopeId: e.scopeId,
 		slotScopeIds: e.slotScopeIds,
 		children: s,
@@ -2424,7 +2424,7 @@ function ua(e, t, n = !1, r = !1) {
 		targetAnchor: e.targetAnchor,
 		staticCount: e.staticCount,
 		shapeFlag: e.shapeFlag,
-		patchFlag: t && e.type !== L ? o === -1 ? 16 : o | 16 : o,
+		patchFlag: t && e.type !== R ? o === -1 ? 16 : o | 16 : o,
 		dynamicProps: e.dynamicProps,
 		dynamicChildren: e.dynamicChildren,
 		appContext: e.appContext,
@@ -2432,8 +2432,8 @@ function ua(e, t, n = !1, r = !1) {
 		transition: c,
 		component: e.component,
 		suspense: e.suspense,
-		ssContent: e.ssContent && ua(e.ssContent),
-		ssFallback: e.ssFallback && ua(e.ssFallback),
+		ssContent: e.ssContent && la(e.ssContent),
+		ssFallback: e.ssFallback && la(e.ssFallback),
 		placeholder: e.placeholder,
 		el: e.el,
 		anchor: e.anchor,
@@ -2441,48 +2441,48 @@ function ua(e, t, n = !1, r = !1) {
 		ce: e.ce,
 		cacheIndex: e.cacheIndex
 	};
-	return c && r && ir(u, c.clone(u)), u;
+	return c && r && rr(u, c.clone(u)), u;
 }
-function da(e = " ", t = 0) {
-	return sa(Ji, null, e, t);
+function ua(e = " ", t = 0) {
+	return oa(qi, null, e, t);
 }
-function fa(e = "", t = !1) {
-	return t ? (z(), na(Yi, null, e)) : sa(Yi, null, e);
+function da(e = "", t = !1) {
+	return t ? (B(), ta(Ji, null, e)) : oa(Ji, null, e);
+}
+function fa(e) {
+	return e == null || typeof e == "boolean" ? oa(Ji) : h(e) ? oa(R, null, e.slice()) : na(e) ? pa(e) : oa(qi, null, String(e));
 }
 function pa(e) {
-	return e == null || typeof e == "boolean" ? sa(Yi) : h(e) ? sa(L, null, e.slice()) : ra(e) ? ma(e) : sa(Ji, null, String(e));
+	return e.el === null && e.patchFlag !== -1 || e.memo ? e : la(e);
 }
-function ma(e) {
-	return e.el === null && e.patchFlag !== -1 || e.memo ? e : ua(e);
-}
-function ha(e, t) {
+function ma(e, t) {
 	let n = 0, { shapeFlag: r } = e;
 	if (t == null) t = null;
 	else if (h(t)) n = 16;
 	else if (typeof t == "object") {
 		if (r & 65) {
 			let n = t.default;
-			n && (n._c && (n._d = !1), ha(e, n()), n._c && (n._d = !0));
+			n && (n._c && (n._d = !1), ma(e, n()), n._c && (n._d = !0));
 			return;
 		}
 		{
 			n = 32;
 			let r = t._;
-			!r && !yi(t) ? t._ctx = Rn : r === 3 && Rn && (Rn.slots._ === 1 ? t._ = 1 : (t._ = 2, e.patchFlag |= 1024));
+			!r && !vi(t) ? t._ctx = F : r === 3 && F && (F.slots._ === 1 ? t._ = 1 : (t._ = 2, e.patchFlag |= 1024));
 		}
 	} else if (y(t)) {
 		if (r & 65) {
-			ha(e, { default: t });
+			ma(e, { default: t });
 			return;
 		}
 		t = {
 			default: t,
-			_ctx: Rn
+			_ctx: F
 		}, n = 32;
-	} else t = String(t), r & 64 ? (n = 16, t = [da(t)]) : n = 8;
+	} else t = String(t), r & 64 ? (n = 16, t = [ua(t)]) : n = 8;
 	e.children = t, e.shapeFlag |= n;
 }
-function ga(...e) {
+function ha(...e) {
 	let t = {};
 	for (let n = 0; n < e.length; n++) {
 		let r = e[n];
@@ -2495,16 +2495,16 @@ function ga(...e) {
 	}
 	return t;
 }
-function _a(e, t, n, r = null) {
+function ga(e, t, n, r = null) {
 	vn(e, t, 7, [n, r]);
 }
-var va = /* @__PURE__ */ Qr(), ya = 0;
-function ba() {
-	return ya;
+var _a = /* @__PURE__ */ Zr(), va = 0;
+function ya() {
+	return va;
 }
-function xa(e, t, n) {
-	let r = e.type, i = (t ? t.appContext : e.appContext) || va, o = {
-		uid: ya++,
+function ba(e, t, n) {
+	let r = e.type, i = (t ? t.appContext : e.appContext) || _a, o = {
+		uid: va++,
 		vnode: e,
 		type: r,
 		parent: t,
@@ -2531,8 +2531,8 @@ function xa(e, t, n) {
 		renderCache: [],
 		components: null,
 		directives: null,
-		propsOptions: Ti(r, i),
-		emitsOptions: oi(r, i),
+		propsOptions: wi(r, i),
+		emitsOptions: ai(r, i),
 		emit: null,
 		emitted: null,
 		propsDefaults: a,
@@ -2567,9 +2567,9 @@ function xa(e, t, n) {
 		ec: null,
 		sp: null
 	};
-	return o.ctx = { _: o }, o.root = t ? t.root : o, o.emit = ii.bind(null, o), e.ce && e.ce(o), o;
+	return o.ctx = { _: o }, o.root = t ? t.root : o, o.emit = ri.bind(null, o), e.ce && e.ce(o), o;
 }
-var H = null, Sa = () => H || Rn, Ca, wa;
+var U = null, xa = () => U || F, Sa, Ca;
 {
 	let e = he(), t = (t, n) => {
 		let r;
@@ -2577,71 +2577,71 @@ var H = null, Sa = () => H || Rn, Ca, wa;
 			r.length > 1 ? r.forEach((t) => t(e)) : r[0](e);
 		};
 	};
-	Ca = t("__VUE_INSTANCE_SETTERS__", (e) => H = e), wa = t("__VUE_SSR_SETTERS__", (e) => Oa = e);
+	Sa = t("__VUE_INSTANCE_SETTERS__", (e) => U = e), Ca = t("__VUE_SSR_SETTERS__", (e) => Da = e);
 }
-var Ta = (e) => {
-	let t = H;
-	return Ca(e), e.scope.on(), () => {
-		e.scope.off(), Ca(t);
+var wa = (e) => {
+	let t = U;
+	return Sa(e), e.scope.on(), () => {
+		e.scope.off(), Sa(t);
 	};
-}, Ea = () => {
-	H && H.scope.off(), Ca(null);
+}, Ta = () => {
+	U && U.scope.off(), Sa(null);
 };
-function Da(e) {
+function Ea(e) {
 	return e.vnode.shapeFlag & 4;
 }
-var Oa = !1;
-function ka(e, t = !1, n = !1) {
-	t && wa(t);
-	let { props: r, children: i } = e.vnode, a = Da(e);
-	bi(e, r, a, t), Ni(e, i, n || t);
-	let o = a ? Aa(e, t) : void 0;
-	return t && wa(!1), o;
+var Da = !1;
+function Oa(e, t = !1, n = !1) {
+	t && Ca(t);
+	let { props: r, children: i } = e.vnode, a = Ea(e);
+	yi(e, r, a, t), Mi(e, i, n || t);
+	let o = a ? ka(e, t) : void 0;
+	return t && Ca(!1), o;
 }
-function Aa(e, t) {
+function ka(e, t) {
 	let n = e.type;
-	e.accessCache = /* @__PURE__ */ Object.create(null), e.proxy = new Proxy(e.ctx, Fr);
+	e.accessCache = /* @__PURE__ */ Object.create(null), e.proxy = new Proxy(e.ctx, Pr);
 	let { setup: r } = n;
 	if (r) {
 		$e();
-		let n = e.setupContext = r.length > 1 ? Fa(e) : null, i = Ta(e), a = _n(r, e, 0, [e.props, n]), o = C(a);
-		if (et(), i(), (o || e.sp) && !fr(e) && sr(e), o) {
-			if (a.then(Ea, Ea), t) return a.then((n) => {
-				wa(!0);
+		let n = e.setupContext = r.length > 1 ? Pa(e) : null, i = wa(e), a = _n(r, e, 0, [e.props, n]), o = C(a);
+		if (et(), i(), (o || e.sp) && !dr(e) && or(e), o) {
+			if (a.then(Ta, Ta), t) return a.then((n) => {
+				Ca(!0);
 				try {
-					ja(e, n, t);
+					Aa(e, n, t);
 				} finally {
-					wa(!1);
+					Ca(!1);
 				}
 			}).catch((t) => {
 				yn(t, e, 0, void 0, !0), e.ssrRender = (e, t) => t("<!---->");
 			});
 			e.asyncDep = a;
-		} else ja(e, a, t);
-	} else Ma(e, t);
+		} else Aa(e, a, t);
+	} else ja(e, t);
+}
+function Aa(e, t, n) {
+	y(t) ? e.type.__ssrInlineRender ? e.ssrRender = t : e.render = t : S(t) && (e.setupState = on(t)), ja(e, n);
 }
 function ja(e, t, n) {
-	y(t) ? e.type.__ssrInlineRender ? e.ssrRender = t : e.render = t : S(t) && (e.setupState = on(t)), Ma(e, n);
-}
-function Ma(e, t, n) {
 	let r = e.type;
 	e.render ||= r.render || s;
 	{
-		let t = Ta(e);
+		let t = wa(e);
 		$e();
 		try {
-			zr(e);
+			Rr(e);
 		} finally {
 			et(), t();
 		}
 	}
 }
-var Na = /* @__PURE__ */ Symbol(), Pa = { get(e, t) {
-	return k(e, "get", ""), t === Na ? e : e[t];
+var Ma = /* @__PURE__ */ Symbol(), Na = { get(e, t) {
+	return k(e, "get", ""), t === Ma ? e : e[t];
 } };
-function Fa(e) {
+function Pa(e) {
 	return {
-		attrs: new Proxy(e.attrs, Pa),
+		attrs: new Proxy(e.attrs, Na),
 		slots: e.slots,
 		emit: e.emit,
 		expose: (t) => {
@@ -2649,25 +2649,25 @@ function Fa(e) {
 		}
 	};
 }
-function Ia(e) {
+function Fa(e) {
 	return e.exposed ? e.exposeProxy ||= new Proxy(on(Qt(e.exposed)), {
 		get(t, n) {
 			if (n in t) return t[n];
-			if (n in Nr) return Nr[n](e);
+			if (n in Mr) return Mr[n](e);
 		},
 		has(e, t) {
-			return t in e || t in Nr;
+			return t in e || t in Mr;
 		}
 	}) : e.proxy;
 }
-function La(e) {
+function Ia(e) {
 	return y(e) && "__vccOpts" in e;
 }
-var Ra = (e, t) => /* @__PURE__ */ un(e, t, Oa), za = "3.5.45", Ba = void 0, Va = typeof window < "u" && window.trustedTypes;
-if (Va) try {
-	Ba = /* @__PURE__ */ Va.createPolicy("vue", { createHTML: (e) => e });
+var La = (e, t) => /* @__PURE__ */ un(e, t, Da), Ra = "3.5.45", za = void 0, Ba = typeof window < "u" && window.trustedTypes;
+if (Ba) try {
+	za = /* @__PURE__ */ Ba.createPolicy("vue", { createHTML: (e) => e });
 } catch {}
-var Ha = Ba ? (e) => Ba.createHTML(e) : (e) => e, Ua = "http://www.w3.org/2000/svg", Wa = "http://www.w3.org/1998/Math/MathML", Ga = typeof document < "u" ? document : null, Ka = Ga && /* @__PURE__ */ Ga.createElement("template"), qa = {
+var Va = za ? (e) => za.createHTML(e) : (e) => e, Ha = "http://www.w3.org/2000/svg", Ua = "http://www.w3.org/1998/Math/MathML", Wa = typeof document < "u" ? document : null, Ga = Wa && /* @__PURE__ */ Wa.createElement("template"), Ka = {
 	insert: (e, t, n) => {
 		t.insertBefore(e, n || null);
 	},
@@ -2676,11 +2676,11 @@ var Ha = Ba ? (e) => Ba.createHTML(e) : (e) => e, Ua = "http://www.w3.org/2000/s
 		t && t.removeChild(e);
 	},
 	createElement: (e, t, n, r) => {
-		let i = t === "svg" ? Ga.createElementNS(Ua, e) : t === "mathml" ? Ga.createElementNS(Wa, e) : n ? Ga.createElement(e, { is: n }) : Ga.createElement(e);
+		let i = t === "svg" ? Wa.createElementNS(Ha, e) : t === "mathml" ? Wa.createElementNS(Ua, e) : n ? Wa.createElement(e, { is: n }) : Wa.createElement(e);
 		return e === "select" && r && r.multiple != null && i.setAttribute("multiple", r.multiple), i;
 	},
-	createText: (e) => Ga.createTextNode(e),
-	createComment: (e) => Ga.createComment(e),
+	createText: (e) => Wa.createTextNode(e),
+	createComment: (e) => Wa.createComment(e),
 	setText: (e, t) => {
 		e.nodeValue = t;
 	},
@@ -2689,7 +2689,7 @@ var Ha = Ba ? (e) => Ba.createHTML(e) : (e) => e, Ua = "http://www.w3.org/2000/s
 	},
 	parentNode: (e) => e.parentNode,
 	nextSibling: (e) => e.nextSibling,
-	querySelector: (e) => Ga.querySelector(e),
+	querySelector: (e) => Wa.querySelector(e),
 	setScopeId(e, t) {
 		e.setAttribute(t, "");
 	},
@@ -2697,8 +2697,8 @@ var Ha = Ba ? (e) => Ba.createHTML(e) : (e) => e, Ua = "http://www.w3.org/2000/s
 		let o = n ? n.previousSibling : t.lastChild;
 		if (i && (i === a || i.nextSibling)) for (; t.insertBefore(i.cloneNode(!0), n), i !== a && (i = i.nextSibling););
 		else {
-			Ka.innerHTML = Ha(r === "svg" ? `<svg>${e}</svg>` : r === "mathml" ? `<math>${e}</math>` : e);
-			let i = Ka.content;
+			Ga.innerHTML = Va(r === "svg" ? `<svg>${e}</svg>` : r === "mathml" ? `<math>${e}</math>` : e);
+			let i = Ga.content;
 			if (r === "svg" || r === "mathml") {
 				let e = i.firstChild;
 				for (; e.firstChild;) i.appendChild(e.firstChild);
@@ -2708,71 +2708,71 @@ var Ha = Ba ? (e) => Ba.createHTML(e) : (e) => e, Ua = "http://www.w3.org/2000/s
 		}
 		return [o ? o.nextSibling : t.firstChild, n ? n.previousSibling : t.lastChild];
 	}
-}, Ja = /* @__PURE__ */ Symbol("_vtc");
-function Ya(e, t, n) {
-	let r = e[Ja];
+}, qa = /* @__PURE__ */ Symbol("_vtc");
+function Ja(e, t, n) {
+	let r = e[qa];
 	r && (t = (t ? [t, ...r] : [...r]).join(" ")), t == null ? e.removeAttribute("class") : n ? e.setAttribute("class", t) : e.className = t;
 }
-var Xa = /* @__PURE__ */ Symbol("_vod"), Za = /* @__PURE__ */ Symbol("_vsh"), Qa = /* @__PURE__ */ Symbol(""), $a = /(?:^|;)\s*display\s*:/;
-function eo(e, t, n) {
+var Ya = /* @__PURE__ */ Symbol("_vod"), Xa = /* @__PURE__ */ Symbol("_vsh"), Za = /* @__PURE__ */ Symbol(""), Qa = /(?:^|;)\s*display\s*:/;
+function $a(e, t, n) {
 	let r = e.style, i = b(n), a = !1;
 	if (n && !i) {
 		if (t) {
 			if (b(t)) for (let e of t.split(";")) {
 				let t = e.slice(0, e.indexOf(":")).trim();
-				n[t] ?? no(r, t, "");
+				n[t] ?? to(r, t, "");
 			}
-			else for (let e in t) n[e] ?? no(r, e, "");
+			else for (let e in t) n[e] ?? to(r, e, "");
 		}
 		for (let i in n) {
 			i === "display" && (a = !0);
 			let o = n[i];
-			o == null ? no(r, i, "") : oo(e, i, !b(t) && t ? t[i] : void 0, o) || no(r, i, o);
+			o == null ? to(r, i, "") : ao(e, i, !b(t) && t ? t[i] : void 0, o) || to(r, i, o);
 		}
 	} else if (i) {
 		if (t !== n) {
-			let e = r[Qa];
-			e && (n += ";" + e), r.cssText = n, a = $a.test(n);
+			let e = r[Za];
+			e && (n += ";" + e), r.cssText = n, a = Qa.test(n);
 		}
 	} else t && e.removeAttribute("style");
-	Xa in e && (i && t === n || (e[Xa] = a ? r.display : ""), e[Za] && (r.display = "none"));
+	Ya in e && (i && t === n || (e[Ya] = a ? r.display : ""), e[Xa] && (r.display = "none"));
 }
-var to = /\s*!important$/;
-function no(e, t, n) {
-	if (h(n)) n.forEach((n) => no(e, t, n));
-	else if (n ??= "", t.startsWith("--")) to.test(n) ? e.setProperty(t, n.replace(to, ""), "important") : e.setProperty(t, n);
+var eo = /\s*!important$/;
+function to(e, t, n) {
+	if (h(n)) n.forEach((n) => to(e, t, n));
+	else if (n ??= "", t.startsWith("--")) eo.test(n) ? e.setProperty(t, n.replace(eo, ""), "important") : e.setProperty(t, n);
 	else {
-		let r = ao(e, t);
-		to.test(n) ? e.setProperty(le(r), n.replace(to, ""), "important") : e[r] = n;
+		let r = io(e, t);
+		eo.test(n) ? e.setProperty(le(r), n.replace(eo, ""), "important") : e[r] = n;
 	}
 }
-var ro = [
+var no = [
 	"Webkit",
 	"Moz",
 	"ms"
-], io = {};
-function ao(e, t) {
-	let n = io[t];
+], ro = {};
+function io(e, t) {
+	let n = ro[t];
 	if (n) return n;
 	let r = w(t);
-	if (r !== "filter" && r in e) return io[t] = r;
+	if (r !== "filter" && r in e) return ro[t] = r;
 	r = T(r);
-	for (let n = 0; n < ro.length; n++) {
-		let i = ro[n] + r;
-		if (i in e) return io[t] = i;
+	for (let n = 0; n < no.length; n++) {
+		let i = no[n] + r;
+		if (i in e) return ro[t] = i;
 	}
 	return t;
 }
-function oo(e, t, n, r) {
+function ao(e, t, n, r) {
 	return e.tagName === "TEXTAREA" && (t === "width" || t === "height") && b(r) && n === r;
 }
-var so = "http://www.w3.org/1999/xlink";
-function co(e, t, n, r, i, a = Se(t)) {
-	r && t.startsWith("xlink:") ? n == null ? e.removeAttributeNS(so, t.slice(6, t.length)) : e.setAttributeNS(so, t, n) : n == null || a && !Ce(n) ? e.removeAttribute(t) : e.setAttribute(t, a ? "" : x(n) ? String(n) : n);
+var oo = "http://www.w3.org/1999/xlink";
+function so(e, t, n, r, i, a = Se(t)) {
+	r && t.startsWith("xlink:") ? n == null ? e.removeAttributeNS(oo, t.slice(6, t.length)) : e.setAttributeNS(oo, t, n) : n == null || a && !Ce(n) ? e.removeAttribute(t) : e.setAttribute(t, a ? "" : x(n) ? String(n) : n);
 }
-function lo(e, t, n, r, i) {
+function co(e, t, n, r, i) {
 	if (t === "innerHTML" || t === "textContent") {
-		n != null && (e[t] = t === "innerHTML" ? Ha(n) : n);
+		n != null && (e[t] = t === "innerHTML" ? Va(n) : n);
 		return;
 	}
 	let a = e.tagName;
@@ -2791,29 +2791,29 @@ function lo(e, t, n, r, i) {
 	} catch {}
 	o && e.removeAttribute(i || t);
 }
-function uo(e, t, n, r) {
+function lo(e, t, n, r) {
 	e.addEventListener(t, n, r);
 }
-function fo(e, t, n, r) {
+function uo(e, t, n, r) {
 	e.removeEventListener(t, n, r);
 }
-var po = /* @__PURE__ */ Symbol("_vei");
-function mo(e, t, n, r, i = null) {
-	let a = e[po] || (e[po] = {}), o = a[t];
+var fo = /* @__PURE__ */ Symbol("_vei");
+function po(e, t, n, r, i = null) {
+	let a = e[fo] || (e[fo] = {}), o = a[t];
 	if (r && o) o.value = r;
 	else {
-		let [n, s] = _o(t);
-		r ? uo(e, n, a[t] = xo(r, i), s) : o && (fo(e, n, o, s), a[t] = void 0);
+		let [n, s] = go(t);
+		r ? lo(e, n, a[t] = bo(r, i), s) : o && (uo(e, n, o, s), a[t] = void 0);
 	}
 }
-var ho = /(Once|Passive|Capture)$/, go = /^on:?(?:Once|Passive|Capture)$/;
-function _o(e) {
+var mo = /(Once|Passive|Capture)$/, ho = /^on:?(?:Once|Passive|Capture)$/;
+function go(e) {
 	let t, n;
-	for (; (n = e.match(ho)) && !go.test(e);) t ||= {}, e = e.slice(0, e.length - n[1].length), t[n[1].toLowerCase()] = !0;
+	for (; (n = e.match(mo)) && !ho.test(e);) t ||= {}, e = e.slice(0, e.length - n[1].length), t[n[1].toLowerCase()] = !0;
 	return [e[2] === ":" ? e.slice(3) : le(e.slice(2)), t];
 }
-var vo = 0, yo = /* @__PURE__ */ Promise.resolve(), bo = () => vo ||= (yo.then(() => vo = 0), Date.now());
-function xo(e, t) {
+var _o = 0, vo = /* @__PURE__ */ Promise.resolve(), yo = () => _o ||= (vo.then(() => _o = 0), Date.now());
+function bo(e, t) {
 	let n = (e) => {
 		if (!e._vts) e._vts = Date.now();
 		else if (e._vts <= n.attached) return;
@@ -2830,68 +2830,68 @@ function xo(e, t) {
 			}
 		} else vn(r, t, 5, [e]);
 	};
-	return n.value = e, n.attached = bo(), n;
+	return n.value = e, n.attached = yo(), n;
 }
-var So = (e) => e.charCodeAt(0) === 111 && e.charCodeAt(1) === 110 && e.charCodeAt(2) > 96 && e.charCodeAt(2) < 123, Co = (e, t, n, r, i, a) => {
+var xo = (e) => e.charCodeAt(0) === 111 && e.charCodeAt(1) === 110 && e.charCodeAt(2) > 96 && e.charCodeAt(2) < 123, So = (e, t, n, r, i, a) => {
 	let o = i === "svg";
-	t === "class" ? Ya(e, r, o) : t === "style" ? eo(e, n, r) : l(t) ? u(t) || mo(e, t, n, r, a) : (t[0] === "." ? (t = t.slice(1), 1) : t[0] === "^" ? (t = t.slice(1), 0) : wo(e, t, r, o)) ? (lo(e, t, r), e.tagName.includes("-") || t !== "value" && t !== "checked" && t !== "selected" || co(e, t, r, o, a, t !== "value")) : e._isVueCE && (To(e, t) || e._def.__asyncLoader && (/[A-Z]/.test(t) || !b(r))) ? lo(e, w(t), r, a, t) : (t === "true-value" ? e._trueValue = r : t === "false-value" && (e._falseValue = r), co(e, t, r, o));
+	t === "class" ? Ja(e, r, o) : t === "style" ? $a(e, n, r) : l(t) ? u(t) || po(e, t, n, r, a) : (t[0] === "." ? (t = t.slice(1), 1) : t[0] === "^" ? (t = t.slice(1), 0) : Co(e, t, r, o)) ? (co(e, t, r), e.tagName.includes("-") || t !== "value" && t !== "checked" && t !== "selected" || so(e, t, r, o, a, t !== "value")) : e._isVueCE && (wo(e, t) || e._def.__asyncLoader && (/[A-Z]/.test(t) || !b(r))) ? co(e, w(t), r, a, t) : (t === "true-value" ? e._trueValue = r : t === "false-value" && (e._falseValue = r), so(e, t, r, o));
 };
-function wo(e, t, n, r) {
-	if (r) return !!(t === "innerHTML" || t === "textContent" || t in e && So(t) && y(n));
+function Co(e, t, n, r) {
+	if (r) return !!(t === "innerHTML" || t === "textContent" || t in e && xo(t) && y(n));
 	if (t === "spellcheck" || t === "draggable" || t === "translate" || t === "autocorrect" || t === "sandbox" && e.tagName === "IFRAME" || t === "form" || t === "list" && e.tagName === "INPUT" || t === "type" && e.tagName === "TEXTAREA") return !1;
 	if (t === "width" || t === "height") {
 		let t = e.tagName;
 		if (t === "IMG" || t === "VIDEO" || t === "CANVAS" || t === "SOURCE") return !1;
 	}
-	return So(t) && b(n) ? !1 : t in e;
+	return xo(t) && b(n) ? !1 : t in e;
 }
-function To(e, t) {
+function wo(e, t) {
 	let n = e._def.props;
 	if (!n) return !1;
 	let r = w(t);
 	return Array.isArray(n) ? n.some((e) => w(e) === r) : Object.keys(n).some((e) => w(e) === r);
 }
-var Eo = (e) => {
+var To = (e) => {
 	let t = e.props["onUpdate:modelValue"] || !1;
 	return h(t) ? (e) => de(t, e) : t;
 };
-function Do(e) {
+function Eo(e) {
 	e.target.composing = !0;
 }
-function Oo(e) {
+function Do(e) {
 	let t = e.target;
 	t.composing && (t.composing = !1, t.dispatchEvent(new Event("input")));
 }
-var ko = /* @__PURE__ */ Symbol("_assign"), Ao = /* @__PURE__ */ Symbol("_initialValue");
-function jo(e, t, n) {
+var Oo = /* @__PURE__ */ Symbol("_assign"), ko = /* @__PURE__ */ Symbol("_initialValue");
+function Ao(e, t, n) {
 	return t && (e = e.trim()), n && (e = pe(e)), e;
 }
-var Mo = {
+var jo = {
 	created(e, { modifiers: { lazy: t, trim: n, number: r } }, i) {
-		e.parentNode && (e.type === "text" ? e[Ao] = e.defaultValue.replace(/[\r\n]/g, "") : e.type === "textarea" && (e[Ao] = e.defaultValue.replace(/\r\n?/g, "\n"))), e[ko] = Eo(i);
+		e.parentNode && (e.type === "text" ? e[ko] = e.defaultValue.replace(/[\r\n]/g, "") : e.type === "textarea" && (e[ko] = e.defaultValue.replace(/\r\n?/g, "\n"))), e[Oo] = To(i);
 		let a = r || i.props && i.props.type === "number";
-		uo(e, t ? "change" : "input", (t) => {
-			t.target.composing || e[ko](jo(e.value, n, a));
-		}), (n || a) && uo(e, "change", () => {
-			e.value = jo(e.value, n, a);
-		}), t || (uo(e, "compositionstart", Do), uo(e, "compositionend", Oo), uo(e, "change", Oo));
+		lo(e, t ? "change" : "input", (t) => {
+			t.target.composing || e[Oo](Ao(e.value, n, a));
+		}), (n || a) && lo(e, "change", () => {
+			e.value = Ao(e.value, n, a);
+		}), t || (lo(e, "compositionstart", Eo), lo(e, "compositionend", Do), lo(e, "change", Do));
 	},
 	mounted(e, { value: t, modifiers: { trim: n, number: r } }) {
-		let i = t ?? "", a = e[Ao];
-		delete e[Ao], a !== void 0 && (e.type === "text" || e.type === "textarea") && e.value !== a ? e[ko](jo(e.value, n, r)) : e.value = i;
+		let i = t ?? "", a = e[ko];
+		delete e[ko], a !== void 0 && (e.type === "text" || e.type === "textarea") && e.value !== a ? e[Oo](Ao(e.value, n, r)) : e.value = i;
 	},
 	beforeUpdate(e, { value: t, oldValue: n, modifiers: { lazy: r, trim: i, number: a } }, o) {
-		if (e[ko] = Eo(o), e.composing) return;
+		if (e[Oo] = To(o), e.composing) return;
 		let s = (a || e.type === "number") && !/^0\d/.test(e.value) ? pe(e.value) : e.value, c = t ?? "";
 		if (s === c) return;
 		let l = e.getRootNode();
 		(l instanceof Document || l instanceof ShadowRoot) && l.activeElement === e && e.type !== "range" && (r && t === n || i && e.value.trim() === c) || (e.value = c);
 	}
-}, No = {
+}, Mo = {
 	deep: !0,
 	created(e, t, n) {
-		e[ko] = Eo(n), uo(e, "change", () => {
-			let t = e._modelValue, n = Ro(e), r = e.checked, i = e[ko];
+		e[Oo] = To(n), lo(e, "change", () => {
+			let t = e._modelValue, n = Lo(e), r = e.checked, i = e[Oo];
 			if (h(t)) {
 				let e = ke(t, n), a = e !== -1;
 				if (r && !a) i(t.concat(n));
@@ -2902,51 +2902,51 @@ var Mo = {
 			} else if (_(t)) {
 				let e = new Set(t);
 				r ? e.add(n) : e.delete(n), i(e);
-			} else i(zo(e, r));
+			} else i(Ro(e, r));
 		});
 	},
-	mounted: Po,
+	mounted: No,
 	beforeUpdate(e, t, n) {
-		e[ko] = Eo(n), Po(e, t, n);
+		e[Oo] = To(n), No(e, t, n);
 	}
 };
-function Po(e, { value: t, oldValue: n }, r) {
+function No(e, { value: t, oldValue: n }, r) {
 	e._modelValue = t;
 	let i;
 	if (h(t)) i = ke(t, r.props.value) > -1;
 	else if (_(t)) i = t.has(r.props.value);
 	else {
 		if (t === n) return;
-		i = Oe(t, zo(e, !0));
+		i = Oe(t, Ro(e, !0));
 	}
 	e.checked !== i && (e.checked = i);
 }
-var Fo = {
+var Po = {
 	deep: !0,
 	created(e, { value: t, modifiers: { number: n } }, r) {
-		e._modelValue = t, uo(e, "change", () => {
-			let t = Array.prototype.filter.call(e.options, (e) => e.selected).map((e) => n ? pe(Ro(e)) : Ro(e)), r = e.multiple, i = r ? _(e._modelValue) ? new Set(t) : t : t[0], a = e._pendingValue = [r, r ? h(i) ? t.slice() : t : i];
+		e._modelValue = t, lo(e, "change", () => {
+			let t = Array.prototype.filter.call(e.options, (e) => e.selected).map((e) => n ? pe(Lo(e)) : Lo(e)), r = e.multiple, i = r ? _(e._modelValue) ? new Set(t) : t : t[0], a = e._pendingValue = [r, r ? h(i) ? t.slice() : t : i];
 			try {
-				e[ko](i);
+				e[Oo](i);
 			} finally {
 				Dn(() => {
 					e._pendingValue === a && (e._pendingValue = void 0);
 				});
 			}
-		}), e[ko] = Eo(r);
+		}), e[Oo] = To(r);
 	},
 	mounted(e, { value: t, modifiers: { number: n } }) {
-		Lo(e, t, n);
+		Io(e, t, n);
 	},
 	beforeUpdate(e, { value: t }, n) {
-		e._modelValue = t, e[ko] = Eo(n);
+		e._modelValue = t, e[Oo] = To(n);
 	},
 	updated(e, { value: t, modifiers: { number: n } }) {
 		let r = e._pendingValue;
-		e._pendingValue = void 0, r && r[0] === e.multiple && Io(t, r[1], r[0]) || Lo(e, t, n);
+		e._pendingValue = void 0, r && r[0] === e.multiple && Fo(t, r[1], r[0]) || Io(e, t, n);
 	}
 };
-function Io(e, t, n) {
+function Fo(e, t, n) {
 	if (!n || h(e)) return Oe(e, t);
 	if (_(e)) {
 		if (e.size !== t.length) return !1;
@@ -2955,17 +2955,17 @@ function Io(e, t, n) {
 	}
 	return !1;
 }
-function Lo(e, t, n = !1) {
+function Io(e, t, n = !1) {
 	let r = e.multiple, i = h(t);
 	if (!r || i || _(t)) {
 		for (let a = 0, o = e.options.length; a < o; a++) {
-			let o = e.options[a], s = Ro(o);
+			let o = e.options[a], s = Lo(o);
 			if (r) {
 				if (i) {
 					let e = typeof s;
 					o.selected = e === "string" || e === "number" ? t.some((e) => String(e) === String(s)) : ke(t, s) > -1;
 				} else o.selected = t.has(s) || n && typeof s == "string" && t.has(pe(s));
-			} else if (Oe(Ro(o), t)) {
+			} else if (Oe(Lo(o), t)) {
 				e.selectedIndex !== a && (e.selectedIndex = a);
 				return;
 			}
@@ -2973,19 +2973,19 @@ function Lo(e, t, n = !1) {
 		!r && e.selectedIndex !== -1 && (e.selectedIndex = -1);
 	}
 }
-function Ro(e) {
+function Lo(e) {
 	return "_value" in e ? e._value : e.value;
 }
-function zo(e, t) {
+function Ro(e, t) {
 	let n = t ? "_trueValue" : "_falseValue";
 	return n in e ? e[n] : t;
 }
-var Bo = [
+var zo = [
 	"ctrl",
 	"shift",
 	"alt",
 	"meta"
-], Vo = {
+], Bo = {
 	stop: (e) => e.stopPropagation(),
 	prevent: (e) => e.preventDefault(),
 	self: (e) => e.target !== e.currentTarget,
@@ -2996,57 +2996,57 @@ var Bo = [
 	left: (e) => "button" in e && e.button !== 0,
 	middle: (e) => "button" in e && e.button !== 1,
 	right: (e) => "button" in e && e.button !== 2,
-	exact: (e, t) => Bo.some((n) => e[`${n}Key`] && !t.includes(n))
-}, Ho = (e, t) => {
+	exact: (e, t) => zo.some((n) => e[`${n}Key`] && !t.includes(n))
+}, Vo = (e, t) => {
 	if (!e) return e;
 	let n = e._withMods ||= {}, r = t.join(".");
 	return n[r] || (n[r] = ((n, ...r) => {
 		for (let e = 0; e < t.length; e++) {
-			let r = Vo[t[e]];
+			let r = Bo[t[e]];
 			if (r && r(n, t)) return;
 		}
 		return e(n, ...r);
 	}));
-}, Uo = /* @__PURE__ */ d({ patchProp: Co }, qa), Wo;
-function Go() {
-	return Wo ||= Fi(Uo);
+}, Ho = /* @__PURE__ */ d({ patchProp: So }, Ka), Uo;
+function Wo() {
+	return Uo ||= Pi(Ho);
 }
-var Ko = ((...e) => {
-	let t = Go().createApp(...e), { mount: n } = t;
+var Go = ((...e) => {
+	let t = Wo().createApp(...e), { mount: n } = t;
 	return t.mount = (e) => {
-		let r = Jo(e);
+		let r = qo(e);
 		if (!r) return;
 		let i = t._component;
 		y(i) || i.render || i.template || (i.template = r.innerHTML), r.nodeType === 1 && (r.textContent = "");
-		let a = n(r, !1, qo(r));
+		let a = n(r, !1, Ko(r));
 		return r instanceof Element && (r.removeAttribute("v-cloak"), r.setAttribute("data-v-app", "")), a;
 	}, t;
 });
-function qo(e) {
+function Ko(e) {
 	if (e instanceof SVGElement) return "svg";
 	if (typeof MathMLElement == "function" && e instanceof MathMLElement) return "mathml";
 }
-function Jo(e) {
+function qo(e) {
 	return b(e) ? document.querySelector(e) : e;
 }
 // node_modules/pinia/dist/pinia.mjs
-var Yo = typeof window < "u", Xo = Symbol(), Zo;
+var Jo = typeof window < "u", Yo = Symbol(), Xo;
 (function(e) {
 	e.direct = "direct", e.patchObject = "patch object", e.patchFunction = "patch function";
-})(Zo ||= {});
-var Qo = typeof window == "object" && window.window === window ? window : typeof self == "object" && self.self === self ? self : typeof global == "object" && global.global === global ? global : typeof globalThis == "object" ? globalThis : { HTMLElement: null };
-function $o(e, { autoBom: t = !1 } = {}) {
+})(Xo ||= {});
+var Zo = typeof window == "object" && window.window === window ? window : typeof self == "object" && self.self === self ? self : typeof global == "object" && global.global === global ? global : typeof globalThis == "object" ? globalThis : { HTMLElement: null };
+function Qo(e, { autoBom: t = !1 } = {}) {
 	return t && /^\s*(?:text\/\S*|application\/xml|\S*\/\S*\+xml)\s*;.*charset\s*=\s*utf-8/i.test(e.type) ? new Blob(["﻿", e], { type: e.type }) : e;
 }
-function es(e, t, n) {
+function $o(e, t, n) {
 	let r = new XMLHttpRequest();
 	r.open("GET", e), r.responseType = "blob", r.onload = function() {
-		as(r.response, t, n);
+		is(r.response, t, n);
 	}, r.onerror = function() {
 		console.error("could not download file");
 	}, r.send();
 }
-function ts(e) {
+function es(e) {
 	let t = new XMLHttpRequest();
 	t.open("HEAD", e, !1);
 	try {
@@ -3054,7 +3054,7 @@ function ts(e) {
 	} catch {}
 	return t.status >= 200 && t.status <= 299;
 }
-function ns(e) {
+function ts(e) {
 	try {
 		e.dispatchEvent(new MouseEvent("click"));
 	} catch {
@@ -3077,30 +3077,30 @@ function ns(e) {
 		e.dispatchEvent(t);
 	}
 }
-var rs = typeof navigator == "object" ? navigator : { userAgent: "" }, is = /Macintosh/.test(rs.userAgent) && /AppleWebKit/.test(rs.userAgent) && !/Safari/.test(rs.userAgent), as = Yo ? typeof HTMLAnchorElement < "u" && "download" in HTMLAnchorElement.prototype && !is ? os : "msSaveOrOpenBlob" in rs ? ss : cs : () => {};
-function os(e, t = "download", n) {
+var ns = typeof navigator == "object" ? navigator : { userAgent: "" }, rs = /Macintosh/.test(ns.userAgent) && /AppleWebKit/.test(ns.userAgent) && !/Safari/.test(ns.userAgent), is = Jo ? typeof HTMLAnchorElement < "u" && "download" in HTMLAnchorElement.prototype && !rs ? as : "msSaveOrOpenBlob" in ns ? os : ss : () => {};
+function as(e, t = "download", n) {
 	let r = document.createElement("a");
-	r.download = t, r.rel = "noopener", typeof e == "string" ? (r.href = e, r.origin === location.origin ? ns(r) : ts(r.href) ? es(e, t, n) : (r.target = "_blank", ns(r))) : (r.href = URL.createObjectURL(e), setTimeout(function() {
+	r.download = t, r.rel = "noopener", typeof e == "string" ? (r.href = e, r.origin === location.origin ? ts(r) : es(r.href) ? $o(e, t, n) : (r.target = "_blank", ts(r))) : (r.href = URL.createObjectURL(e), setTimeout(function() {
 		URL.revokeObjectURL(r.href);
 	}, 4e4), setTimeout(function() {
-		ns(r);
+		ts(r);
 	}, 0));
 }
-function ss(e, t = "download", n) {
+function os(e, t = "download", n) {
 	if (typeof e == "string") {
-		if (ts(e)) es(e, t, n);
+		if (es(e)) $o(e, t, n);
 		else {
 			let t = document.createElement("a");
 			t.href = e, t.target = "_blank", setTimeout(function() {
-				ns(t);
+				ts(t);
 			});
 		}
-	} else navigator.msSaveOrOpenBlob($o(e, n), t);
+	} else navigator.msSaveOrOpenBlob(Qo(e, n), t);
 }
-function cs(e, t, n, r) {
-	if (r ||= open("", "_blank"), r && (r.document.title = r.document.body.innerText = "downloading..."), typeof e == "string") return es(e, t, n);
-	let i = e.type === "application/octet-stream", a = /constructor/i.test(String(Qo.HTMLElement)) || "safari" in Qo, o = /CriOS\/[\d]+/.test(navigator.userAgent);
-	if ((o || i && a || is) && typeof FileReader < "u") {
+function ss(e, t, n, r) {
+	if (r ||= open("", "_blank"), r && (r.document.title = r.document.body.innerText = "downloading..."), typeof e == "string") return $o(e, t, n);
+	let i = e.type === "application/octet-stream", a = /constructor/i.test(String(Zo.HTMLElement)) || "safari" in Zo, o = /CriOS\/[\d]+/.test(navigator.userAgent);
+	if ((o || i && a || rs) && typeof FileReader < "u") {
 		let t = new FileReader();
 		t.onloadend = function() {
 			let e = t.result;
@@ -3114,11 +3114,11 @@ function cs(e, t, n, r) {
 		}, 4e4);
 	}
 }
-var { assign: ls } = Object;
-function us() {
+var { assign: cs } = Object;
+function ls() {
 	let e = Fe(!0), t = e.run(() => /* @__PURE__ */ en({})), n = [], r = [], i = Qt({
 		install(e) {
-			i._a = e, e.provide(Xo, i), e.config.globalProperties.$pinia = i, r.forEach((e) => n.push(e)), r = [];
+			i._a = e, e.provide(Yo, i), e.config.globalProperties.$pinia = i, r.forEach((e) => n.push(e)), r = [];
 		},
 		use(e) {
 			return this._a ? n.push(e) : r.push(e), this;
@@ -3131,20 +3131,20 @@ function us() {
 	});
 	return i;
 }
-var { assign: ds } = Object, fs = class {
+var { assign: us } = Object, ds = class {
 	#e;
 	createRoot() {
 		let e = document.createElement("div");
 		return e.classList.add("wfrp4e-compatibility-box-root"), e.dataset.theme = "wfrp4e-compatibility-box", e;
 	}
 	mount(e, t, n, r) {
-		this.unmount(), t.classList.add("wfrp4e-compatibility-box-app"), t.replaceChildren(e), this.#e = Ko(n, r), this.#e.use(us()), this.#e.mount(e);
+		this.unmount(), t.classList.add("wfrp4e-compatibility-box-app"), t.replaceChildren(e), this.#e = Go(n, r), this.#e.use(ls()), this.#e.mount(e);
 	}
 	unmount() {
 		this.#e?.unmount(), this.#e = void 0;
 	}
-}, ps = class extends foundry.applications.api.ApplicationV2 {
-	#e = new fs();
+}, fs = class extends foundry.applications.api.ApplicationV2 {
+	#e = new ds();
 	getVueProps() {}
 	async _renderHTML(e, t) {
 		return this.#e.createRoot();
@@ -3157,19 +3157,19 @@ var { assign: ds } = Object, fs = class {
 	}
 };
 // src/module/foundry/notifications/notify-user.ts
-function ms(e, t) {
+function ps(e, t) {
 	t === void 0 ? console.error(e) : console.error(e, t);
 }
-function hs(e, t) {
-	ms(e, t), ui?.notifications?.error(e);
+function ms(e, t) {
+	ps(e, t), ui?.notifications?.error(e);
 }
 // src/module/foundry/integrations/is-module-active.ts
-function U(e) {
+function W(e) {
 	if (typeof game > "u" || !game) throw Error("Optional module integrations require an initialized Foundry game.");
 	return game.modules.get(e)?.active === !0;
 }
 // src/module/foundry/settings/optional-features.ts
-var gs = {
+var hs = {
 	simpleCalendar: {
 		settingKey: "simpleCalendarEnabled",
 		targetModuleIds: ["foundryvtt-simple-calendar-reborn"]
@@ -3199,11 +3199,11 @@ var gs = {
 		targetModuleIds: ["fvtt-paper-doll-ui", "enhancedcombathud"]
 	}
 };
-function _s(e) {
-	return gs[e].targetModuleIds.every((e) => U(e));
+function gs(e) {
+	return hs[e].targetModuleIds.every((e) => W(e));
 }
 // src/module/foundry/integrations/bossbar/constants.ts
-var vs = "bossbar", W = {
+var _s = "bossbar", vs = {
 	automatic: "bossBarAutoSelect",
 	frameless: "bossBarRemoveFrame",
 	stacked: "bossBarStackWounds",
@@ -3263,8 +3263,8 @@ function Ts(e) {
 		"keepImportedContentTidy"
 	].includes(e)) return "world";
 	if ([
-		...Object.values(gs).map((e) => e.settingKey),
-		...Object.values(W),
+		...Object.values(hs).map((e) => e.settingKey),
+		...Object.values(vs),
 		"argonCombatItemPatterns"
 	].includes(e)) return "integrations";
 }
@@ -3321,9 +3321,9 @@ function As(e) {
 	return Object.fromEntries([...e.controls, ...e.actions.flatMap((e) => e.controls)].map((e) => [e.key, e.value]));
 }
 // src/module/apps/settings-groups/view/SettingControl.vue?vue&type=script&setup=true&lang.ts
-var js = { class: "tw:flex tw:flex-col tw:gap-1" }, Ms = { class: "tw:font-semibold" }, Ns = ["value"], Ps = { class: "tw:text-sm tw:opacity-80" }, Fs = /* @__PURE__ */ or({
+var js = { class: "tw:flex tw:flex-col tw:gap-1" }, Ms = { class: "tw:font-semibold" }, Ns = ["value"], Ps = { class: "tw:text-sm tw:opacity-80" }, Fs = /* @__PURE__ */ ar({
 	__name: "SettingControl",
-	props: /*@__PURE__*/ Lr({ control: {} }, {
+	props: /*@__PURE__*/ Ir({ control: {} }, {
 		modelValue: {
 			type: [Boolean, String],
 			required: !0
@@ -3332,36 +3332,36 @@ var js = { class: "tw:flex tw:flex-col tw:gap-1" }, Ms = { class: "tw:font-semib
 	}),
 	emits: ["update:modelValue"],
 	setup(e) {
-		let t = e, n = ni(e, "modelValue"), r = `wfrp-group-${t.control.key}`;
-		return (t, i) => (z(), B("div", js, [e.control.type === Boolean ? (z(), B("label", {
+		let t = e, n = ti(e, "modelValue"), r = `wfrp-group-${t.control.key}`;
+		return (t, i) => (B(), V("div", js, [e.control.type === Boolean ? (B(), V("label", {
 			key: 0,
 			for: r,
 			class: "tw:flex tw:items-center tw:gap-2"
-		}, [Hn(V("input", {
+		}, [Vn(H("input", {
 			id: r,
 			"onUpdate:modelValue": i[0] ||= (e) => n.value = e,
 			type: "checkbox",
 			class: "tw:dui-checkbox tw:dui-checkbox-sm"
-		}, null, 512), [[No, n.value]]), V("span", Ms, je(e.control.name), 1)])) : (z(), B(L, { key: 1 }, [V("label", {
+		}, null, 512), [[Mo, n.value]]), H("span", Ms, je(e.control.name), 1)])) : (B(), V(R, { key: 1 }, [H("label", {
 			for: r,
 			class: "tw:font-semibold"
-		}, je(e.control.name), 1), e.control.choices ? Hn((z(), B("select", {
+		}, je(e.control.name), 1), e.control.choices ? Vn((B(), V("select", {
 			key: 0,
 			id: r,
 			"onUpdate:modelValue": i[1] ||= (e) => n.value = e,
 			class: "tw:dui-select tw:dui-select-sm tw:w-full tw:min-w-0"
-		}, [(z(!0), B(L, null, jr(e.control.choices, (e, t) => (z(), B("option", {
+		}, [(B(!0), V(R, null, Ar(e.control.choices, (e, t) => (B(), V("option", {
 			key: t,
 			value: t
-		}, je(e), 9, Ns))), 128))], 512)), [[Fo, n.value]]) : Hn((z(), B("input", {
+		}, je(e), 9, Ns))), 128))], 512)), [[Po, n.value]]) : Vn((B(), V("input", {
 			key: 1,
 			id: r,
 			"onUpdate:modelValue": i[2] ||= (e) => n.value = e,
 			type: "text",
 			class: "tw:dui-input tw:dui-input-sm tw:w-full tw:min-w-0"
-		}, null, 512)), [[Mo, n.value]])], 64)), V("p", Ps, je(e.control.hint) + je(e.control.requiresReload && !/reload/i.test(e.control.hint) ? " Requires a reload." : ""), 1)]));
+		}, null, 512)), [[jo, n.value]])], 64)), H("p", Ps, je(e.control.hint) + je(e.control.requiresReload && !/reload/i.test(e.control.hint) ? " Requires a reload." : ""), 1)]));
 	}
-}), Is = { class: "tw:flex tw:min-h-0 tw:flex-1 tw:flex-col tw:gap-4 tw:overflow-auto" }, Ls = { class: "tw:dui-fieldset-legend" }, Rs = { class: "tw:text-sm tw:opacity-80" }, zs = ["disabled", "onClick"], Bs = { key: 0 }, Vs = { role: "status" }, Hs = { class: "tw:flex tw:gap-2" }, Us = ["disabled"], Ws = ["disabled"], Gs = /* @__PURE__ */ or({
+}), Is = { class: "tw:flex tw:min-h-0 tw:flex-1 tw:flex-col tw:gap-4 tw:overflow-auto" }, Ls = { class: "tw:dui-fieldset-legend" }, Rs = { class: "tw:text-sm tw:opacity-80" }, zs = ["disabled", "onClick"], Bs = { key: 0 }, Vs = { role: "status" }, Hs = { class: "tw:flex tw:gap-2" }, Us = ["disabled"], Ws = ["disabled"], Gs = /* @__PURE__ */ ar({
 	__name: "SettingsGroupApp",
 	props: {
 		hint: {},
@@ -3384,15 +3384,15 @@ var js = { class: "tw:flex tw:flex-col tw:gap-1" }, Ms = { class: "tw:font-semib
 				a.value = !1;
 			}
 		}
-		return (t, c) => (z(), B("form", {
+		return (t, c) => (B(), V("form", {
 			class: "tw:flex tw:h-full tw:min-h-0 tw:flex-col tw:gap-3",
-			onSubmit: c[1] ||= Ho(() => {}, ["prevent"]),
+			onSubmit: c[1] ||= Vo(() => {}, ["prevent"]),
 			onChange: c[2] ||= (e) => i.value = !0,
 			onInput: c[3] ||= (e) => i.value = !0
 		}, [
-			V("p", null, je(e.hint), 1),
-			V("section", Is, [
-				(z(!0), B(L, null, jr(e.layout.controls, (e) => (z(), na(Fs, {
+			H("p", null, je(e.hint), 1),
+			H("section", Is, [
+				(B(!0), V(R, null, Ar(e.layout.controls, (e) => (B(), ta(Fs, {
 					key: e.key,
 					modelValue: n[e.key],
 					"onUpdate:modelValue": (t) => n[e.key] = t,
@@ -3402,22 +3402,22 @@ var js = { class: "tw:flex tw:flex-col tw:gap-1" }, Ms = { class: "tw:font-semib
 					"onUpdate:modelValue",
 					"control"
 				]))), 128)),
-				(z(!0), B(L, null, jr(e.layout.actions, (e) => (z(), B("fieldset", {
+				(B(!0), V(R, null, Ar(e.layout.actions, (e) => (B(), V("fieldset", {
 					key: e.key,
 					class: "tw:dui-fieldset tw:flex tw:flex-col tw:gap-2"
 				}, [
-					V("legend", Ls, je(e.name), 1),
-					V("p", Rs, je(e.hint), 1),
-					V("button", {
+					H("legend", Ls, je(e.name), 1),
+					H("p", Rs, je(e.hint), 1),
+					H("button", {
 						type: "button",
 						class: "tw:dui-btn tw:dui-btn-sm tw:self-start",
 						disabled: a.value || i.value,
 						onClick: (t) => s(e.key)
-					}, [V("i", {
+					}, [H("i", {
 						class: xe(e.icon),
 						"aria-hidden": "true"
-					}, null, 2), da(" " + je(e.label), 1)], 8, zs),
-					(z(!0), B(L, null, jr(e.controls, (e) => (z(), na(Fs, {
+					}, null, 2), ua(" " + je(e.label), 1)], 8, zs),
+					(B(!0), V(R, null, Ar(e.controls, (e) => (B(), ta(Fs, {
 						key: e.key,
 						modelValue: n[e.key],
 						"onUpdate:modelValue": (t) => n[e.key] = t,
@@ -3428,29 +3428,29 @@ var js = { class: "tw:flex tw:flex-col tw:gap-1" }, Ms = { class: "tw:font-semib
 						"control"
 					]))), 128))
 				]))), 128)),
-				!rn(r) && !e.layout.actions.length ? (z(), B("p", Bs, " No supported modules are currently available for this group. ")) : fa("", !0)
+				!rn(r) && !e.layout.actions.length ? (B(), V("p", Bs, " No supported modules are currently available for this group. ")) : da("", !0)
 			]),
-			V("p", Vs, je(i.value ? "Unsaved changes. Save before running a setup action, or close to discard." : e.reloadRequired ? "Saved. Reload connected clients to activate feature changes." : "Changes take effect when you save. Setup actions open their own review."), 1),
-			V("div", Hs, [rn(r) ? (z(), B("button", {
+			H("p", Vs, je(i.value ? "Unsaved changes. Save before running a setup action, or close to discard." : e.reloadRequired ? "Saved. Reload connected clients to activate feature changes." : "Changes take effect when you save. Setup actions open their own review."), 1),
+			H("div", Hs, [rn(r) ? (B(), V("button", {
 				key: 0,
 				type: "button",
 				class: "tw:dui-btn tw:dui-btn-primary tw:flex-1",
 				disabled: a.value,
 				onClick: o
-			}, " Save Settings ", 8, Us)) : fa("", !0), e.reloadRequired ? (z(), B("button", {
+			}, " Save Settings ", 8, Us)) : da("", !0), e.reloadRequired ? (B(), V("button", {
 				key: 1,
 				type: "button",
 				class: "tw:dui-btn tw:flex-1",
 				disabled: a.value,
 				onClick: c[0] ||= (...t) => e.reload && e.reload(...t)
-			}, " Reload Foundry ", 8, Ws)) : fa("", !0)])
+			}, " Reload Foundry ", 8, Ws)) : da("", !0)])
 		], 32));
 	}
 });
 // src/module/apps/settings-groups/view/SettingsGroupApplication.ts
 function Ks(e) {
 	let t = bs[e];
-	return class extends ps {
+	return class extends fs {
 		static DEFAULT_OPTIONS = {
 			id: `wfrp-settings-${e}`,
 			window: {
@@ -3478,7 +3478,7 @@ function Ks(e) {
 					try {
 						this.#e = await Os(e, n, t) || this.#e, ui?.notifications?.info(this.#e ? "Settings saved. Reload connected clients to activate feature changes." : "Compatibility Box settings saved.");
 					} catch (e) {
-						hs(e instanceof Error ? e.message : String(e), e);
+						ms(e instanceof Error ? e.message : String(e), e);
 					}
 					await this.render(!0);
 				},
@@ -3488,7 +3488,7 @@ function Ks(e) {
 						let t = r.find(([t]) => t === e)?.[1];
 						t && await new t.type().render(!0);
 					} catch (e) {
-						hs(e instanceof Error ? e.message : String(e), e);
+						ms(e instanceof Error ? e.message : String(e), e);
 					}
 				},
 				reload: async () => {
@@ -4715,9 +4715,9 @@ function bc(e, t, n, r) {
 }
 // src/module/foundry/settings/is-optional-feature-enabled.ts
 function Y(e) {
-	if (!_s(e)) return !1;
-	if (e === "bossBar") return game?.system.id === "wfrp4e" && ys.some((e) => game?.settings.get("wfrp4e-compatibility-box", W[e]) === !0);
-	let t = gs[e].settingKey;
+	if (!gs(e)) return !1;
+	if (e === "bossBar") return game?.system.id === "wfrp4e" && ys.some((e) => game?.settings.get("wfrp4e-compatibility-box", vs[e]) === !0);
+	let t = hs[e].settingKey;
 	return t !== null && game?.settings.get("wfrp4e-compatibility-box", t) !== !1;
 }
 // src/module/functions/settings-presets/values.ts
@@ -4884,7 +4884,7 @@ function Mc() {
 	return !r || e.calendar !== n.id ? !1 : X(r.years, n.years) && X(r.days, n.days) && r.months.values.length === n.months.values.length && n.months.values.every((e, t) => Object.entries(e).every(([e, n]) => X(r.months.values[t]?.[e], n)));
 }
 function Nc() {
-	U("simple-timekeeping") && Y("simpleTimekeeping") && game?.system.id === "wfrp4e" && Hooks.once("initSimpleTimekeeping", () => {
+	W("simple-timekeeping") && Y("simpleTimekeeping") && game?.system.id === "wfrp4e" && Hooks.once("initSimpleTimekeeping", () => {
 		Ec(game.time, Mc);
 	});
 }
@@ -5865,7 +5865,7 @@ function ql() {
 				try {
 					await Kl();
 				} catch (e) {
-					hs(e instanceof Error ? e.message : String(e), e);
+					ms(e instanceof Error ? e.message : String(e), e);
 				}
 				return this;
 			}
@@ -5934,7 +5934,7 @@ function Yl() {
 				try {
 					await Jl();
 				} catch (e) {
-					hs(e instanceof Error ? e.message : String(e), e);
+					ms(e instanceof Error ? e.message : String(e), e);
 				}
 				return this;
 			}
@@ -5998,19 +5998,32 @@ function Zl(e, t) {
 			label: n
 		}]
 	});
-	return [
-		i,
+	return $l([i, ...a], [
 		s,
 		c(Xl.unconscious, "unconscious", "Unconscious"),
-		c(Xl.dead, "dead", "Gone to Morr..."),
-		...a
-	];
+		c(Xl.dead, "dead", "Gone to Morr...")
+	]);
 }
-// src/module/foundry/settings/preset-runtime/values.ts
-function Ql(e, t) {
-	return t instanceof foundry.abstract.DataModel ? t = t.toObject() : e.type instanceof foundry.data.fields.DataField && (t = e.type.toObject(t)), Tc(t);
+function Ql(e) {
+	let t = e && typeof e == "object" && !Array.isArray(e) ? e.name : null;
+	return Object.values(Xl).includes(t);
 }
 function $l(e, t) {
+	return e.length ? [
+		e[0],
+		...t,
+		...e.slice(1)
+	] : t;
+}
+var eu = {
+	select: (e) => Array.isArray(e) ? e.filter(Ql) : e,
+	merge: (e, t) => Array.isArray(e) && Array.isArray(t) ? $l(e.filter((e) => !Ql(e)), t.filter(Ql)) : t
+};
+// src/module/foundry/settings/preset-runtime/values.ts
+function tu(e, t) {
+	return t instanceof foundry.abstract.DataModel ? t = t.toObject() : e.type instanceof foundry.data.fields.DataField && (t = e.type.toObject(t)), Tc(t);
+}
+function nu(e, t) {
 	let n = e.type, r = Tc(t);
 	if (n instanceof foundry.data.fields.DataField) r = Tc(n.clean(r)), n.validate(r, {
 		fallback: !1,
@@ -6021,40 +6034,41 @@ function $l(e, t) {
 	if (!X(t, r)) throw Error("Preset value does not match this world's setting schema.");
 }
 // src/module/foundry/integrations/health-estimate/preset.ts
-var eu = "healthEstimate", tu = "core.estimations", nu = {
+var ru = "healthEstimate", iu = "core.estimations", au = {
 	title: "Health Estimate",
 	watchSettings: ["wfrp4e.uiaCrits"],
+	settingParts: { [`${ru}.${iu}`]: eu },
 	enabled: () => {
-		let e = game?.modules.get(eu)?.version;
+		let e = game?.modules.get(ru)?.version;
 		return Y("healthEstimate") && game?.system.id === "wfrp4e" && !!e && !foundry.utils.isNewerVersion("36.1.0", e);
 	},
 	additionalSettings: () => {
-		let e = game?.settings.settings?.get(`${eu}.${tu}`);
+		let e = game?.settings.settings?.get(`${ru}.${iu}`);
 		if (!e) throw Error("Health Estimate's estimation setting is unavailable. Version 36.1.0 or newer is required.");
-		let t = Ql(e, game?.settings.get(eu, tu)), n = game?.settings.get("wfrp4e", "uiaCrits") === !0;
+		let t = tu(e, game?.settings.get(ru, iu)), n = game?.settings.get("wfrp4e", "uiaCrits") === !0;
 		return [...n ? [{
-			namespace: eu,
+			namespace: ru,
 			key: "core.NPCsJustDie",
 			value: !1
 		}] : [], {
-			namespace: eu,
-			key: tu,
+			namespace: ru,
+			key: iu,
 			value: Zl(t, n)
 		}];
 	}
-}, ru = /* @__PURE__ */ new WeakSet(), iu = !1;
-function au(t) {
-	if (!nu.enabled?.()) return;
+}, ou = /* @__PURE__ */ new WeakSet(), su = !1;
+function cu(t) {
+	if (!au.enabled?.()) return;
 	let n = game && Reflect.get(game, "healthEstimate");
 	if (!n || typeof n.isDead != "function") {
-		if (t === "ready" && !iu) {
-			iu = !0;
+		if (t === "ready" && !su) {
+			su = !0;
 			let t = "Compatibility Box: Health Estimate's death check (game.healthEstimate.isDead) is unavailable, so WFRP death detection was not installed. Health Estimate is using its own death detection.";
 			console.error(`${e} | ${t}`), game?.user?.isGM && ui?.notifications?.error(t, { permanent: !0 });
 		}
 		return;
 	}
-	if (ru.has(n)) return;
+	if (ou.has(n)) return;
 	let r = n.isDead;
 	n.isDead = function(e, t) {
 		return e.actor && [
@@ -6062,160 +6076,160 @@ function au(t) {
 			"npc",
 			"creature"
 		].includes(e.actor.type) ? e.actor.statuses.has("dead") : r.call(this, e, t);
-	}, ru.add(n);
+	}, ou.add(n);
 }
 // src/module/foundry/integrations/foundryvtt-simple-calendar-reborn/preset.ts
-var ou = "foundryvtt-simple-calendar-reborn";
-function su() {
-	let e = game?.settings.get(ou, "calendar-configuration");
+var lu = "foundryvtt-simple-calendar-reborn";
+function uu() {
+	let e = game?.settings.get(lu, "calendar-configuration");
 	if (!Array.isArray(e) || e.length) return e;
 	let t = globalThis.SimpleCalendar?.api;
 	return JSON.parse(JSON.stringify(t?.getAllCalendars() ?? e));
 }
-var cu = {
+var du = {
 	title: "Simple Calendar Reborn — WFRP Imperial Calendar",
 	enabled: () => game?.system.id === "wfrp4e" && Y("simpleCalendar"),
 	additionalSettings: () => [{
-		namespace: ou,
+		namespace: lu,
 		key: "calendar-configuration",
-		value: kc(su(), game?.settings.get(ou, "active-calendar"), game.time.worldTime, Y("simpleTimekeeping"))
+		value: kc(uu(), game?.settings.get(lu, "active-calendar"), game.time.worldTime, Y("simpleTimekeeping"))
 	}]
 };
 // src/module/foundry/integrations/bossbar/legacy-preferences.ts
-function lu(t) {
+function fu(t) {
 	return game?.settings.storage?.get("world")?.getSetting(`${e}.${t}`)?.value;
 }
-function uu() {
-	return lu("bossBarEnabled") === !1;
+function pu() {
+	return fu("bossBarEnabled") === !1;
 }
 // src/module/foundry/integrations/bossbar/preset.ts
-function du() {
+function mu() {
 	return game?.settings.get("wfrp4e", "uiaCrits") === !0;
 }
-var fu = {
+var hu = {
 	title: "Boss Bar",
 	watchSettings: ["wfrp4e.uiaCrits"],
-	ignoreSetting: W.ignorePrompt,
-	defaultIgnorePrompt: () => uu() || lu("bossBarIgnoreSetupPrompt") === !0,
+	ignoreSetting: vs.ignorePrompt,
+	defaultIgnorePrompt: () => pu() || fu("bossBarIgnoreSetupPrompt") === !0,
 	enabled: () => game?.system.id === "wfrp4e",
 	additionalSettings: () => {
-		if (!du() || game?.settings.get("wfrp4e-compatibility-box", W.stacked) !== !0) return [];
-		let e = game?.settings.get(vs, "barStyles"), t = e.find((e) => e.id === "segmented");
+		if (!mu() || game?.settings.get("wfrp4e-compatibility-box", vs.stacked) !== !0) return [];
+		let e = game?.settings.get(_s, "barStyles"), t = e.find((e) => e.id === "segmented");
 		return t && e[0] !== t ? [{
-			namespace: vs,
+			namespace: _s,
 			key: "barStyles",
 			value: [t, ...e.filter((e) => e !== t)]
 		}] : [];
 	}
-}, pu = "#a51414d8", mu = "#7e1717dc", hu = "#b31f18d8", gu = "#b01832d8", _u = "#861a24d8", vu = "#541e1ed8", yu = "#6a0e0ed8", bu = "#6f3518e0", xu = "#621010e0", Su = "#771616dc", Cu = "#440707d8", wu = "#14101490", Tu = "#0b080de8", Eu = [
+}, gu = "#a51414d8", _u = "#7e1717dc", vu = "#b31f18d8", yu = "#b01832d8", bu = "#861a24d8", xu = "#541e1ed8", Su = "#6a0e0ed8", Cu = "#6f3518e0", wu = "#621010e0", Tu = "#771616dc", Eu = "#440707d8", Du = "#14101490", Ou = "#0b080de8", ku = [
 	["Jabberslythe", "#78d61be8"],
-	["Chameleon Skink", yu],
-	["Kroxigor", yu],
-	["Saurus", yu],
-	["Suarus", yu],
-	["Skink", yu],
-	["Slann", yu],
-	["Reptile", yu],
-	["Ogre Gorger", vu],
-	["Gorger", vu],
-	["Orca", pu],
-	["Bloodletter", Tu],
-	["Chaos Fury", Tu],
-	["Blue Horror", Tu],
-	["Pink Horror", Tu],
-	["Nurgling", Tu],
-	["Greater Daemon", Tu],
-	["Daemon Prince", Tu],
-	["Lesser Demon", Tu],
-	["Daemon", Tu],
-	["Demon", Tu],
-	["Rat Ogre", Su],
-	["Wolf Rat", Su],
-	["Skaven", Su],
-	["Bray Shaman", xu],
-	["Beastman", xu],
-	["Beastmen", xu],
-	["Bestigor", xu],
-	["Minotaur", xu],
-	["Pestigor", xu],
-	["Razorgor", xu],
-	["Ungor", xu],
-	["Gor", xu],
-	["Greenskin", bu],
-	["Forest Goblin", bu],
-	["Night Goblin", bu],
-	["Hobgoblin", bu],
-	["Goblin", bu],
-	["Black Orc", bu],
-	["Orc", bu],
-	["Snotling", bu],
-	["Squig", bu],
-	["Skeleton", wu],
-	["Ghost", wu],
-	["Tomb Banshee", wu],
-	["Banshee", wu],
-	["Undead", Cu],
-	["Vampire", Cu],
-	["Ghoul", Cu],
-	["Wight", Cu],
-	["Liche", Cu],
-	["Maurngul", Cu],
-	["Mourngul", Cu],
-	["Human", pu],
-	["Dwarf", mu],
-	["Halfling", hu],
-	["High Elf", gu],
-	["helf", gu],
-	["Wood Elf", _u],
-	["welf", _u],
-	["Ogre", vu]
+	["Chameleon Skink", Su],
+	["Kroxigor", Su],
+	["Saurus", Su],
+	["Suarus", Su],
+	["Skink", Su],
+	["Slann", Su],
+	["Reptile", Su],
+	["Ogre Gorger", xu],
+	["Gorger", xu],
+	["Orca", gu],
+	["Bloodletter", Ou],
+	["Chaos Fury", Ou],
+	["Blue Horror", Ou],
+	["Pink Horror", Ou],
+	["Nurgling", Ou],
+	["Greater Daemon", Ou],
+	["Daemon Prince", Ou],
+	["Lesser Demon", Ou],
+	["Daemon", Ou],
+	["Demon", Ou],
+	["Rat Ogre", Tu],
+	["Wolf Rat", Tu],
+	["Skaven", Tu],
+	["Bray Shaman", wu],
+	["Beastman", wu],
+	["Beastmen", wu],
+	["Bestigor", wu],
+	["Minotaur", wu],
+	["Pestigor", wu],
+	["Razorgor", wu],
+	["Ungor", wu],
+	["Gor", wu],
+	["Greenskin", Cu],
+	["Forest Goblin", Cu],
+	["Night Goblin", Cu],
+	["Hobgoblin", Cu],
+	["Goblin", Cu],
+	["Black Orc", Cu],
+	["Orc", Cu],
+	["Snotling", Cu],
+	["Squig", Cu],
+	["Skeleton", Du],
+	["Ghost", Du],
+	["Tomb Banshee", Du],
+	["Banshee", Du],
+	["Undead", Eu],
+	["Vampire", Eu],
+	["Ghoul", Eu],
+	["Wight", Eu],
+	["Liche", Eu],
+	["Maurngul", Eu],
+	["Mourngul", Eu],
+	["Human", gu],
+	["Dwarf", _u],
+	["Halfling", vu],
+	["High Elf", yu],
+	["helf", yu],
+	["Wood Elf", bu],
+	["welf", bu],
+	["Ogre", xu]
 ];
-function Du() {
+function Au() {
 	let e = {};
-	for (let [t, n] of Eu) e[t] = n, e[t.toLowerCase()] ??= n;
+	for (let [t, n] of ku) e[t] = n, e[t.toLowerCase()] ??= n;
 	return e;
 }
-function Ou(e) {
+function ju(e) {
 	return !e || typeof e != "object" || Array.isArray(e) ? {} : Object.fromEntries(Object.entries(e).filter((e) => e[0].length > 0 && typeof e[1] == "string"));
 }
-function ku(e = {}) {
-	let t = Du();
+function Mu(e = {}) {
+	let t = Au();
 	for (let [n, r] of Object.entries(e)) {
-		let e = t[n] ?? (r ? t[r] : void 0) ?? pu;
+		let e = t[n] ?? (r ? t[r] : void 0) ?? gu;
 		t[n] ??= e, r && (t[r] ??= e);
 	}
 	return t;
 }
-function Au(e, t = {}) {
-	let n = Ou(e);
-	for (let [e, r] of Object.entries(ku(t))) n[e] ??= r;
+function Nu(e, t = {}) {
+	let n = ju(e);
+	for (let [e, r] of Object.entries(Mu(t))) n[e] ??= r;
 	return n;
 }
 // src/module/foundry/integrations/splatter/constants.ts
-var ju = "splatter", Mu = "BloodSheetData", Nu = {
+var Pu = "splatter", Fu = "BloodSheetData", Iu = {
 	title: "Splatter",
 	ignoreSetting: "splatterIgnoreSetupPrompt",
 	menuKey: "configureSplatter",
 	additionalSettings: () => [{
-		namespace: ju,
-		key: Mu,
-		value: Au(game?.settings.get(ju, Mu), game?.wfrp4e?.config.species ?? {})
+		namespace: Pu,
+		key: Fu,
+		value: Nu(game?.settings.get(Pu, Fu), game?.wfrp4e?.config.species ?? {})
 	}]
-}, Pu = {
+}, Lu = {
 	currentHpPath: "status.wounds.value",
 	maxHpPath: "status.wounds.max",
 	woundsSystem: !1
-}, Fu = {}, Iu = {
+}, Ru = {}, zu = {
 	"core.deathState": !0,
 	"core.deathStateName": "Gone to Morr..."
-}, Lu = {}, Ru = {
+}, Bu = {}, Vu = {
 	creatureType: "details.species.value",
 	creatureTypeCustom: "",
 	currentHp: "status.wounds.value",
 	maxHp: "status.wounds.max",
 	useWounds: !1,
 	useBloodsheet: !0
-}, zu = {
+}, Hu = {
 	bossbar: { description: "Use WFRP Wounds paths and the compatible stacked-bar configuration." },
 	splatter: { description: "Use WFRP Wounds and species for blood effects while preserving custom colors." },
 	healthEstimate: { description: "Use WFRP Wounds labels: Unconscious at zero under core rules, Mortal Peril! under Up in Arms, Bloodied at 50%, and Gone to Morr... for the Dead condition. Preserve custom and vehicle tables. Recommend disabling NPCs Just Die only under Up in Arms; leave it alone under core." },
@@ -6223,7 +6237,7 @@ var ju = "splatter", Mu = "BloodSheetData", Nu = {
 	"foundryvtt-simple-calendar-reborn": { description: "Replace the active calendar with the standard 400-day Imperial calendar at the current Foundry world timestamp. Existing dates may display differently; timestamps and notes are not migrated. Keeps other calendars and note categories. With ST&C enabled, its clock controls advance time and Simple Calendar follows Foundry time in third-party mode with automatic clock speed zero; use ST&C to change dates and advance time. Pause running clocks during setup." }
 };
 // src/module/functions/settings-presets/sources.ts
-function Bu(e) {
+function Uu(e) {
 	return Object.fromEntries(Object.entries(e).map(([e, t]) => {
 		let n = e.slice(e.lastIndexOf("/") + 1);
 		if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]*\.json$/.test(n)) throw Error(`Invalid settings preset namespace filename: ${e}`);
@@ -6236,7 +6250,7 @@ function Bu(e) {
 	}));
 }
 // src/module/functions/settings-presets/metadata.ts
-function Vu(e, t) {
+function Wu(e, t) {
 	if (!e || typeof e != "object" || Array.isArray(e)) throw Error("Settings preset metadata must be an object.");
 	return Object.fromEntries(Object.entries(e).map(([e, n]) => {
 		if (!t.includes(e)) throw Error(`Metadata has no settings source: ${e}`);
@@ -6247,68 +6261,68 @@ function Vu(e, t) {
 	}));
 }
 // src/module/foundry/settings/presets/sources.ts
-var Hu = Bu(/* #__PURE__ */ Object.assign({
-	"/src/settings/bossbar.json": Pu,
-	"/src/settings/foundryvtt-simple-calendar-reborn.json": Fu,
-	"/src/settings/healthEstimate.json": Iu,
-	"/src/settings/simple-timekeeping.json": Lu,
-	"/src/settings/splatter.json": Ru
-})), Uu = Vu(Object.values([zu])[0] ?? {}, Object.keys(Hu)), Wu = {
-	"foundryvtt-simple-calendar-reborn": cu,
+var Gu = Uu(/* #__PURE__ */ Object.assign({
+	"/src/settings/bossbar.json": Lu,
+	"/src/settings/foundryvtt-simple-calendar-reborn.json": Ru,
+	"/src/settings/healthEstimate.json": zu,
+	"/src/settings/simple-timekeeping.json": Bu,
+	"/src/settings/splatter.json": Vu
+})), Ku = Wu(Object.values([Hu])[0] ?? {}, Object.keys(Gu)), qu = {
+	"foundryvtt-simple-calendar-reborn": du,
 	"simple-timekeeping": jc,
-	bossbar: fu,
-	healthEstimate: nu,
-	splatter: Nu
+	bossbar: hu,
+	healthEstimate: au,
+	splatter: Iu
 };
-function Gu(e) {
-	if (!Object.hasOwn(Hu, e)) throw Error(`No settings preset exists for ${e}.`);
+function Ju(e) {
+	if (!Object.hasOwn(Gu, e)) throw Error(`No settings preset exists for ${e}.`);
 	return {
 		namespace: e,
-		values: Hu[e],
-		...Wu[e],
-		...Uu[e]
+		values: Gu[e],
+		...qu[e],
+		...Ku[e]
 	};
 }
-function Ku() {
-	return Object.keys(Hu).sort().map(Gu);
+function Yu() {
+	return Object.keys(Gu).sort().map(Ju);
 }
 // src/module/functions/settings-presets/wfrp.ts
-function qu(e, t) {
-	return t === "wfrp4e" ? [...e].sort((e, t) => Number(Ju(e)) - Number(Ju(t))) : [...e];
+function Xu(e, t) {
+	return t === "wfrp4e" ? [...e].sort((e, t) => Number(Zu(e)) - Number(Zu(t))) : [...e];
 }
-function Ju({ namespace: e, key: t }) {
+function Zu({ namespace: e, key: t }) {
 	return e === "wfrp4e" && t === "useGroupAdvantage";
 }
-function Yu({ namespace: e, key: t }) {
+function Qu({ namespace: e, key: t }) {
 	return e === "wfrp4e" && ["homebrew", "customCursor"].includes(t) || e === "wfrp4e-rnhd" && ["showClock", "syncClock"].includes(t);
 }
-function Xu({ namespace: e, key: t, value: n }) {
+function $u({ namespace: e, key: t, value: n }) {
 	return e !== "wfrp4e" || t !== "tableSettings" || !n || typeof n != "object" ? [] : [...new Set(Object.values(n).flatMap((e) => String(e).split(",").filter(Boolean)))];
 }
 // src/module/foundry/settings/preset-runtime/coordination.ts
-function Zu() {
+function ed() {
 	let e = [...game?.modules.values() ?? []].filter((e) => e.active).map((e) => e.api?.settingsPresetCoordinator).filter((e) => e?.version === 1);
 	if (e.length > 1) throw Error("Multiple settings coordinators are active; disable the duplicate before applying presets.");
 	return e[0];
 }
-function Qu(e, t) {
-	return Zu()?.plan(e, t) ?? {
+function td(e, t) {
+	return ed()?.plan(e, t) ?? {
 		entries: t,
 		excluded: [],
 		conflicts: []
 	};
 }
-async function $u(e, t) {
+async function nd(e, t) {
 	if (!game?.ready || !game.user?.isGM) throw Error("A ready GM session is required.");
-	return await Zu()?.resolve(e, t) ?? !0;
+	return await ed()?.resolve(e, t) ?? !0;
 }
 // src/module/foundry/settings/preset-runtime/engine.ts
-function ed(e) {
+function rd(e) {
 	return e === "core" || e === game?.system.id || game?.modules.get(e)?.active === !0;
 }
-function td(e, t) {
+function id(e, t) {
 	if (!game?.ready || !game.user?.isGM) throw Error("A ready GM session is required to inspect settings presets.");
-	let n = Qu(e, t), r = {
+	let n = td(e, t), r = {
 		changes: [],
 		unchanged: [],
 		skipped: [],
@@ -6321,13 +6335,13 @@ function td(e, t) {
 	};
 	for (let e of n.entries) {
 		let t = `${e.namespace}.${e.key}`, n = game.settings.settings?.get(t);
-		if (!ed(e.namespace) || !n || n.scope !== "world") r.skipped.push({
+		if (!rd(e.namespace) || !n || n.scope !== "world") r.skipped.push({
 			id: t,
 			reason: "World setting is unavailable or its namespace is not active"
 		});
 		else try {
-			$l(n, e.value), game.system.id === "wfrp4e" && r.missingTables.push(...Xu(e).filter((e) => !(game?.collections?.get("RollTable"))?.get(e)));
-			let i = Ql(n, game.settings.get(e.namespace, e.key));
+			nu(n, e.value), game.system.id === "wfrp4e" && r.missingTables.push(...$u(e).filter((e) => !(game?.collections?.get("RollTable"))?.get(e)));
+			let i = tu(n, game.settings.get(e.namespace, e.key));
 			if (X(i, e.value)) {
 				r.unchanged.push(t);
 				continue;
@@ -6336,7 +6350,7 @@ function td(e, t) {
 				...e,
 				current: i,
 				label: n.name ? game.i18n.localize(n.name) : t
-			}), r.requiresReload ||= !!n.requiresReload || game.system.id === "wfrp4e" && (Yu(e) || Ju(e)), r.automaticReload ||= game.system.id === "wfrp4e" && Ju(e);
+			}), r.requiresReload ||= !!n.requiresReload || game.system.id === "wfrp4e" && (Qu(e) || Zu(e)), r.automaticReload ||= game.system.id === "wfrp4e" && Zu(e);
 		} catch (e) {
 			r.failed.push({
 				id: t,
@@ -6346,13 +6360,13 @@ function td(e, t) {
 	}
 	return r.missingTables = [...new Set(r.missingTables)], r;
 }
-var nd = !1;
-async function rd(e, t) {
+var ad = !1;
+async function od(e, t) {
 	if (!game?.ready || !game.user?.isGM) throw Error("A ready GM session is required to apply settings presets.");
-	if (nd) throw Error("A settings preset is already being applied.");
-	nd = !0;
+	if (ad) throw Error("A settings preset is already being applied.");
+	ad = !0;
 	try {
-		let n = td(e, t), r = {
+		let n = id(e, t), r = {
 			...n,
 			updated: [],
 			blocked: !!(n.failed.length || n.skipped.length || n.conflicts.length || n.missingTables.length),
@@ -6360,15 +6374,15 @@ async function rd(e, t) {
 			automaticReload: !1
 		};
 		if (r.blocked) return r;
-		for (let i of qu(n.changes, game.system.id)) {
+		for (let i of Xu(n.changes, game.system.id)) {
 			let n = `${i.namespace}.${i.key}`;
 			try {
-				if (!game.user?.isGM || !ed(i.namespace)) throw Error("Preset permissions or availability changed.");
-				let a = Qu(e, t), o = a.entries.find((e) => e.namespace === i.namespace && e.key === i.key);
+				if (!game.user?.isGM || !rd(i.namespace)) throw Error("Preset permissions or availability changed.");
+				let a = td(e, t), o = a.entries.find((e) => e.namespace === i.namespace && e.key === i.key);
 				if (a.conflicts.length || !o || !X(o.value, i.value)) throw Error("Preset choices changed; review the remaining settings again.");
 				let s = game.settings.settings?.get(n);
 				if (!s || s.scope !== "world") throw Error("World setting is unavailable.");
-				if ($l(s, i.value), await game.settings.set(i.namespace, i.key, structuredClone(i.value)), r.requiresReload ||= !!s.requiresReload || game.system.id === "wfrp4e" && (Yu(i) || Ju(i)), r.automaticReload ||= game.system.id === "wfrp4e" && Ju(i), !X(Ql(s, game.settings.get(i.namespace, i.key)), i.value)) throw Error("Foundry did not retain the complete preset value.");
+				if (nu(s, i.value), await game.settings.set(i.namespace, i.key, structuredClone(i.value)), r.requiresReload ||= !!s.requiresReload || game.system.id === "wfrp4e" && (Qu(i) || Zu(i)), r.automaticReload ||= game.system.id === "wfrp4e" && Zu(i), !X(tu(s, game.settings.get(i.namespace, i.key)), i.value)) throw Error("Foundry did not retain the complete preset value.");
 				r.updated.push(n);
 			} catch (e) {
 				r.failed.push({
@@ -6380,27 +6394,27 @@ async function rd(e, t) {
 		}
 		return r;
 	} finally {
-		nd = !1;
+		ad = !1;
 	}
 }
 // src/module/foundry/settings/presets/engine.ts
-function id(e) {
-	return ed(e.namespace) && (e.enabled?.() ?? !0);
+function sd(e) {
+	return rd(e.namespace) && (e.enabled?.() ?? !0);
 }
-function ad(e) {
-	if (!id(e)) throw Error("Preset is not active.");
+function cd(e) {
+	if (!sd(e)) throw Error("Preset is not active.");
 	return [...Object.entries(e.values).map(([t, n]) => ({
 		namespace: e.namespace,
 		key: t,
 		value: n
 	})), ...e.additionalSettings?.() ?? []];
 }
-function od(t) {
-	if (!id(t)) return {
+function ld(t) {
+	if (!sd(t)) return {
 		changes: [],
 		unavailable: [`${t.namespace}: system, module, or integration is not active`]
 	};
-	let n = td(e, ad(t));
+	let n = id(e, cd(t));
 	return {
 		changes: n.changes.map((e) => ({
 			...e,
@@ -6413,10 +6427,10 @@ function od(t) {
 		].map((e) => `${e.id}: ${e.reason}`)
 	};
 }
-async function sd(t) {
+async function ud(t) {
 	if (!game?.ready || !game.user?.isGM) throw Error("A ready GM session is required to apply settings presets.");
-	if (!id(t)) throw Error("Preset is not active.");
-	let n = await rd(e, ad(t));
+	if (!sd(t)) throw Error("Preset is not active.");
+	let n = await od(e, cd(t));
 	if (n.blocked || n.failed.length) throw Error(`${n.updated.length} settings updated. ${[
 		...n.skipped,
 		...n.failed,
@@ -6425,18 +6439,18 @@ async function sd(t) {
 	return n;
 }
 // src/module/foundry/settings/preset-runtime/review.ts
-var cd = Promise.resolve(), ld = /* @__PURE__ */ new Map();
-function ud(e) {
+var dd = Promise.resolve(), fd = /* @__PURE__ */ new Map();
+function pd(e) {
 	let t = `${e.owner}:${e.ignoreKey ?? e.title}`;
-	if (e.startup && ld.has(t)) return ld.get(t);
-	let n = cd.then(() => dd(e)).finally(() => {
-		e.startup && ld.delete(t);
+	if (e.startup && fd.has(t)) return fd.get(t);
+	let n = dd.then(() => md(e)).finally(() => {
+		e.startup && fd.delete(t);
 	});
-	return e.startup && ld.set(t, n), cd = n.catch(() => {}), n;
+	return e.startup && fd.set(t, n), dd = n.catch(() => {}), n;
 }
-async function dd(e) {
-	if (!game?.ready || !game.user?.isGM || e.startup && game.users?.activeGM && game.users.activeGM.id !== game.user.id || e.startup && e.ignoreKey && game.settings.get(e.owner, e.ignoreKey) === !0 || !await $u(e.owner, e.entries())) return null;
-	let t = td(e.owner, e.entries());
+async function md(e) {
+	if (!game?.ready || !game.user?.isGM || e.startup && game.users?.activeGM && game.users.activeGM.id !== game.user.id || e.startup && e.ignoreKey && game.settings.get(e.owner, e.ignoreKey) === !0 || !await nd(e.owner, e.entries())) return null;
+	let t = id(e.owner, e.entries());
 	if (e.startup && !t.changes.length && !t.skipped.length && !t.failed.length && !t.conflicts.length && !t.missingTables.length) return null;
 	let n = !!(t.skipped.length || t.failed.length || t.conflicts.length || t.missingTables.length), r = await foundry.applications.api.DialogV2.wait({
 		window: { title: e.title },
@@ -6461,36 +6475,36 @@ async function dd(e) {
 	});
 	if (!game.user?.isGM) throw Error("GM permission changed.");
 	if (r === "keep" && e.ignoreKey && await game.settings.set(e.owner, e.ignoreKey, !0), r !== "configure" || n) return null;
-	if (!X(td(e.owner, e.entries()), t)) throw Error("Settings or preset choices changed during review; reopen the action before applying.");
-	let i = await rd(e.owner, e.entries());
+	if (!X(id(e.owner, e.entries()), t)) throw Error("Settings or preset choices changed during review; reopen the action before applying.");
+	let i = await od(e.owner, e.entries());
 	return await al(e.title, i), i;
 }
 // src/module/foundry/settings/presets/interface.ts
-var fd = (e) => [K, q].includes(e.namespace), pd = !1;
-function md(e) {
+var hd = (e) => [K, q].includes(e.namespace), gd = !1;
+function _d(e) {
 	return e.title ?? game?.modules.get(e.namespace)?.title ?? e.namespace;
 }
-function hd(e) {
+function vd(e) {
 	return e.ignoreSetting ?? `ignoreSettingsPreset-${e.namespace}`;
 }
-function gd(e) {
-	hs(Z(`Settings preset could not be completed: ${e instanceof Error ? e.message : String(e)}`), e);
+function yd(e) {
+	ms(Z(`Settings preset could not be completed: ${e instanceof Error ? e.message : String(e)}`), e);
 }
-async function _d(t) {
-	if (!id(t)) throw Error("Preset is not active.");
-	if (fd(t)) return Kl();
-	await ud({
+async function bd(t) {
+	if (!sd(t)) throw Error("Preset is not active.");
+	if (hd(t)) return Kl();
+	await pd({
 		owner: e,
-		title: md(t),
-		entries: () => ad(t),
+		title: _d(t),
+		entries: () => cd(t),
 		...t.description ? { description: t.description } : {}
 	});
 }
-async function vd(t, n = !1) {
-	if (id(t) && game?.system.id === "wfrp4e" && (t.promptOnStartup !== !1 || n)) {
-		if (fd(t)) {
-			if (pd || !game?.user?.isGM || game.users?.activeGM && game.users.activeGM.id !== game.user.id || game.settings.get("wfrp4e-compatibility-box", hd(t)) === !0 || !od(t).changes.length) return;
-			pd = !0;
+async function xd(t, n = !1) {
+	if (sd(t) && game?.system.id === "wfrp4e" && (t.promptOnStartup !== !1 || n)) {
+		if (hd(t)) {
+			if (gd || !game?.user?.isGM || game.users?.activeGM && game.users.activeGM.id !== game.user.id || game.settings.get("wfrp4e-compatibility-box", vd(t)) === !0 || !ld(t).changes.length) return;
+			gd = !0;
 			let n = await foundry.applications.api.DialogV2.wait({
 				window: { title: "WFRP Calendar Setup" },
 				content: "<p>Your calendars differ from the shared Imperial calendar. Review a migration to choose what happens to world time and existing events.</p>",
@@ -6511,33 +6525,33 @@ async function vd(t, n = !1) {
 				rejectClose: !1
 			});
 			if (n === "review" && await Kl(), n === "ignore") for (let n of [K, q]) {
-				let r = hd({
+				let r = vd({
 					...t,
 					namespace: n
 				});
 				game.settings.settings?.has(`wfrp4e-compatibility-box.${r}`) && await game.settings.set(e, r, !0);
 			}
-		} else await ud({
+		} else await pd({
 			owner: e,
-			title: md(t),
-			entries: () => ad(t),
+			title: _d(t),
+			entries: () => cd(t),
 			startup: !0,
-			ignoreKey: hd(t),
+			ignoreKey: vd(t),
 			...t.description ? { description: t.description } : {}
 		});
 	}
 }
 // src/module/foundry/settings/preset-runtime/export.ts
-function yd(e, t, n = !1) {
+function Sd(e, t, n = !1) {
 	if (!game?.user?.isGM) throw Error("Only a GM can export settings.");
-	if (!ed(e)) throw Error("The selected system or module is not active.");
+	if (!rd(e)) throw Error("The selected system or module is not active.");
 	if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(e)) throw Error("Invalid settings namespace.");
 	if (!t.length) throw Error("Select at least one setting to export.");
 	let r = Object.fromEntries([...new Set(t)].map((t) => {
 		let r = game?.settings.settings?.get(`${e}.${t}`);
 		if (!r || r.scope !== "world" || !r.config && !n) throw Error(`${e}.${t} is not an available selected world setting.`);
 		try {
-			return [t, Ql(r, game?.settings.get(e, t))];
+			return [t, tu(r, game?.settings.get(e, t))];
 		} catch (n) {
 			throw Error(`${e}.${t}: ${n instanceof Error ? n.message : String(n)}`, { cause: n });
 		}
@@ -6548,13 +6562,13 @@ function yd(e, t, n = !1) {
 		values: r
 	};
 }
-function bd(e, t) {
+function Cd(e, t) {
 	return [...game?.settings.settings?.values() ?? []].filter((n) => n.namespace === e && n.scope === "world" && (n.config || t)).sort((e, t) => e.key.localeCompare(t.key));
 }
-function xd(e, t) {
+function wd(e, t) {
 	let n = foundry.utils.escapeHTML, r = game?.i18n.localize(e.name || e.key) ?? e.key, i, a = !1;
 	try {
-		let t = Ql(e, game?.settings.get(e.namespace, e.key)), n = JSON.stringify(t);
+		let t = tu(e, game?.settings.get(e.namespace, e.key)), n = JSON.stringify(t);
 		i = n.length > 160 ? `${n.slice(0, 160)}…` : n;
 	} catch (e) {
 		a = !0, i = `Cannot export: ${e instanceof Error ? e.message : String(e)}`;
@@ -6564,9 +6578,9 @@ function xd(e, t) {
     ${n(r)}${e.config ? "" : " (hidden)"}
     </label><p class="hint"><code>${n(`${e.namespace}.${e.key}`)}</code><br>${n(i)}</p></div>`;
 }
-async function Sd(e = "src/settings/") {
+async function Td(e = "src/settings/") {
 	if (!game?.user?.isGM) throw Error("Only a GM can export settings.");
-	let t = [...new Set([...game.settings.settings?.values() ?? []].filter((e) => e.scope === "world" && ed(e.namespace)).map((e) => e.namespace))].sort();
+	let t = [...new Set([...game.settings.settings?.values() ?? []].filter((e) => e.scope === "world" && rd(e.namespace)).map((e) => e.namespace))].sort();
 	if (!t.length) return ui?.notifications?.info("There are no registered world settings to export."), null;
 	let n = foundry.utils.escapeHTML, r = await foundry.applications.api.DialogV2.input({
 		window: { title: "Export Settings Preset" },
@@ -6581,12 +6595,12 @@ async function Sd(e = "src/settings/") {
 	if (!r) return null;
 	let i = String(r.namespace);
 	if (!t.includes(i)) throw Error("Select an available settings namespace.");
-	let a = r.includeHidden === !0, o = bd(i, a);
+	let a = r.includeHidden === !0, o = Cd(i, a);
 	if (!o.length) return ui?.notifications?.info("This namespace has no settings matching that selection."), null;
 	let s = await foundry.applications.api.DialogV2.input({
 		window: { title: `Export ${i} Settings` },
 		content: `<p>Select the preferences to include in <strong>${n(i)}.json</strong>.</p>
-      <div class="scrollable" style="max-height: 50vh">${o.map(xd).join("")}</div>
+      <div class="scrollable" style="max-height: 50vh">${o.map(wd).join("")}</div>
       <p class="hint">Save the downloaded file in <code>${n(e)}</code>, then rebuild the module to add its import button.</p>`,
 		ok: { label: "Download JSON" },
 		rejectClose: !1
@@ -6594,75 +6608,95 @@ async function Sd(e = "src/settings/") {
 	if (!s) return null;
 	let c = o.filter((e, t) => s[`setting-${t}`] === !0).map(({ key: e }) => e);
 	if (!c.length) return ui?.notifications?.info("No settings selected; nothing was exported."), null;
-	let l = yd(i, c, a);
+	let l = Sd(i, c, a);
 	return foundry.utils.saveDataToFile(`${JSON.stringify(l.values, null, 2)}\n`, "application/json", l.filename), ui?.notifications?.info(`Exported ${c.length} settings to ${n(l.filename)}.`), l;
 }
 // src/module/foundry/settings/presets/api.ts
-function Cd(e) {
-	let t = e === void 0 ? Ku().filter(id) : [Gu(e)];
-	if (t.some((e) => !id(e))) throw Error("Preset is not active.");
-	return t.flatMap(ad);
+function Ed(e) {
+	let t = e === void 0 ? Yu().filter(sd) : [Ju(e)];
+	if (t.some((e) => !sd(e))) throw Error("Preset is not active.");
+	return t.flatMap(cd);
 }
-var wd = {
+var Dd = {
 	version: 1,
-	getPresets: () => Ku().filter(id).map((e) => ({
+	getPresets: () => Yu().filter(sd).map((e) => ({
 		namespace: e.namespace,
-		title: md(e),
-		entries: ad(e)
+		title: _d(e),
+		entries: cd(e)
 	})),
-	inspect: (t) => td(e, Cd(t)),
-	apply: async (t) => rd(e, Cd(t)),
-	resolve: async (t) => $u(e, Cd(t)),
-	capture: yd
+	inspect: (t) => id(e, Ed(t)),
+	apply: async (t) => od(e, Ed(t)),
+	resolve: async (t) => nd(e, Ed(t)),
+	capture: Sd
 };
 // src/module/functions/settings-presets/conflicts.ts
-function Td(e) {
-	return Array.isArray(e) ? e.map(Td) : e && typeof e == "object" ? Object.fromEntries(Object.keys(e).sort().map((t) => [t, Td(e[t])])) : e;
+function Od(e) {
+	return Array.isArray(e) ? e.map(Od) : e && typeof e == "object" ? Object.fromEntries(Object.keys(e).sort().map((t) => [t, Od(e[t])])) : e;
 }
-function Ed(e) {
-	let t = /* @__PURE__ */ new Map();
-	for (let n of e) for (let e of n.entries) {
-		let r = `${e.namespace}.${e.key}`, i = t.get(r) ?? {
+function kd(e, t, n, r) {
+	let i = r[t.source]?.[e] ?? r[n.source]?.[e];
+	return i ? X(i.select(t.value), i.select(n.value)) : X(t.value, n.value);
+}
+function Ad(e, t, n) {
+	let r = n[t.source]?.[e];
+	return Od(r ? r.select(t.value) : t.value);
+}
+function jd(e, t = {}) {
+	let n = /* @__PURE__ */ new Map();
+	for (let t of e) for (let e of t.entries) {
+		let r = `${e.namespace}.${e.key}`, i = n.get(r) ?? {
 			id: r,
 			namespace: e.namespace,
 			key: e.key,
 			candidates: [],
 			signature: ""
-		}, a = i.candidates.find((e) => e.source === n.source);
-		if (a && !X(a.value, e.value)) throw Error(`Preset ${n.source} proposes two values for ${r}.`);
+		}, a = i.candidates.find((e) => e.source === t.source);
+		if (a && !X(a.value, e.value)) throw Error(`Preset ${t.source} proposes two values for ${r}.`);
 		a || i.candidates.push({
-			source: n.source,
-			title: n.title,
+			source: t.source,
+			title: t.title,
 			value: e.value
-		}), t.set(r, i);
+		}), n.set(r, i);
 	}
-	return [...t.values()].filter((e) => e.candidates.some((t) => !X(t.value, e.candidates[0].value))).map((e) => (e.candidates.sort((e, t) => e.source.localeCompare(t.source)), e.signature = JSON.stringify(e.candidates.map(({ source: e, value: t }) => [e, Td(t)])), e)).sort((e, t) => e.id.localeCompare(t.id));
+	return [...n.values()].filter((e) => e.candidates.some((n, r) => e.candidates.slice(r + 1).some((r) => !kd(e.id, n, r, t)))).map((e) => (e.candidates.sort((e, t) => e.source.localeCompare(t.source)), e.signature = JSON.stringify(e.candidates.map((n) => [n.source, Ad(e.id, n, t)])), e)).sort((e, t) => e.id.localeCompare(t.id));
 }
-function Dd(e, t, n) {
-	let r = {
+function Md(e, t, n, r = {}) {
+	let i = {
 		entries: [],
 		excluded: [],
 		conflicts: []
 	};
-	for (let i of e) {
-		let e = `${i.namespace}.${i.key}`, a = t.find((t) => t.id === e);
-		if (!a) {
-			r.entries.push(i);
+	for (let a of e) {
+		let e = `${a.namespace}.${a.key}`, o = t.find((t) => t.id === e);
+		if (!o) {
+			i.entries.push(a);
 			continue;
 		}
-		let o = Object.hasOwn(n, e) ? n[e] : void 0;
-		!o || o.signature !== a.signature || o.source !== null && !a.candidates.some((e) => e.source === o.source) ? r.conflicts.push({
-			id: e,
-			reason: "Conflicting presets need a GM choice in Compatibility Box"
-		}) : o.source === null ? r.excluded.push(e) : r.entries.push({
-			...i,
-			value: a.candidates.find((e) => e.source === o.source).value
+		let s = Object.hasOwn(n, e) ? n[e] : void 0;
+		if (!s || s.signature !== o.signature || s.source !== null && !o.candidates.some((e) => e.source === s.source)) {
+			i.conflicts.push({
+				id: e,
+				reason: "Conflicting presets need a GM choice in Compatibility Box"
+			});
+			continue;
+		}
+		if (s.source === null) {
+			i.excluded.push(e);
+			continue;
+		}
+		let c = o.candidates.find((e) => e.source === s.source), l = r[c.source]?.[e];
+		i.entries.push({
+			...a,
+			value: l ? l.merge(a.value, c.value) : c.value
 		});
 	}
-	return r;
+	return i;
 }
 // src/module/foundry/settings/conflicts/sources.ts
-function Od(e, t) {
+function Nd() {
+	return Object.fromEntries(Yu().filter((e) => e.settingParts).map((t) => [`${e}:${t.namespace}`, t.settingParts]));
+}
+function Pd(e, t) {
 	let n = [];
 	for (let [e, t] of game?.modules.entries() ?? []) {
 		if (!t.active) continue;
@@ -6682,32 +6716,32 @@ function Od(e, t) {
 		entries: [r]
 	});
 	let r = new Set(t.map((e) => `${e.namespace}.${e.key}`));
-	return Ed(n).filter((e) => r.has(e.id));
+	return jd(n, Nd()).filter((e) => r.has(e.id));
 }
 // src/module/foundry/settings/conflicts/coordinator.ts
-var kd = "settingsPresetConflictChoices";
-function Ad() {
+var Fd = "settingsPresetConflictChoices";
+function Id() {
 	return game?.settings.get("wfrp4e-compatibility-box", "settingsPresetConflictChoices") ?? {};
 }
-var jd = Promise.resolve(), Md = {
+var Ld = Promise.resolve(), Rd = {
 	version: 1,
-	inspect: Od,
-	decide: Pd,
+	inspect: Pd,
+	decide: Bd,
 	async reset() {
 		if (!game?.ready || !game.user?.isGM) throw Error("A ready GM session is required.");
-		await game.settings.set(e, kd, {});
+		await game.settings.set(e, Fd, {});
 	},
 	plan(e, t) {
-		return Dd(t, Od(e, t), Ad());
+		return Md(t, Pd(e, t), Id(), Nd());
 	},
 	resolve(e, t) {
-		let n = jd.then(() => Nd(e, t));
-		return jd = n.catch(() => {}), n;
+		let n = Ld.then(() => zd(e, t));
+		return Ld = n.catch(() => {}), n;
 	}
 };
-async function Nd(e, t) {
+async function zd(e, t) {
 	if (!game?.ready || !game.user?.isGM) throw Error("A ready GM session is required to resolve preset conflicts.");
-	let n = Od(e, t), r = new Set(Md.plan(e, t).conflicts.map((e) => e.id)), i = {};
+	let n = Pd(e, t), r = new Set(Rd.plan(e, t).conflicts.map((e) => e.id)), i = {};
 	for (let e of n.filter((e) => r.has(e.id))) {
 		let t = Z, n = await foundry.applications.api.DialogV2.input({
 			window: { title: "Resolve Settings Preset Conflict" },
@@ -6729,85 +6763,85 @@ async function Nd(e, t) {
 			source: a?.source ?? null
 		};
 	}
-	return await Pd(e, t, i), !0;
+	return await Bd(e, t, i), !0;
 }
-async function Pd(t, n, r) {
+async function Bd(t, n, r) {
 	if (!game?.ready || !game.user?.isGM) throw Error("GM permission changed.");
 	if (!Object.keys(r).length) return;
-	let i = Od(t, n);
+	let i = Pd(t, n);
 	for (let [e, t] of Object.entries(r)) {
 		let n = i.find((t) => t.id === e);
 		if (!n || n.signature !== t.signature) throw Error("Competing presets changed during review; reopen the action.");
 		if (t.source !== null && !n.candidates.some((e) => e.source === t.source)) throw Error("Choose a listed settings source.");
 	}
-	await game.settings.set(e, kd, {
-		...Ad(),
+	await game.settings.set(e, Fd, {
+		...Id(),
 		...r
 	});
 }
 // src/types/integrations/fvtt-paper-doll-ui/Equipment.ts
-var Fd = [
+var Vd = [
 	"HEAD",
 	"BODY",
 	"GLOVES",
 	"BOOTS"
-], Id = ["MAIN_LEFT", "MAIN_RIGHT"], Ld = [
+], Hd = ["MAIN_LEFT", "MAIN_RIGHT"], Ud = [
 	"head",
 	"lArm",
 	"rArm",
 	"lLeg",
 	"rLeg",
 	"body"
-], Rd = {
+], Wd = {
 	BODY: ["body"],
 	BOOTS: ["lLeg", "rLeg"],
 	GLOVES: ["lArm", "rArm"],
 	HEAD: ["head"]
 };
-function zd(e, t) {
+function Gd(e, t) {
 	return t.coverage - e.coverage || t.points - e.points || e.item.name.localeCompare(t.item.name) || e.item.id.localeCompare(t.item.id);
 }
-function Bd(e, t) {
-	return Math.max(...Rd[t].map((t) => e.armourPoints[t]));
+function Kd(e, t) {
+	return Math.max(...Wd[t].map((t) => e.armourPoints[t]));
 }
-function Vd(e, t) {
-	return Rd[t].filter((t) => e.armourPoints[t] > 0).length;
+function qd(e, t) {
+	return Wd[t].filter((t) => e.armourPoints[t] > 0).length;
 }
-function Hd(e, t, n) {
-	return Bd(n.item, e) - Bd(t.item, e) || Vd(n.item, e) - Vd(t.item, e) || zd(t, n);
+function Jd(e, t, n) {
+	return Kd(n.item, e) - Kd(t.item, e) || qd(n.item, e) - qd(t.item, e) || Gd(t, n);
 }
-function Ud(e) {
+function Yd(e) {
 	return e.type === "armour" && e.equipped;
 }
-function Wd(e) {
-	let t = e.armourPoints, n = Ld.filter((e) => t[e] > 0);
+function Xd(e) {
+	let t = e.armourPoints, n = Ud.filter((e) => t[e] > 0);
 	return {
 		coverage: n.length,
 		item: e,
 		points: n.reduce((e, n) => e + t[n], 0)
 	};
 }
-function Gd(e) {
-	let t = e.filter(Ud).map(Wd);
-	return Fd.flatMap((e) => {
-		let n = t.filter((t) => Bd(t.item, e) > 0).sort((t, n) => Hd(e, t, n))[0];
+function Zd(e) {
+	let t = e.filter(Yd).map(Xd);
+	return Vd.flatMap((e) => {
+		let n = t.filter((t) => Kd(t.item, e) > 0).sort((t, n) => Jd(e, t, n))[0];
 		return n ? [{
 			slotId: e,
 			uuid: n.item.uuid
 		}] : [];
 	});
 }
-function Kd(e, t) {
+function Qd(e, t) {
 	return e.twoHanded ? "both" : e.offhand ? t === "l" ? "r" : "l" : t;
 }
-function qd(e, t) {
+function $d(e, t) {
 	return Number(t.twoHanded) - Number(e.twoHanded) || e.name.localeCompare(t.name) || e.id.localeCompare(t.id);
 }
-function Jd(e, t) {
-	let n = e.filter((e) => e.type === "weapon" && e.equipped).sort(qd);
-	return Id.flatMap((e) => {
+function ef(e, t) {
+	let n = e.filter((e) => e.type === "weapon" && e.equipped).sort($d);
+	return Hd.flatMap((e) => {
 		let r = e === "MAIN_LEFT" ? "l" : "r", i = n.find((e) => {
-			let n = Kd(e, t);
+			let n = Qd(e, t);
 			return n === "both" || n === r;
 		});
 		return i ? [{
@@ -6816,63 +6850,63 @@ function Jd(e, t) {
 		}] : [];
 	});
 }
-function Yd(e, t) {
-	return [...Gd(e), ...Jd(e, t)];
+function tf(e, t) {
+	return [...Zd(e), ...ef(e, t)];
 }
 // src/module/functions/integrations/fvtt-paper-doll-ui/derive-paper-doll-slot-state.ts
-function Xd(e) {
+function nf(e) {
 	return Object.fromEntries(Object.entries(e).map(([e, t]) => [e, { ...t }]));
 }
-function Zd(e, t, n, r) {
-	let i = Xd(e), a = new Map(t.map((e) => [e.slotId, e.uuid]));
-	for (let e of [...Fd, ...Id]) {
+function rf(e, t, n, r) {
+	let i = nf(e), a = new Map(t.map((e) => [e.slotId, e.uuid]));
+	for (let e of [...Vd, ...Hd]) {
 		if (!r.has(e)) continue;
 		let t = i[e]?.["0"] ?? null, o = a.get(e) ?? null;
 		o ? (i[e] ??= {}, i[e][0] = o) : t && n.has(t) && (i[e] ??= {}, i[e][0] = null);
 	}
 	return i;
 }
-function Qd(e, t, n) {
-	let r = new Map(t.map((e) => [e.uuid, e])), i = Xd(e);
+function af(e, t, n) {
+	let r = new Map(t.map((e) => [e.uuid, e])), i = nf(e);
 	for (let e of Object.values(i)) for (let [t, i] of Object.entries(e)) i && !n.has(i) && r.get(i)?.equipped === !1 && (e[t] = null);
 	return i;
 }
-function $d(e, t, n, r, i) {
-	return Qd(Zd(e, t, n, r), i, n);
+function of(e, t, n, r, i) {
+	return af(rf(e, t, n, r), i, n);
 }
-function ef(e, t) {
+function sf(e, t) {
 	return JSON.stringify(e) === JSON.stringify(t);
 }
 // src/module/functions/integrations/fvtt-paper-doll-ui/is-paper-doll-slot-state.ts
-function tf(e) {
+function cf(e) {
 	return typeof e == "object" && !!e && !Array.isArray(e);
 }
-function nf(e) {
+function lf(e) {
 	return /^(0|[1-9]\d*)$/.test(e);
 }
-function rf(e) {
+function uf(e) {
 	return e == null || typeof e == "string" && e.length > 0;
 }
-function af(e) {
-	return tf(e) && Object.entries(e).every(([e, t]) => e.length > 0 && tf(t) && Object.entries(t).every(([e, t]) => nf(e) && rf(t)));
+function df(e) {
+	return cf(e) && Object.entries(e).every(([e, t]) => e.length > 0 && cf(t) && Object.entries(t).every(([e, t]) => lf(e) && uf(t)));
 }
 // src/module/functions/integrations/fvtt-paper-doll-ui/equipment-update.ts
-function of(e) {
+function ff(e) {
 	return e.slotId === "MAIN_LEFT" ? "l" : e.slotId === "MAIN_RIGHT" ? "r" : null;
 }
-function sf(e, t, n, r) {
+function pf(e, t, n, r) {
 	if (t === null) return {};
 	let i = {};
 	if (t || (i["system.equipped.value"] = !0), e?.type !== "weapon") return i;
 	if (!r) throw Error(`Weapon ${e.uuid} requires the actor's main hand.`);
-	let a = of(n), o = e.twoHanded ? !1 : a ? a !== r : void 0;
+	let a = ff(n), o = e.twoHanded ? !1 : a ? a !== r : void 0;
 	return o !== void 0 && e.offhand !== o && (i["system.offhand.value"] = o), i;
 }
-function cf(e) {
+function mf(e) {
 	return e === !0 ? { "system.equipped.value": !1 } : {};
 }
 // src/module/functions/integrations/fvtt-paper-doll-ui/is-item-allowed-in-slot.ts
-function lf(e, t) {
+function hf(e, t) {
 	switch (t) {
 		case "HEAD": return e.armourPoints.head > 0;
 		case "BODY": return e.armourPoints.body > 0;
@@ -6881,11 +6915,11 @@ function lf(e, t) {
 		default: return !1;
 	}
 }
-function uf(e, t, n) {
-	return n === "MAIN_LEFT" || n === "MAIN_RIGHT" ? t?.type === "weapon" : n === "HEAD" || n === "BODY" || n === "GLOVES" || n === "BOOTS" ? t?.type === "armour" && lf(t, n) : e !== "weapon" && e !== "armour";
+function gf(e, t, n) {
+	return n === "MAIN_LEFT" || n === "MAIN_RIGHT" ? t?.type === "weapon" : n === "HEAD" || n === "BODY" || n === "GLOVES" || n === "BOOTS" ? t?.type === "armour" && hf(t, n) : e !== "weapon" && e !== "armour";
 }
 // src/module/foundry/integrations/fvtt-paper-doll-ui/wfrp-runtime-types.ts
-var df = /* @__PURE__ */ new Set([
+var _f = /* @__PURE__ */ new Set([
 	"character",
 	"npc",
 	"creature"
@@ -6893,17 +6927,17 @@ var df = /* @__PURE__ */ new Set([
 function Q(e) {
 	return typeof e == "object" && !!e;
 }
-function ff(e) {
+function vf(e) {
 	return Q(e) ? typeof e.getFlag == "function" && e.items !== void 0 && typeof e.setFlag == "function" && typeof e.type == "string" && typeof e.uuid == "string" : !1;
 }
-function pf(e) {
-	return ff(e) && df.has(e.type);
+function yf(e) {
+	return vf(e) && _f.has(e.type);
 }
-function mf(e) {
+function bf(e) {
 	return Q(e) ? typeof e.id == "string" && typeof e.name == "string" && typeof e.type == "string" && typeof e.update == "function" && typeof e.uuid == "string" : !1;
 }
 // src/module/foundry/integrations/fvtt-paper-doll-ui/wfrp-equipment.ts
-var hf = [
+var xf = [
 	"head",
 	"lArm",
 	"rArm",
@@ -6911,95 +6945,95 @@ var hf = [
 	"rLeg",
 	"body"
 ];
-function gf(e) {
+function Sf(e) {
 	if (!Q(e.system)) throw Error(`WFRP item ${e.uuid} has no usable system data.`);
 	return e.system;
 }
-function _f(e, t) {
-	let n = gf(e)[t];
+function Cf(e, t) {
+	let n = Sf(e)[t];
 	if (n === void 0) return null;
 	if (!Q(n) || typeof n.value != "boolean") throw Error(`WFRP item ${e.uuid} has an invalid ${t} field.`);
 	return n.value;
 }
-function vf(e, t) {
-	let n = _f(e, t);
+function wf(e, t) {
+	let n = Cf(e, t);
 	if (n === null) throw Error(`WFRP item ${e.uuid} is missing its ${t} field.`);
 	return n;
 }
-function yf(e) {
-	return _f(e, "equipped");
+function Tf(e) {
+	return Cf(e, "equipped");
 }
-function bf(e) {
-	return yf(e) !== null;
+function Ef(e) {
+	return Tf(e) !== null;
 }
-function xf(e) {
-	let t = gf(e).AP;
+function Df(e) {
+	let t = Sf(e).AP;
 	if (!Q(t)) throw Error(`WFRP armour ${e.uuid} has no usable AP data.`);
-	return Object.fromEntries(hf.map((n) => {
+	return Object.fromEntries(xf.map((n) => {
 		let r = t[n];
 		if (typeof r != "number" || !Number.isFinite(r)) throw Error(`WFRP armour ${e.uuid} has an invalid AP.${n} value.`);
 		return [n, r];
 	}));
 }
-function Sf(e) {
+function Of(e) {
 	if (!Q(e.system) || !Q(e.system.details)) throw Error(`WFRP actor ${e.uuid} has no usable details data.`);
 	let t = e.system.details.mainHand;
 	if (t !== "l" && t !== "r") throw Error(`WFRP actor ${e.uuid} has an invalid details.mainHand value.`);
 	return t;
 }
-function Cf(e) {
+function kf(e) {
 	if (e.type !== "armour" && e.type !== "weapon") return null;
 	let t = {
-		equipped: vf(e, "equipped"),
+		equipped: wf(e, "equipped"),
 		id: e.id,
 		name: e.name,
 		uuid: e.uuid
 	};
 	return e.type === "armour" ? {
 		...t,
-		armourPoints: xf(e),
+		armourPoints: Df(e),
 		type: "armour"
 	} : {
 		...t,
-		offhand: vf(e, "offhand"),
-		twoHanded: vf(e, "twohanded"),
+		offhand: wf(e, "offhand"),
+		twoHanded: wf(e, "twohanded"),
 		type: "weapon"
 	};
 }
-function wf(e, t) {
-	return uf(e.type, Cf(e), t);
+function Af(e, t) {
+	return gf(e.type, kf(e), t);
 }
-async function Tf(e, t, n) {
-	let r = Cf(t), i = sf(r, r?.equipped ?? yf(t), n, r?.type === "weapon" ? Sf(e) : null);
+async function jf(e, t, n) {
+	let r = kf(t), i = pf(r, r?.equipped ?? Tf(t), n, r?.type === "weapon" ? Of(e) : null);
 	Object.keys(i).length && await t.update(i);
 }
-async function Ef(e) {
-	let t = cf(Cf(e)?.equipped ?? yf(e));
+async function Mf(e) {
+	let t = mf(kf(e)?.equipped ?? Tf(e));
 	Object.keys(t).length && await e.update(t);
 }
 // src/module/foundry/integrations/fvtt-paper-doll-ui/report-paper-doll-error.ts
-function Df(e) {
+function Nf(e) {
 	return e instanceof Error ? e.message : String(e);
 }
-function Of(e, n) {
-	hs(`${t}: ${e}. ${Df(n)}`, n);
+function Pf(e, n) {
+	ms(`${t}: ${e}. ${Nf(n)}`, n);
 }
-function kf(e, t) {
-	e.catch((e) => Of(t, e));
+function Ff(e, t) {
+	e.catch((e) => Pf(t, e));
 }
 // src/module/foundry/integrations/fvtt-paper-doll-ui/synchronize-paper-doll.ts
-var Af = "fvtt-paper-doll-ui", jf = "slots", Mf = /* @__PURE__ */ new Map(), Nf = /* @__PURE__ */ new Set();
-function Pf(e) {
+var If = "fvtt-paper-doll-ui", Lf = "slots", Rf = /* @__PURE__ */ new Map(), zf = /* @__PURE__ */ new Set();
+function Bf(e) {
 	return Object.fromEntries(Object.entries(e).map(([e, t]) => [e, { ...t }]));
 }
-function Ff(e) {
-	let t = e.getFlag(Af, jf);
+function Vf(e) {
+	let t = e.getFlag(If, Lf);
 	if (t === void 0) return {};
-	if (!af(t)) throw Error("Paper Doll's existing slot flag has an invalid shape.");
-	return Pf(t);
+	if (!df(t)) throw Error("Paper Doll's existing slot flag has an invalid shape.");
+	return Bf(t);
 }
-function If() {
-	let e = game?.settings.get(Af, "globalConfig"), t = /* @__PURE__ */ new Set([...Fd, ...Id]);
+function Hf() {
+	let e = game?.settings.get(If, "globalConfig"), t = /* @__PURE__ */ new Set([...Vd, ...Hd]);
 	if (Q(e) && Object.keys(e).length === 0) return t;
 	if (!Q(e) || !Q(e.SLOTS)) throw Error("Paper Doll's global slot configuration has an invalid shape.");
 	let n = Object.values(e.SLOTS);
@@ -7007,45 +7041,45 @@ function If() {
 	let r = new Set(n.flatMap((e) => Object.keys(e)));
 	return r.size ? r : t;
 }
-function Lf(e) {
-	return Mf.has(e.uuid);
+function Uf(e) {
+	return Rf.has(e.uuid);
 }
-function Rf(e) {
-	if (!ff(e)) throw Error("Paper Doll synchronization requires a WFRP actor document.");
+function Wf(e) {
+	if (!vf(e)) throw Error("Paper Doll synchronization requires a WFRP actor document.");
 }
-function zf(e) {
+function Gf(e) {
 	if (!e || e.system.id !== "wfrp4e") throw Error("Paper Doll synchronization is only available in a WFRP4e world.");
 }
-async function Bf(e) {
-	let t = Ff(e), n = Array.from(e.items), r = n.map(Cf).filter((e) => e !== null), i = new Set(r.map((e) => e.uuid)), a = n.map((e) => ({
-		equipped: yf(e),
+async function Kf(e) {
+	let t = Vf(e), n = Array.from(e.items), r = n.map(kf).filter((e) => e !== null), i = new Set(r.map((e) => e.uuid)), a = n.map((e) => ({
+		equipped: Tf(e),
 		uuid: e.uuid
-	})), o = $d(t, Yd(r, Sf(e)), i, If(), a);
-	return ef(t, o) ? "unchanged" : (await e.setFlag(Af, jf, o), "synchronized");
+	})), o = of(t, tf(r, Of(e)), i, Hf(), a);
+	return sf(t, o) ? "unchanged" : (await e.setFlag(If, Lf, o), "synchronized");
 }
-async function Vf(e) {
-	Rf(e), zf(game);
+async function qf(e) {
+	Wf(e), Gf(game);
 	let t = e;
-	if (!pf(t) || !t.isOwner || game.modules.get("fvtt-paper-doll-ui")?.active !== !0 || !Y("paperDoll")) return "unavailable";
-	let n = Mf.get(t.uuid);
-	if (n) return await n, Vf(t);
-	let r = Bf(t).finally(() => {
-		Mf.get(t.uuid) === r && Mf.delete(t.uuid);
+	if (!yf(t) || !t.isOwner || game.modules.get("fvtt-paper-doll-ui")?.active !== !0 || !Y("paperDoll")) return "unavailable";
+	let n = Rf.get(t.uuid);
+	if (n) return await n, qf(t);
+	let r = Kf(t).finally(() => {
+		Rf.get(t.uuid) === r && Rf.delete(t.uuid);
 	});
-	return Mf.set(t.uuid, r), r;
+	return Rf.set(t.uuid, r), r;
 }
-function Hf(e) {
-	pf(e) && e.isOwner && (Nf.has(e.uuid) || (Nf.add(e.uuid), queueMicrotask(() => {
-		Nf.delete(e.uuid), kf(Vf(e), `could not synchronize equipped items for ${e.uuid}`);
+function Jf(e) {
+	yf(e) && e.isOwner && (zf.has(e.uuid) || (zf.add(e.uuid), queueMicrotask(() => {
+		zf.delete(e.uuid), Ff(qf(e), `could not synchronize equipped items for ${e.uuid}`);
 	})));
 }
-async function Uf() {
-	return zf(game), Promise.all(Array.from(game.actors).filter(pf).map(Vf));
+async function Yf() {
+	return Gf(game), Promise.all(Array.from(game.actors).filter(yf).map(qf));
 }
 // src/module/foundry/settings/get-optional-feature-statuses.ts
-function Wf() {
-	return Object.entries(gs).map(([e, t]) => ({
-		available: _s(e),
+function Xf() {
+	return Object.entries(hs).map(([e, t]) => ({
+		available: gs(e),
 		enabled: Y(e),
 		id: e,
 		targetModuleId: t.targetModuleIds[0],
@@ -7053,29 +7087,29 @@ function Wf() {
 	}));
 }
 // src/module/functions/integrations/paper-doll-argon/bridge.ts
-var Gf = ["TRINKET", "WRIST_RIGHT"];
-function Kf(e, t) {
+var Zf = ["TRINKET", "WRIST_RIGHT"];
+function Qf(e, t) {
 	let n = Number(e), r = Number(t);
 	return Number.isInteger(n) && Number.isInteger(r) ? n - r : e.localeCompare(t);
 }
-function qf(e) {
+function $f(e) {
 	let t = /* @__PURE__ */ new Set();
-	for (let n of Gf) {
+	for (let n of Zf) {
 		let r = e[n] ?? {};
-		for (let e of Object.keys(r).sort(Kf)) {
+		for (let e of Object.keys(r).sort(Qf)) {
 			let n = r[e];
 			n && t.add(n);
 		}
 	}
 	return [...t];
 }
-function Jf(e) {
+function ep(e) {
 	return {
 		left: e.MAIN_LEFT?.["0"] ?? null,
 		right: e.MAIN_RIGHT?.["0"] ?? null
 	};
 }
-function Yf({ activeSetId: e, mainHand: t, mainSlots: n, weaponSets: r }) {
+function tp({ activeSetId: e, mainHand: t, mainSlots: n, weaponSets: r }) {
 	let i = t === "l" ? n.left : n.right, a = t === "l" ? n.right : n.left, o = a === i ? null : a;
 	return {
 		...r,
@@ -7086,11 +7120,11 @@ function Yf({ activeSetId: e, mainHand: t, mainSlots: n, weaponSets: r }) {
 		}
 	};
 }
-function Xf(e, t) {
+function np(e, t) {
 	return JSON.stringify(e) === JSON.stringify(t);
 }
 // src/module/foundry/integrations/enhancedcombathud/constants.ts
-var Zf = "enhancedcombathud", Qf = e, $f = "enhancedcombathud-wfrp4e", ep = "modules/wfrp4e-compatibility-box/templates/argon-actor-config.hbs", tp = "modules/enhancedcombathud/icons", np = [
+var rp = "enhancedcombathud", ip = e, ap = "enhancedcombathud-wfrp4e", op = "modules/wfrp4e-compatibility-box/templates/argon-actor-config.hbs", sp = "modules/enhancedcombathud/icons", cp = [
 	"ws",
 	"bs",
 	"s",
@@ -7101,13 +7135,13 @@ var Zf = "enhancedcombathud", Qf = e, $f = "enhancedcombathud-wfrp4e", ep = "mod
 	"int",
 	"wp",
 	"fel"
-], rp = [{
+], lp = [{
 	key: "ws",
-	icon: `${tp}/crossed-swords.webp`
+	icon: `${sp}/crossed-swords.webp`
 }, {
 	key: "bs",
-	icon: `${tp}/bolt-spell-cast.webp`
-}], ip = [
+	icon: `${sp}/bolt-spell-cast.webp`
+}], up = [
 	{
 		fallback: "Dodge",
 		nameKey: "Dodge"
@@ -7138,7 +7172,7 @@ var Zf = "enhancedcombathud", Qf = e, $f = "enhancedcombathud-wfrp4e", ep = "mod
 	}
 ];
 // src/module/foundry/integrations/enhancedcombathud/refresh.ts
-async function ap() {
+async function dp() {
 	let e = ui?.ARGON;
 	if (e) {
 		if (typeof e.refresh != "function") throw Error("Argon's mounted HUD does not expose its required refresh API.");
@@ -7146,15 +7180,15 @@ async function ap() {
 	}
 }
 // src/module/functions/integrations/fvtt-paper-doll-ui/find-slot-changes.ts
-function op(e, t, n) {
+function fp(e, t, n) {
 	return e[t]?.[n] ?? null;
 }
-function sp(e, t) {
+function pp(e, t) {
 	let n = /* @__PURE__ */ new Set([...Object.keys(e), ...Object.keys(t)]), r = [];
 	for (let i of n) {
 		let n = /* @__PURE__ */ new Set([...Object.keys(e[i] ?? {}), ...Object.keys(t[i] ?? {})]);
 		for (let a of n) {
-			let n = op(e, i, a), o = op(t, i, a);
+			let n = fp(e, i, a), o = fp(t, i, a);
 			n !== o && r.push({
 				from: n,
 				slotId: i,
@@ -7166,14 +7200,14 @@ function sp(e, t) {
 	return r;
 }
 // src/module/foundry/integrations/fvtt-paper-doll-ui/enforce-paper-doll-equipped-state.ts
-var cp = Symbol.for("paper-doll-wfrp4e.equipped-state");
-function lp() {
+var mp = Symbol.for("paper-doll-wfrp4e.equipped-state");
+function hp() {
 	return globalThis.ui?.paperDoll?.prototype ?? null;
 }
-function up(e, t, n) {
+function gp(e, t, n) {
 	if (!e || typeof t != "function" || typeof n != "function") throw Error("Paper Doll's required equip integration API is unavailable.");
 }
-function dp(e) {
+function _p(e) {
 	if (!Q(e) || typeof e.slotId != "string") return null;
 	let t = Number(e.slotIndex);
 	return Number.isInteger(t) ? {
@@ -7181,53 +7215,53 @@ function dp(e) {
 		slotIndex: t
 	} : null;
 }
-function fp() {
+function vp() {
 	return Promise.resolve();
 }
-function pp() {
-	let e = lp(), t = e?.equip, n = globalThis.fromUuid;
-	if (up(e, t, n), !n) throw Error("Foundry UUID resolution is unavailable.");
-	if (e[cp] === !0) return;
+function yp() {
+	let e = hp(), t = e?.equip, n = globalThis.fromUuid;
+	if (gp(e, t, n), !n) throw Error("Foundry UUID resolution is unavailable.");
+	if (e[mp] === !0) return;
 	let r = t;
 	e.equip = async function(e, t, i) {
 		let a = await n(e);
-		if (!mf(a) || ff(this.actor) && !pf(this.actor)) return r.call(this, e, t, i);
-		let o = dp(i);
-		if (!t) return fp();
-		if (!pf(this.actor)) throw Error(`Paper Doll did not provide a WFRP actor while equipping ${a.uuid}.`);
+		if (!bf(a) || vf(this.actor) && !yf(this.actor)) return r.call(this, e, t, i);
+		let o = _p(i);
+		if (!t) return vp();
+		if (!yf(this.actor)) throw Error(`Paper Doll did not provide a WFRP actor while equipping ${a.uuid}.`);
 		if (!o) throw Error(`Paper Doll did not provide a valid slot while equipping ${a.uuid}.`);
-		if (!wf(a, o.slotId)) throw Error(`Paper Doll attempted to equip ${a.uuid} in incompatible ${o.slotId} slot.`);
+		if (!Af(a, o.slotId)) throw Error(`Paper Doll attempted to equip ${a.uuid} in incompatible ${o.slotId} slot.`);
 		try {
-			await Tf(this.actor, a, o);
+			await jf(this.actor, a, o);
 		} catch (e) {
-			Of(`could not equip ${a.name} from Paper Doll`, e);
+			Pf(`could not equip ${a.name} from Paper Doll`, e);
 			try {
-				await Vf(this.actor);
+				await qf(this.actor);
 			} catch (e) {
-				Of(`could not restore ${a.name}'s Paper Doll slot`, e);
+				Pf(`could not restore ${a.name}'s Paper Doll slot`, e);
 			}
 			throw e;
 		}
-	}, e[cp] = !0;
-}
-// src/module/foundry/integrations/fvtt-paper-doll-ui/enforce-paper-doll-slot-types.ts
-var mp = Symbol.for("paper-doll-wfrp4e.slot-type-filter");
-function hp() {
-	return globalThis.ui?.paperDoll?.prototype ?? null;
-}
-function gp(e, t) {
-	if (!e || typeof t != "function") throw Error("Paper Doll's required filterItems integration API is unavailable.");
-}
-function _p() {
-	let e = hp(), t = e?.filterItems;
-	if (gp(e, t), e[mp] === !0) return;
-	let n = t;
-	e.filterItems = function(e, t, r) {
-		return n.call(this, e, t, r).filter((e) => mf(e) && wf(e, t));
 	}, e[mp] = !0;
 }
+// src/module/foundry/integrations/fvtt-paper-doll-ui/enforce-paper-doll-slot-types.ts
+var bp = Symbol.for("paper-doll-wfrp4e.slot-type-filter");
+function xp() {
+	return globalThis.ui?.paperDoll?.prototype ?? null;
+}
+function Sp(e, t) {
+	if (!e || typeof t != "function") throw Error("Paper Doll's required filterItems integration API is unavailable.");
+}
+function Cp() {
+	let e = xp(), t = e?.filterItems;
+	if (Sp(e, t), e[bp] === !0) return;
+	let n = t;
+	e.filterItems = function(e, t, r) {
+		return n.call(this, e, t, r).filter((e) => bf(e) && Af(e, t));
+	}, e[bp] = !0;
+}
 // src/module/foundry/integrations/fvtt-paper-doll-ui/slot-tooltips.ts
-var vp = ".paper-doll .paper-doll-slot", yp = `data-${e}-drag-tooltip`, bp = `data-${e}-tooltip`, xp = `data-${e}-original-tooltip`, Sp = {
+var wp = ".paper-doll .paper-doll-slot", Tp = `data-${e}-drag-tooltip`, Ep = `data-${e}-tooltip`, Dp = `data-${e}-original-tooltip`, Op = {
 	HEAD: {
 		key: `${e}.SlotTooltip.Head`,
 		fallback: "Head armour"
@@ -7276,56 +7310,56 @@ var vp = ".paper-doll .paper-doll-slot", yp = `data-${e}-drag-tooltip`, bp = `da
 		key: `${e}.SlotTooltip.MainRight`,
 		fallback: "Off hand"
 	}
-}, Cp = !1;
-function wp(e) {
+}, kp = !1;
+function Ap(e) {
 	if (!(e instanceof Element)) return null;
-	let t = e.closest(vp);
+	let t = e.closest(wp);
 	return t?.closest(".paper-doll") ? t : null;
 }
-function Tp() {
-	document.querySelectorAll(`[${bp}]`).forEach((e) => {
-		let t = e.getAttribute(xp);
-		t ? e.dataset.tooltip = t : e.removeAttribute("data-tooltip"), e.removeAttribute(bp), e.removeAttribute(xp);
-	});
-}
-function Ep() {
-	document.querySelectorAll(vp).forEach((e) => {
-		let t = e.getAttribute("data-tooltip");
-		t && (e.setAttribute(yp, t), e.removeAttribute("data-tooltip"));
-	});
-}
-function Dp() {
-	document.querySelectorAll(`[${yp}]`).forEach((e) => {
-		let t = e.getAttribute(yp);
-		t && (e.dataset.tooltip = t), e.removeAttribute(yp);
-	});
-}
-function Op(e) {
-	if (Cp || e.hasAttribute(bp)) return;
-	let t = Sp[e.dataset.id ?? ""];
-	if (!t || !game) return;
-	let n = game.i18n.localize(t.key), r = n === t.key ? t.fallback : n, i = e.dataset.tooltip;
-	i && e.setAttribute(xp, i), e.dataset.tooltip = i ? `${r}: ${i}` : r, e.setAttribute(bp, "");
-}
-function kp(e) {
-	let t = wp(e.target);
-	t && Op(t);
-}
-function Ap() {
-	Cp = !0, Tp(), Ep();
-}
 function jp() {
-	Cp = !1, Dp();
+	document.querySelectorAll(`[${Ep}]`).forEach((e) => {
+		let t = e.getAttribute(Dp);
+		t ? e.dataset.tooltip = t : e.removeAttribute("data-tooltip"), e.removeAttribute(Ep), e.removeAttribute(Dp);
+	});
 }
 function Mp() {
-	document.addEventListener("pointerover", kp, !0), document.addEventListener("dragstart", Ap, !0), document.addEventListener("dragend", jp, !0);
+	document.querySelectorAll(wp).forEach((e) => {
+		let t = e.getAttribute("data-tooltip");
+		t && (e.setAttribute(Tp, t), e.removeAttribute("data-tooltip"));
+	});
 }
-// src/module/foundry/integrations/fvtt-paper-doll-ui/hooks.ts
-var Np = /* @__PURE__ */ new Map();
-function Pp() {
-	return game?.system.id === "wfrp4e" && game.modules.get("fvtt-paper-doll-ui")?.active === !0 && Y("paperDoll");
+function Np() {
+	document.querySelectorAll(`[${Tp}]`).forEach((e) => {
+		let t = e.getAttribute(Tp);
+		t && (e.dataset.tooltip = t), e.removeAttribute(Tp);
+	});
+}
+function Pp(e) {
+	if (kp || e.hasAttribute(Ep)) return;
+	let t = Op[e.dataset.id ?? ""];
+	if (!t || !game) return;
+	let n = game.i18n.localize(t.key), r = n === t.key ? t.fallback : n, i = e.dataset.tooltip;
+	i && e.setAttribute(Dp, i), e.dataset.tooltip = i ? `${r}: ${i}` : r, e.setAttribute(Ep, "");
 }
 function Fp(e) {
+	let t = Ap(e.target);
+	t && Pp(t);
+}
+function Ip() {
+	kp = !0, jp(), Mp();
+}
+function Lp() {
+	kp = !1, Np();
+}
+function Rp() {
+	document.addEventListener("pointerover", Fp, !0), document.addEventListener("dragstart", Ip, !0), document.addEventListener("dragend", Lp, !0);
+}
+// src/module/foundry/integrations/fvtt-paper-doll-ui/hooks.ts
+var zp = /* @__PURE__ */ new Map();
+function Bp() {
+	return game?.system.id === "wfrp4e" && game.modules.get("fvtt-paper-doll-ui")?.active === !0 && Y("paperDoll");
+}
+function Vp(e) {
 	if (!Q(e) || !("flags" in e)) return { kind: "absent" };
 	let t = e.flags;
 	if (!Q(t)) return {
@@ -7333,10 +7367,10 @@ function Fp(e) {
 		reason: "the flags update is not an object"
 	};
 	if (!("fvtt-paper-doll-ui" in t)) return { kind: "absent" };
-	let n = t[Af];
-	return Q(n) ? "slots" in n ? af(n.slots) ? {
+	let n = t[If];
+	return Q(n) ? "slots" in n ? df(n.slots) ? {
 		kind: "valid",
-		state: n[jf]
+		state: n[Lf]
 	} : {
 		kind: "malformed",
 		reason: "the Paper Doll slots update has an invalid shape"
@@ -7345,19 +7379,19 @@ function Fp(e) {
 		reason: "the Paper Doll flag update is not an object"
 	};
 }
-function Ip(e) {
-	let t = Fp(e);
+function Hp(e) {
+	let t = Vp(e);
 	if (t.kind === "malformed") throw Error(`Paper Doll slot update cannot be synchronized: ${t.reason}.`);
 	return t.kind === "valid" ? t.state : null;
 }
-function Lp(e, t) {
+function Up(e, t) {
 	return Array.from(e.items).find((e) => e.uuid === t) ?? null;
 }
-function Rp(e, t) {
-	let n = Np.get(e.uuid) ?? /* @__PURE__ */ new Set();
-	n.add(t), Np.set(e.uuid, n);
+function Wp(e, t) {
+	let n = zp.get(e.uuid) ?? /* @__PURE__ */ new Set();
+	n.add(t), zp.set(e.uuid, n);
 }
-function zp(e) {
+function Gp(e) {
 	if (!Q(e) || typeof e.slotId != "string") return null;
 	let t = Number(e.slotIndex);
 	return Number.isInteger(t) ? {
@@ -7365,173 +7399,173 @@ function zp(e) {
 		slotIndex: t
 	} : null;
 }
-async function Bp(e, t, n) {
+async function Kp(e, t, n) {
 	let r = (await Promise.allSettled(t)).flatMap((e) => e.status === "rejected" ? [e.reason] : []);
-	r.length && (Of(n, AggregateError(r, n)), await Vf(e));
+	r.length && (Pf(n, AggregateError(r, n)), await qf(e));
 }
-function Vp(e, t, n) {
-	if (!Pp() || !pf(e)) return;
+function qp(e, t, n) {
+	if (!Bp() || !yf(e)) return;
 	let r = [];
 	for (let i of [t, n]) {
 		if (!Q(i) || typeof i.item != "string") continue;
-		let t = zp(i);
+		let t = Gp(i);
 		if (!t) throw Error(`Paper Doll swap for ${i.item} has an invalid slot address.`);
-		let n = Lp(e, i.item);
+		let n = Up(e, i.item);
 		if (!n) throw Error(`Paper Doll swap references item ${i.item} outside the actor.`);
-		if (!wf(n, t.slotId)) throw Error(`Paper Doll swap placed ${n.uuid} in incompatible ${t.slotId} slot.`);
-		r.push(Tf(e, n, t));
+		if (!Af(n, t.slotId)) throw Error(`Paper Doll swap placed ${n.uuid} in incompatible ${t.slotId} slot.`);
+		r.push(jf(e, n, t));
 	}
-	r.length && kf(Bp(e, r, "one or more Paper Doll slot-swap equipment updates failed"), `could not restore Paper Doll slots after a failed slot swap for ${e.uuid}`);
+	r.length && Ff(Kp(e, r, "one or more Paper Doll slot-swap equipment updates failed"), `could not restore Paper Doll slots after a failed slot swap for ${e.uuid}`);
 }
-function Hp(e, t) {
-	if (!Pp() || !pf(e) || Lf(e)) return;
-	let n = Ip(t);
+function Jp(e, t) {
+	if (!Bp() || !yf(e) || Uf(e)) return;
+	let n = Hp(t);
 	if (!n) return;
-	let r = e.getFlag(Af, jf);
+	let r = e.getFlag(If, Lf);
 	if (r !== void 0) {
-		if (!af(r)) throw Error("Paper Doll's existing slot flag has an invalid shape.");
-		for (let t of sp(r, n)) {
+		if (!df(r)) throw Error("Paper Doll's existing slot flag has an invalid shape.");
+		for (let t of pp(r, n)) {
 			if (!t.from) continue;
-			let n = Lp(e, t.from);
+			let n = Up(e, t.from);
 			if (!n) throw Error(`Paper Doll removed slot item ${t.from}, but the actor does not own it.`);
-			t.to && n.type === "armour" || Rp(e, n.uuid);
+			t.to && n.type === "armour" || Wp(e, n.uuid);
 		}
 	}
 }
-function Up(e, t) {
-	if (!Pp() || !pf(e) || !Ip(t)) return;
-	let n = Np.get(e.uuid);
-	Np.delete(e.uuid), n?.size && kf(Bp(e, Array.from(n, (t) => {
-		let n = Lp(e, t);
+function Yp(e, t) {
+	if (!Bp() || !yf(e) || !Hp(t)) return;
+	let n = zp.get(e.uuid);
+	zp.delete(e.uuid), n?.size && Ff(Kp(e, Array.from(n, (t) => {
+		let n = Up(e, t);
 		if (!n) throw Error(`Queued Paper Doll unequip item ${t} is no longer owned by the actor.`);
 		return n;
-	}).map(Ef), `one or more Paper Doll unequip updates failed for ${e.uuid}`), `could not restore Paper Doll slots after a failed unequip for ${e.uuid}`);
+	}).map(Mf), `one or more Paper Doll unequip updates failed for ${e.uuid}`), `could not restore Paper Doll slots after a failed unequip for ${e.uuid}`);
 }
-function Wp(e) {
-	Pp() && mf(e) && (e.type === "armour" || e.type === "weapon" || bf(e)) && pf(e.parent) && Hf(e.parent);
+function Xp(e) {
+	Bp() && bf(e) && (e.type === "armour" || e.type === "weapon" || Ef(e)) && yf(e.parent) && Jf(e.parent);
 }
-function Gp() {
-	Mp(), Hooks.on("paper-doll-swap", Vp), Hooks.on("preUpdateActor", Hp), Hooks.on("updateActor", Up), Hooks.on("updateItem", Wp), Hooks.once("ready", () => {
-		if (Pp()) {
+function Zp() {
+	Rp(), Hooks.on("paper-doll-swap", qp), Hooks.on("preUpdateActor", Jp), Hooks.on("updateActor", Yp), Hooks.on("updateItem", Xp), Hooks.once("ready", () => {
+		if (Bp()) {
 			try {
-				_p(), pp();
+				Cp(), yp();
 			} catch (e) {
-				throw Of("could not initialize the required Paper Doll integration", e), e;
+				throw Pf("could not initialize the required Paper Doll integration", e), e;
 			}
-			kf(Uf(), "could not synchronize all equipped items at startup");
+			Ff(Yf(), "could not synchronize all equipped items at startup");
 		}
 	});
 }
 // src/module/foundry/integrations/fvtt-paper-doll-ui/register-integration.ts
-var Kp = "fvtt-paper-doll-ui", qp = "wfrp4e-compatibility-box-paper-doll";
-function Jp() {
-	U("fvtt-paper-doll-ui") && Y("paperDoll") && (document.body.classList.add(qp), Gp());
+var Qp = "fvtt-paper-doll-ui", $p = "wfrp4e-compatibility-box-paper-doll";
+function em() {
+	W("fvtt-paper-doll-ui") && Y("paperDoll") && (document.body.classList.add($p), Zp());
 }
 // src/module/foundry/integrations/paper-doll-argon/bridge-runtime.ts
-var Yp = "activeWeaponSet", Xp = "slots", Zp = "weaponSets";
-function Qp(e) {
-	let t = e.getFlag(Kp, Xp);
+var tm = "activeWeaponSet", nm = "slots", rm = "weaponSets";
+function im(e) {
+	let t = e.getFlag(Qp, nm);
 	if (t === void 0) return {};
-	if (!af(t)) throw Error(`Paper Doll slots for ${e.uuid} have an invalid shape.`);
+	if (!df(t)) throw Error(`Paper Doll slots for ${e.uuid} have an invalid shape.`);
 	return t;
 }
-function $p(e) {
-	let t = e.getFlag(Zf, Yp);
+function am(e) {
+	let t = e.getFlag(rp, tm);
 	if (t === void 0) return "1";
 	if (typeof t != "string" || !t.trim()) throw Error(`Argon's active weapon set for ${e.uuid} is invalid.`);
 	return t;
 }
-function em(e, t) {
+function om(e, t) {
 	if (e == null || typeof e == "string" && e.length > 0) return e;
 	throw Error(`${t} must contain an item UUID, null, or be absent.`);
 }
-function tm(e) {
-	let t = e.getFlag(Zf, Zp);
+function sm(e) {
+	let t = e.getFlag(rp, rm);
 	if (t === void 0) return {};
 	if (!Q(t)) throw Error(`Argon weapon sets for ${e.uuid} have an invalid shape.`);
 	return Object.fromEntries(Object.entries(t).map(([e, t]) => {
 		if (!e || !Q(t)) throw Error(`Argon weapon set ${e || "<empty>"} has an invalid shape.`);
 		return [e, {
-			primary: em(t.primary, `Argon weapon set ${e} primary slot`),
-			secondary: em(t.secondary, `Argon weapon set ${e} secondary slot`)
+			primary: om(t.primary, `Argon weapon set ${e} primary slot`),
+			secondary: om(t.secondary, `Argon weapon set ${e} secondary slot`)
 		}];
 	}));
 }
-async function nm(e, t) {
-	let n = tm(e), r = Yf({
-		activeSetId: $p(e),
-		mainHand: Sf(e),
-		mainSlots: Jf(t),
+async function cm(e, t) {
+	let n = sm(e), r = tp({
+		activeSetId: am(e),
+		mainHand: Of(e),
+		mainSlots: ep(t),
 		weaponSets: n
-	}), i = !Xf(n, r);
-	return i && await e.setFlag(Zf, Zp, r), await ap(), i ? "synchronized" : "unchanged";
+	}), i = !np(n, r);
+	return i && await e.setFlag(rp, rm, r), await dp(), i ? "synchronized" : "unchanged";
 }
-function rm(e) {
-	if (!ff(e)) throw Error("Paper Doll quick items require a WFRP actor document.");
+function lm(e) {
+	if (!vf(e)) throw Error("Paper Doll quick items require a WFRP actor document.");
 	let t = new Map(Array.from(e.items, (e) => [e.uuid, e]));
-	return qf(Qp(e)).map((n) => {
+	return $f(im(e)).map((n) => {
 		let r = t.get(n);
 		if (!r) throw Error(`Paper Doll quick slot item ${n} is not owned by ${e.uuid}.`);
 		if (r.type === "weapon" || r.type === "armour") throw Error(`Paper Doll quick slot ${n} contains ${r.type} equipment.`);
 		return r;
 	});
 }
-function im(e) {
+function um(e) {
 	if (!Q(e) || !("flags" in e)) return null;
 	let t = e.flags;
 	if (!Q(t) || !("fvtt-paper-doll-ui" in t)) return null;
-	let n = t[Kp];
-	if (!Q(n) || !(Xp in n)) return null;
-	let r = n[Xp];
-	if (!af(r)) throw Error("The updated Paper Doll slots have an invalid shape.");
+	let n = t[Qp];
+	if (!Q(n) || !(nm in n)) return null;
+	let r = n[nm];
+	if (!df(r)) throw Error("The updated Paper Doll slots have an invalid shape.");
 	return r;
 }
-async function am(e) {
-	if (!ff(e)) throw Error("Paper Doll–Argon synchronization requires a WFRP actor document.");
-	return pf(e) ? e.isOwner ? !Y("paperDoll") || !Y("argonCombatHud") || !Y("paperDollArgonBridge") ? "unavailable" : e.getFlag("fvtt-paper-doll-ui", Xp) === void 0 ? (await ap(), "unchanged") : nm(e, Qp(e)) : (await ap(), "unavailable") : "unavailable";
+async function dm(e) {
+	if (!vf(e)) throw Error("Paper Doll–Argon synchronization requires a WFRP actor document.");
+	return yf(e) ? e.isOwner ? !Y("paperDoll") || !Y("argonCombatHud") || !Y("paperDollArgonBridge") ? "unavailable" : e.getFlag("fvtt-paper-doll-ui", nm) === void 0 ? (await dp(), "unchanged") : cm(e, im(e)) : (await dp(), "unavailable") : "unavailable";
 }
 // src/module/foundry/integrations/splatter/configure-splatter.ts
-async function om() {
-	let e = Gu(ju);
-	return await sd(e), {
-		automaticBloodColors: game?.settings.get(ju, "useBloodsheet") === !0,
-		bloodColorCount: Object.keys(game?.settings.get(ju, Mu)).length,
+async function fm() {
+	let e = Ju(Pu);
+	return await ud(e), {
+		automaticBloodColors: game?.settings.get(Pu, "useBloodsheet") === !0,
+		bloodColorCount: Object.keys(game?.settings.get(Pu, Fu)).length,
 		speciesPath: e.values.creatureType
 	};
 }
 // src/module/foundry/integrations/bossbar/configuration.ts
-function sm(e) {
+function pm(e) {
 	return game?.i18n.localize(`wfrp4e-compatibility-box.BossBar.${e}`) ?? e;
 }
-function cm(t) {
-	console.error(`${e} | Boss Bar integration failed.`, t), ui?.notifications?.error(sm("Error"));
+function mm(t) {
+	console.error(`${e} | Boss Bar integration failed.`, t), ui?.notifications?.error(pm("Error"));
 }
-function lm() {
+function hm() {
 	return {
-		currentHpPath: game?.settings.get(vs, "currentHpPath"),
-		maxHpPath: game?.settings.get(vs, "maxHpPath"),
-		woundsSystem: game?.settings.get(vs, "woundsSystem")
+		currentHpPath: game?.settings.get(_s, "currentHpPath"),
+		maxHpPath: game?.settings.get(_s, "maxHpPath"),
+		woundsSystem: game?.settings.get(_s, "woundsSystem")
 	};
 }
-async function um() {
-	return await sd(Gu(vs)), ui?.notifications?.info(sm("Configured")), lm();
+async function gm() {
+	return await ud(Ju(_s)), ui?.notifications?.info(pm("Configured")), hm();
 }
 // src/module/foundry/folders/queue.ts
-var dm = /* @__PURE__ */ new WeakMap();
-async function fm(e, t) {
-	let n = (dm.get(e) ?? Promise.resolve()).catch(() => void 0).then(async () => {
+var _m = /* @__PURE__ */ new WeakMap();
+async function vm(e, t) {
+	let n = (_m.get(e) ?? Promise.resolve()).catch(() => void 0).then(async () => {
 		let e = globalThis.navigator?.locks;
 		return e ? await e.request("foundry:folder-tidy", t) : t();
 	});
-	dm.set(e, n);
+	_m.set(e, n);
 	try {
 		return await n;
 	} finally {
-		dm.get(e) === n && dm.delete(e);
+		_m.get(e) === n && _m.delete(e);
 	}
 }
 // src/module/wfrp/folders/merge.ts
-async function pm(e, t, n, r) {
+async function ym(e, t, n, r) {
 	let i = (e) => t.filter((t) => t.folder?.id === e.id), a = (e) => n.filter((t) => t.folder?.id === e.id), o = async (e, t) => {
 		if (await e.update({ folder: t?.id ?? null }), (e.folder?.id ?? null) !== (t?.id ?? null)) throw Error(`Could not move WFRP folder content ${e.id}.`);
 	}, s = async (e, n) => {
@@ -7557,10 +7591,10 @@ async function pm(e, t, n, r) {
 	}
 }
 // src/module/functions/wfrp/folders.ts
-function mm(e, t) {
+function bm(e, t) {
 	return e.startsWith("wfrp4e-") && [...t].some((e) => /cubicle\s*7/i.test(e.name));
 }
-function hm(e, t, n) {
+function xm(e, t, n) {
 	let r = e["warhammer-lib"], i = e.core, a = [
 		r?.source,
 		e.source,
@@ -7570,11 +7604,11 @@ function hm(e, t, n) {
 	for (let [t, n] of Object.entries(e)) n && typeof n == "object" && "initialization-folder" in n && a.push(t);
 	return a.find((e) => typeof e == "string" && n.has(e));
 }
-function gm(e, t) {
+function Sm(e, t) {
 	if (t < 1) throw Error("WFRP folders need at least one available level.");
 	return e.length <= t ? [...e] : [...e.slice(0, t - 1), e.slice(t - 1).join("/")];
 }
-function _m(e, t, n, r) {
+function Cm(e, t, n, r) {
 	let i = new Map(e.map((e) => [e.id, e])), a = (e) => {
 		let t = [];
 		for (; e;) {
@@ -7603,7 +7637,7 @@ function _m(e, t, n, r) {
 		})).sort((e, t) => t.path.length - e.path.length);
 		for (let { folder: e, path: t } of i) {
 			p.add(e.id);
-			let i = gm(t.map((e) => e.name), r - 1).at(-1), a = t.length === 1 || r === 2 ? n : t[Math.min(t.length - 2, r - 3)].id;
+			let i = Sm(t.map((e) => e.name), r - 1).at(-1), a = t.length === 1 || r === 2 ? n : t[Math.min(t.length - 2, r - 3)].id;
 			(e.parent !== a || e.name !== i) && f.folders.push({
 				id: e.id,
 				parent: a,
@@ -7616,15 +7650,15 @@ function _m(e, t, n, r) {
 		let t = a(e.parent).map((e) => e.name);
 		f.entries.push({
 			id: e.id,
-			path: gm(t.length ? t : e.fallbackPath ?? [e.fallback], r - 1)
+			path: Sm(t.length ? t : e.fallbackPath ?? [e.fallback], r - 1)
 		});
 	}
 	return f;
 }
-var vm = ["keepWfrpImportedContentTidy", "keepWfrpCompendiumsTidy"];
-function ym(t) {
+var wm = ["keepWfrpImportedContentTidy", "keepWfrpCompendiumsTidy"];
+function Tm(t) {
 	if (!game?.user) throw Error("Foundry user is unavailable during WFRP setting registration.");
-	for (let n of vm) game.settings.register(e, n, {
+	for (let n of wm) game.settings.register(e, n, {
 		name: `${e}.Settings.WfrpFolders.${n}.Name`,
 		hint: `${e}.Settings.WfrpFolders.${n}.Hint`,
 		config: !1,
@@ -7635,26 +7669,26 @@ function ym(t) {
 	});
 }
 // src/module/wfrp/folders/migration.ts
-var bm = "whence-they-hang";
-async function xm(t) {
+var Em = "whence-they-hang";
+async function Dm(t) {
 	if (!t.ready || !t.user?.isGM) return;
 	let n = t.settings.storage.get("world");
 	if (!n) throw Error("World settings storage is unavailable during WFRP migration.");
-	for (let r of vm) {
+	for (let r of wm) {
 		if (n.getSetting(`wfrp4e-compatibility-box.${r}`)) continue;
-		let i = n.getSetting(`${bm}.${r}`)?.value;
+		let i = n.getSetting(`${Em}.${r}`)?.value;
 		typeof i == "boolean" && await t.settings.set(e, r, i);
 	}
 }
 // src/module/functions/wfrp/folder-defaults.ts
-function Sm(e) {
+function Om(e) {
 	return e.replace(/^(?:WFRP(?:4e|5e)?|Warhammer Fantasy Roleplay)\s*[-–—:]\s*/i, "");
 }
-function Cm(e) {
+function km(e) {
 	let t = /* @__PURE__ */ new Map(), n = /* @__PURE__ */ new Map();
 	for (let [r, i] of e) {
 		let e = (i, a) => {
-			let o = Sm(i.name), s = [...a, o];
+			let o = Om(i.name), s = [...a, o];
 			i.color != null && t.set(o, i.color.toString());
 			for (let e of i.packs ?? []) n.set(`${r}.${e}`, s);
 			for (let t of i.folders ?? []) e(t, s);
@@ -7667,19 +7701,19 @@ function Cm(e) {
 	};
 }
 // src/module/wfrp/folders/tidy.ts
-var wm = "__wfrp_tidy_root__", Tm = "Warhammer Fantasy Roleplay";
-async function Em(e, t) {
-	await fm(e, () => Dm(e, t));
+var Am = "__wfrp_tidy_root__", jm = "Warhammer Fantasy Roleplay";
+async function Mm(e, t) {
+	await vm(e, () => Nm(e, t));
 }
-async function Dm(e, t) {
+async function Nm(e, t) {
 	if (!e.ready || !e.user?.isGM || e.system.id !== "wfrp4e") return;
-	await xm(e);
-	let n = new Set([...e.modules.entries()].filter(([e, t]) => mm(e, t.authors ?? [])).map(([e]) => e));
+	await Dm(e);
+	let n = new Set([...e.modules.entries()].filter(([e, t]) => bm(e, t.authors ?? [])).map(([e]) => e));
 	n.add("wfrp4e");
-	let r = (e) => hm(e.flags ?? {}, e._stats?.compendiumSource, n), i = new Map([...e.modules.entries()].map(([e, t]) => [e, t.title ?? e])), a = Cm([["wfrp4e", e.system.packFolders ?? []], ...[...e.modules.entries()].filter(([e]) => n.has(e)).map(([e, t]) => [e, t.packFolders ?? []])]), o = async (n, o) => {
-		let s = [...e.folders].filter((e) => e.type === n), c = new Set([...s, ...o].map((e) => e.folder?.id)), l = s.filter((e) => !e.folder && (e.name === Tm || e.name === "WFRP")).sort((e, t) => Number(c.has(t.id)) - Number(c.has(e.id)) || e.id.localeCompare(t.id)), u = l[0];
-		await pm(l, s, o, (e) => !!r(e)), u && u.name !== Tm && await u.update({ name: Tm });
-		let d = _m(s.map((e) => ({
+	let r = (e) => xm(e.flags ?? {}, e._stats?.compendiumSource, n), i = new Map([...e.modules.entries()].map(([e, t]) => [e, t.title ?? e])), a = km([["wfrp4e", e.system.packFolders ?? []], ...[...e.modules.entries()].filter(([e]) => n.has(e)).map(([e, t]) => [e, t.packFolders ?? []])]), o = async (n, o) => {
+		let s = [...e.folders].filter((e) => e.type === n), c = new Set([...s, ...o].map((e) => e.folder?.id)), l = s.filter((e) => !e.folder && (e.name === jm || e.name === "WFRP")).sort((e, t) => Number(c.has(t.id)) - Number(c.has(e.id)) || e.id.localeCompare(t.id)), u = l[0];
+		await ym(l, s, o, (e) => !!r(e)), u && u.name !== jm && await u.update({ name: jm });
+		let d = Cm(s.map((e) => ({
 			id: e.id,
 			name: e.name,
 			parent: e.folder?.id ?? null,
@@ -7688,9 +7722,9 @@ async function Dm(e, t) {
 			id: e.id,
 			parent: e.folder?.id ?? null,
 			official: !!r(e),
-			fallback: Sm(i.get(r(e)) ?? "Content"),
+			fallback: Om(i.get(r(e)) ?? "Content"),
 			fallbackPath: n === "Compendium" ? a.packPaths.get(e.id) : void 0
-		})), u?.id ?? wm, t);
+		})), u?.id ?? Am, t);
 		if (!u && !d.folders.length && !d.entries.length) return;
 		let f = async (e, t, r) => {
 			let i = await CONFIG.Folder.documentClass.create({
@@ -7703,31 +7737,31 @@ async function Dm(e, t) {
 			if (!i) throw Error(`Could not create ${n} folder ${e}.`);
 			return s.push(i), i;
 		};
-		u ??= await f(Tm, null);
+		u ??= await f(jm, null);
 		for (let e of d.folders) await s.find((t) => t.id === e.id).update({
 			name: e.name,
-			folder: e.parent === wm ? u.id : e.parent
+			folder: e.parent === Am ? u.id : e.parent
 		});
 		for (let e of d.entries) {
 			let n = u, r = o.find((t) => t.id === e.id), i = /* @__PURE__ */ new Map(), c = [];
 			for (let e = r.folder; e; e = e.folder) c.unshift(e);
 			for (let [e, n] of c.entries()) {
-				let r = gm(c.slice(0, e + 1).map((e) => e.name), t - 1).at(-1);
-				n.color != null && i.set(Sm(r), n.color.toString());
+				let r = Sm(c.slice(0, e + 1).map((e) => e.name), t - 1).at(-1);
+				n.color != null && i.set(Om(r), n.color.toString());
 			}
 			for (let t of e.path) {
-				let e = s.filter((e) => Sm(e.name) === Sm(t) && e.folder?.id === n.id).sort((e, t) => e.id.localeCompare(t.id)), r = Sm(t);
+				let e = s.filter((e) => Om(e.name) === Om(t) && e.folder?.id === n.id).sort((e, t) => e.id.localeCompare(t.id)), r = Om(t);
 				n = e[0] ?? await f(r, n.id, a.colors.get(r) ?? i.get(r));
 			}
 			await r.update({ folder: n.id });
 		}
 		let p = async (e) => {
 			for (let t of s.filter((t) => t.folder?.id === e.id)) {
-				let e = Sm(t.name), n = a.colors.get(e), r = {};
+				let e = Om(t.name), n = a.colors.get(e), r = {};
 				e !== t.name && (r.name = e), n && n.toLowerCase() !== t.color?.toString().toLowerCase() && (r.color = n), Object.keys(r).length && await t.update(r), await p(t);
 			}
 		};
-		await p(u), await pm([u], s, o, (e) => !!r(e));
+		await p(u), await ym([u], s, o, (e) => !!r(e));
 	};
 	if (e.settings.get("wfrp4e-compatibility-box", "keepWfrpImportedContentTidy")) for (let [t, n] of e.collections.entries()) t !== "Folder" && n.documentClass.schema.has("folder") && await o(t, [...n]);
 	e.settings.get("wfrp4e-compatibility-box", "keepWfrpCompendiumsTidy") && await o("Compendium", [...e.packs.entries()].map(([t, n]) => ({
@@ -7742,11 +7776,11 @@ async function Dm(e, t) {
 		}
 	})));
 }
-async function Om() {
-	game && await Em(game, CONST.FOLDER_MAX_DEPTH);
+async function Pm() {
+	game && await Mm(game, CONST.FOLDER_MAX_DEPTH);
 }
 // src/module/functions/folders/empty.ts
-function km(e, t) {
+function Fm(e, t) {
 	let n = new Set(e.map((e) => e.id)), r = [];
 	for (; n.size;) {
 		let i = new Set(e.filter((e) => n.has(e.id)).map((e) => e.parent)), a = e.filter((e) => n.has(e.id) && !t.has(e.id) && !i.has(e.id));
@@ -7756,12 +7790,12 @@ function km(e, t) {
 	return r;
 }
 // src/module/foundry/folders/empty.ts
-function Am() {
+function Im() {
 	if (!game?.ready || !game.user?.isGM) throw Error("Only a GM in a loaded world can purge folders.");
 	return game;
 }
-async function jm(e) {
-	let t = Am();
+async function Lm(e) {
+	let t = Im();
 	if (![
 		"world",
 		"compendiums",
@@ -7790,7 +7824,7 @@ async function jm(e) {
 	}
 	return {
 		skippedPacks: i,
-		candidates: n.flatMap((e) => km(e.folders().map((e) => ({
+		candidates: n.flatMap((e) => Fm(e.folders().map((e) => ({
 			id: e.id,
 			name: e.name,
 			parent: e.folder?.id ?? null
@@ -7801,14 +7835,14 @@ async function jm(e) {
 		})))
 	};
 }
-async function Mm(e) {
-	let t = Am(), n = {
+async function Rm(e) {
+	let t = Im(), n = {
 		deleted: 0,
 		skipped: 0
 	};
-	return await fm(t, async () => {
+	return await vm(t, async () => {
 		for (let t of e.candidates) {
-			Am();
+			Im();
 			let { group: e, id: r } = t, i = e.folders(), a = i.find((e) => e.id === r);
 			if (!a || !e.editable() || e.occupied().has(r) || i.some((e) => e.folder?.id === r)) n.skipped++;
 			else {
@@ -7822,15 +7856,15 @@ async function Mm(e) {
 	}), n;
 }
 // src/module/foundry/folders/purge-dialog.ts
-var Nm = "Purge Empty Folders";
-function Pm(e) {
+var zm = "Purge Empty Folders";
+function Bm(e) {
 	return e.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("\"", "&quot;");
 }
-async function Fm() {
+async function Vm() {
 	if (!game?.ready || !game.user?.isGM) ui?.notifications?.warn("Only a GM in a loaded world can purge empty folders.");
 	else try {
 		let e = await foundry.applications.api.DialogV2.wait({
-			window: { title: Nm },
+			window: { title: zm },
 			content: "<p>Search for empty folders in world directories, compendiums, or both. Compendium cleanup includes the sidebar and folders inside unlocked packs. Locked packs are skipped.</p><p>All empty folders in the selected scope qualify, including non-WFRP folders. You will review the list before deletion.</p>",
 			buttons: [
 				{
@@ -7854,14 +7888,14 @@ async function Fm() {
 			rejectClose: !1
 		});
 		if (e !== "world" && e !== "compendiums" && e !== "both") return;
-		let t = await jm(e), n = t.skippedPacks ? ` Skipped ${t.skippedPacks} locked packs.` : "";
+		let t = await Lm(e), n = t.skippedPacks ? ` Skipped ${t.skippedPacks} locked packs.` : "";
 		if (!t.candidates.length) {
 			ui?.notifications?.info(`No empty folders found.${n}`);
 			return;
 		}
-		let r = t.candidates.map(({ group: e, name: t }) => `<li>${Pm(e.label)}: ${Pm(t)}</li>`).join("");
+		let r = t.candidates.map(({ group: e, name: t }) => `<li>${Bm(e.label)}: ${Bm(t)}</li>`).join("");
 		if (await foundry.applications.api.DialogV2.wait({
-			window: { title: Nm },
+			window: { title: zm },
 			position: { width: 600 },
 			content: `<p>Remove ${t.candidates.length} empty folders, including parents left empty after their children are removed?${n}</p><p>Folders are rechecked before deletion. Documents and compendium packs are never deleted.</p><details><summary>Review folders</summary><ul>${r}</ul></details>`,
 			buttons: [{
@@ -7874,14 +7908,14 @@ async function Fm() {
 			}],
 			rejectClose: !1
 		}) !== "purge") return;
-		let i = await Mm(t);
+		let i = await Rm(t);
 		ui?.notifications?.info(`Removed ${i.deleted} empty folders. Skipped ${i.skipped} folders that changed.${n}`);
 	} catch (e) {
-		hs(`${Nm} stopped. Some folders may already have been removed. See the console for details.`, e);
+		ms(`${zm} stopped. Some folders may already have been removed. See the console for details.`, e);
 	}
 }
 // src/module/foundry/diagnostics/startup-report.ts
-var Im = {
+var Hm = {
 	rollModes: ["Roll-mode configuration", "wfrp4e"],
 	migrationReturns: ["Actor/Item migration returns", "wfrp4e"],
 	effectSchema: ["Active Effect changes schema", "wfrp4e"],
@@ -7897,49 +7931,49 @@ var Im = {
 	simpleQuestContent: ["Empty-page template insertion", "simple-quest"],
 	argonLegacy: ["Argon legacy module check", "enhancedcombathud"],
 	imageContext: ["Token HUD condition image-menu exclusion", "image-context"]
-}, Lm = /* @__PURE__ */ new Map(), Rm = [];
-function zm() {
-	Lm.clear(), Rm.length = 0;
+}, Um = /* @__PURE__ */ new Map(), Wm = [];
+function Gm() {
+	Um.clear(), Wm.length = 0;
 }
 function $(e, t, n) {
-	Lm.set(e, {
+	Um.set(e, {
 		status: t,
 		detail: n
 	});
 }
-function Bm(t, n, r, i) {
+function Km(t, n, r, i) {
 	try {
-		n() ? $(t, "applied", r) : Lm.get(t)?.status !== "applied" && $(t, i.status, i.detail);
+		n() ? $(t, "applied", r) : Um.get(t)?.status !== "applied" && $(t, i.status, i.detail);
 	} catch (n) {
-		$(t, "failed", n instanceof Error ? n.message : String(n)), console.error(`${e} | ${Im[t][0]} could not initialize.`, n);
+		$(t, "failed", n instanceof Error ? n.message : String(n)), console.error(`${e} | ${Hm[t][0]} could not initialize.`, n);
 	}
 }
-function Vm(t, n) {
-	Rm.push(n.catch((n) => {
-		$(t, "failed", n instanceof Error ? n.message : String(n)), console.error(`${e} | ${Im[t][0]} startup task failed.`, n);
+function qm(t, n) {
+	Wm.push(n.catch((n) => {
+		$(t, "failed", n instanceof Error ? n.message : String(n)), console.error(`${e} | ${Hm[t][0]} startup task failed.`, n);
 	}));
 }
-function Hm() {
+function Jm() {
 	return {
 		foundryVersion: game?.version ?? "unknown",
 		systemId: game?.system.id ?? "unknown",
 		systemVersion: game?.system.version ?? "unknown",
-		fixes: Object.entries(Im).map(([e, [t, n]]) => ({
+		fixes: Object.entries(Hm).map(([e, [t, n]]) => ({
 			id: e,
 			label: t,
 			packageId: n,
 			version: (n === game?.system.id ? game.system.version : game?.modules.get(n)?.version) ?? "not installed",
-			...Lm.get(e) ?? {
+			...Um.get(e) ?? {
 				status: "pending",
 				detail: "Installation has not reported a result yet."
 			}
 		}))
 	};
 }
-async function Um() {
-	await Promise.allSettled(Rm);
-	for (let e of Object.keys(Im)) Lm.has(e) || $(e, "unavailable", "The startup registration did not report a result.");
-	let t = Hm();
+async function Ym() {
+	await Promise.allSettled(Wm);
+	for (let e of Object.keys(Hm)) Um.has(e) || $(e, "unavailable", "The startup registration did not report a result.");
+	let t = Jm();
 	console.groupCollapsed(`${e} | Startup fixes | Foundry ${t.foundryVersion}, ${t.systemId} ${t.systemVersion}`), console.table(t.fixes.map(({ label: e, version: t, status: n, detail: r }) => ({
 		fix: e,
 		version: t,
@@ -7954,7 +7988,7 @@ async function Um() {
 	n.length && game?.user?.isGM && ui?.notifications?.warn(`Compatibility Box: ${n.length} startup fix${n.length === 1 ? " needs" : "es need"} attention. Open Game Settings → Compatibility Box → Startup Fix Report for details.`);
 }
 // src/module/foundry/diagnostics/register-diagnostics.ts
-var Wm = {
+var Xm = {
 	applied: "Applied",
 	"not-needed": "Not needed",
 	inactive: "Inactive",
@@ -7963,12 +7997,12 @@ var Wm = {
 	failed: "Failed",
 	pending: "Pending"
 };
-async function Gm() {
+async function Zm() {
 	if (!game?.ready || !game.user?.isGM) {
 		ui?.notifications?.warn("Only a GM in a loaded world can open the startup fix report.");
 		return;
 	}
-	let e = Hm(), t = foundry.utils.escapeHTML, n = e.fixes.map((e) => `<tr><td>${t(e.label)}<br><small>${t(e.packageId)} ${t(e.version)}</small></td><td>${Wm[e.status]}</td><td>${t(e.detail)}</td></tr>`).join("");
+	let e = Jm(), t = foundry.utils.escapeHTML, n = e.fixes.map((e) => `<tr><td>${t(e.label)}<br><small>${t(e.packageId)} ${t(e.version)}</small></td><td>${Xm[e.status]}</td><td>${t(e.detail)}</td></tr>`).join("");
 	await foundry.applications.api.DialogV2.wait({
 		window: { title: "Compatibility Box — Startup Fix Report" },
 		position: { width: 850 },
@@ -7981,8 +8015,8 @@ async function Gm() {
 		rejectClose: !1
 	});
 }
-function Km() {
-	zm(), Hooks.once("setup", () => {
+function Qm() {
+	Gm(), Hooks.once("setup", () => {
 		Cs("world", "startupFixReport", {
 			name: "Startup compatibility fixes",
 			label: "Startup Fix Report",
@@ -7991,42 +8025,42 @@ function Km() {
 			restricted: !0,
 			type: class extends foundry.applications.api.ApplicationV2 {
 				async render() {
-					return await Gm(), this;
+					return await Zm(), this;
 				}
 			}
 		});
-	}), Hooks.once("ready", Um);
+	}), Hooks.once("ready", Ym);
 }
 // src/module/foundry/api/create-module-api.ts
-function qm() {
+function $m() {
 	return {
-		getStartupReport: Hm,
+		getStartupReport: Jm,
 		reviewCalendarMigration: Kl,
-		showStartupReport: Gm,
+		showStartupReport: Zm,
 		importCalendarContent: bl,
 		reviewCalendarContent: Jl,
-		settingsPresets: wd,
-		settingsPresetCoordinator: Md,
-		configureBossBar: um,
-		configureSplatter: om,
-		purgeEmptyFolders: Fm,
-		getOptionalFeatures: Wf,
-		syncAllPaperDollActors: Uf,
-		syncPaperDollArgonActor: am,
-		syncPaperDollActor: Vf,
-		tidyWfrpContent: Om
+		settingsPresets: Dd,
+		settingsPresetCoordinator: Rd,
+		configureBossBar: gm,
+		configureSplatter: fm,
+		purgeEmptyFolders: Vm,
+		getOptionalFeatures: Xf,
+		syncAllPaperDollActors: Yf,
+		syncPaperDollArgonActor: dm,
+		syncPaperDollActor: qf,
+		tidyWfrpContent: Pm
 	};
 }
 // src/module/foundry/api/register-module-api.ts
-function Jm() {
+function eh() {
 	if (!game) throw Error("Foundry game global is unavailable during module API registration.");
 	let t = game.modules.get(e);
 	if (!t) throw Error(`Foundry module registry entry was not found for ${e}.`);
 	let n = t;
-	n.api = qm();
+	n.api = $m();
 }
 // src/module/functions/integrations/bossbar/selection.ts
-function Ym(e) {
+function th(e) {
 	let t = e.filter((e) => e.enemy), n = (e, t) => e.traits.some((e) => e.trim().toLowerCase() === t), r = t.filter((e) => n(e, "boss"));
 	if (r.length) return r;
 	let i = t.filter((e) => e.maxWounds >= 30 && n(e, "grim") && (n(e, "leader") || n(e, "champion"))).sort((e, t) => t.maxWounds - e.maxWounds || t.weaponSkill - e.weaponSkill || t.strength - e.strength), a = i[0];
@@ -8035,32 +8069,32 @@ function Ym(e) {
 	return o.length <= 2 ? o : [];
 }
 // src/module/functions/integrations/bossbar/health.ts
-var Xm = {
+var nh = {
 	currentHpPath: "status.wounds.value",
 	maxHpPath: "status.wounds.max",
 	woundsSystem: !1
 };
-function Zm(e) {
-	return Object.entries(Xm).every(([t, n]) => e[t] === n);
+function rh(e) {
+	return Object.entries(nh).every(([t, n]) => e[t] === n);
 }
-function Qm(e, t) {
+function ih(e, t) {
 	return !Number.isFinite(e) || !Number.isFinite(t) || t <= 0 ? 0 : Math.min(100, Math.max(0, 100 * e / t));
 }
-function $m(e) {
+function ah(e) {
 	let t = Number.isFinite(e.maxCriticals) ? Math.max(0, Math.floor(e.maxCriticals)) : 0;
 	return {
 		max: t,
 		remaining: Math.max(0, t - Math.max(0, e.criticals))
 	};
 }
-function eh(e) {
+function oh(e) {
 	return (typeof e == "number" || typeof e == "string" && e.trim() !== "") && Number.isFinite(Number(e));
 }
 // src/module/foundry/integrations/bossbar/runtime.ts
-function th() {
+function sh() {
 	return ui && Reflect.get(ui, "bossBar");
 }
-function nh(e) {
+function ch(e) {
 	return Array.from(e.combatants).flatMap(({ actor: e, token: t }) => e ? [{
 		uuid: e.uuid,
 		enemy: t?.disposition === -1 && !e.hasPlayerOwner,
@@ -8070,46 +8104,46 @@ function nh(e) {
 		strength: e.system.characteristics?.s?.value ?? 0
 	}] : []);
 }
-function rh(e) {
+function lh(e) {
 	return {
 		wounds: e.system.status?.wounds?.value ?? 0,
 		maxWounds: e.system.status?.wounds?.max ?? 0,
 		maxCriticals: e.system.status?.criticalWounds?.max ?? 0,
-		criticals: Array.from(e.items).filter((e) => e.type === "critical" && eh(e.system?.wounds?.value)).length
+		criticals: Array.from(e.items).filter((e) => e.type === "critical" && oh(e.system?.wounds?.value)).length
 	};
 }
 // src/module/foundry/integrations/bossbar/combat.ts
-var ih = /* @__PURE__ */ new WeakSet();
-async function ah(e) {
-	if (!game?.user?.isGM || game.system.id !== "wfrp4e" || !U("bossbar") || !game.settings.get("wfrp4e-compatibility-box", W.automatic) || !e.scene || ih.has(e)) return;
-	let t = Ym(nh(e)), n = e.scene.getFlag("bossbar", "actors") ?? [], r = new Set(n.map((e) => e.uuid)), i = game.settings.get(vs, "barStyles"), a = t.filter((e) => !r.has(e.uuid) && (r.add(e.uuid), !0)).map((e) => ({
+var uh = /* @__PURE__ */ new WeakSet();
+async function dh(e) {
+	if (!game?.user?.isGM || game.system.id !== "wfrp4e" || !W("bossbar") || !game.settings.get("wfrp4e-compatibility-box", vs.automatic) || !e.scene || uh.has(e)) return;
+	let t = th(ch(e)), n = e.scene.getFlag("bossbar", "actors") ?? [], r = new Set(n.map((e) => e.uuid)), i = game.settings.get(_s, "barStyles"), a = t.filter((e) => !r.has(e.uuid) && (r.add(e.uuid), !0)).map((e) => ({
 		uuid: e.uuid,
 		style: i[0]?.id ?? "default",
 		hideName: !1
 	}));
 	if (a.length) {
-		ih.add(e);
+		uh.add(e);
 		try {
-			await e.scene.setFlag(vs, "actors", [...n, ...a]);
+			await e.scene.setFlag(_s, "actors", [...n, ...a]);
 		} finally {
-			ih.delete(e);
+			uh.delete(e);
 		}
 	}
 }
 // src/module/foundry/integrations/bossbar/critical-segments.ts
-var oh = "wfrp-bossbar-segments", sh = "http://www.w3.org/2000/svg", ch = [
+var fh = "wfrp-bossbar-segments", ph = "http://www.w3.org/2000/svg", mh = [
 	"background",
 	"bar",
 	"foreground"
-], lh = [
+], hh = [
 	"bg",
 	"bar",
 	"fg"
 ];
-function uh(e, t) {
-	let n = ch.map((t) => e.querySelector(`:scope > .bar-${t}`)), r = n.map((e) => e?.querySelector(":scope > img")), i = r.every((e, t) => e?.getAttribute("src")?.split(/[?#]/)[0]?.endsWith(`/bossbar/resources/matching-images/segmented/${lh[t]}.png`)), a = t !== void 0 && i ? String(t) : void 0;
+function gh(e, t) {
+	let n = mh.map((t) => e.querySelector(`:scope > .bar-${t}`)), r = n.map((e) => e?.querySelector(":scope > img")), i = r.every((e, t) => e?.getAttribute("src")?.split(/[?#]/)[0]?.endsWith(`/bossbar/resources/matching-images/segmented/${hh[t]}.png`)), a = t !== void 0 && i ? String(t) : void 0;
 	if (e.dataset.wfrpBossbarSegments === a) return;
-	e.querySelectorAll(`.${oh}`).forEach((e) => e.remove()), e.classList.toggle("wfrp-bossbar-segmented", a !== void 0);
+	e.querySelectorAll(`.${fh}`).forEach((e) => e.remove()), e.classList.toggle("wfrp-bossbar-segmented", a !== void 0);
 	let o = e.closest(".bar-list-item");
 	if (o?.classList.toggle("wfrp-bossbar-segmented-row", a !== void 0), a === void 0) o?.style.removeProperty("--wfrp-bossbar-segment-count"), delete e.dataset.wfrpBossbarSegments;
 	else {
@@ -8118,20 +8152,33 @@ function uh(e, t) {
 			let n = r[t];
 			if (!i || !n) continue;
 			let o = e.ownerDocument.createElement("div");
-			o.className = oh, o.setAttribute("aria-hidden", "true"), o.style.gridTemplateColumns = a === "0" ? "none" : `repeat(${a}, minmax(0, 1fr))`;
-			for (let t = 0; t < Number(a); t++) o.append(dh(e.ownerDocument, n.src));
+			o.className = fh, o.setAttribute("aria-hidden", "true"), o.style.gridTemplateColumns = a === "0" ? "none" : `repeat(${a}, minmax(0, 1fr))`;
+			for (let t = 0; t < Number(a); t++) o.append(_h(e.ownerDocument, n.src));
 			i.append(o);
 		}
 	}
 }
-function dh(e, t) {
-	let n = e.createElementNS(sh, "svg");
+function _h(e, t) {
+	let n = e.createElementNS(ph, "svg");
 	n.setAttribute("viewBox", "829 0 787 361"), n.setAttribute("preserveAspectRatio", "xMidYMid meet");
-	let r = e.createElementNS(sh, "image");
+	let r = e.createElementNS(ph, "image");
 	return r.setAttribute("href", t), r.setAttribute("width", "7967"), r.setAttribute("height", "361"), n.append(r), n;
 }
+// src/module/foundry/integrations/bossbar/fitted-width.ts
+var vh = "wfrp-bossbar-fitted", yh = "--wfrp-bossbar-reference-width", bh = "--wfrp-bossbar-fitted-width", xh = 10, Sh = /* @__PURE__ */ new WeakSet();
+function Ch(e) {
+	let t = e.element;
+	Sh.has(e) || (Sh.add(e), e.addEventListener("position", () => Ch(e)));
+	let n = Array.from(t.querySelectorAll(".bar-list-item")), r = n.map((e) => e.style.getPropertyValue("--wfrp-bossbar-segment-count")), { width: i } = e.position, a = n[0];
+	if (!a || r.some((e) => e === "") || typeof i != "number") {
+		t.classList.remove(vh), t.style.removeProperty(yh), t.style.removeProperty(bh);
+		return;
+	}
+	let { paddingLeft: o, paddingRight: s } = getComputedStyle(a), c = a.clientWidth - (parseFloat(o) || 0) - (parseFloat(s) || 0), l = t.offsetWidth - c, u = Math.max(0, i - l), d = Math.max(1, ...r.map(Number)), f = l + u * Math.min(1, d / xh);
+	t.style.setProperty(yh, `${u}px`), t.style.setProperty(bh, `${f}px`), t.classList.add(vh);
+}
 // src/module/foundry/integrations/bossbar/wounds-bar.ts
-function fh(e, t) {
+function wh(e, t) {
 	let n = e.createElement("div");
 	n.className = `boss-bar-container ${t.type === 1 ? "matching-images" : "classic"} wfrp-bossbar-wounds`, n.style.setProperty("--bar-height", `${Math.max(4, t.barHeight * .3)}px`), n.style.setProperty("--bar-temp-color", t.tempBarColor), n.style.setProperty("--bar-temp-alpha", String(t.tempBarAlpha));
 	for (let [r, i] of [
@@ -8153,58 +8200,62 @@ function fh(e, t) {
 	}
 	return n;
 }
-function ph(e, t) {
+function Th(e, t) {
 	return e.find((e) => e.id === t) ?? e[0];
 }
 // src/module/foundry/integrations/bossbar/display.ts
-var mh = "wfrp4e-compatibility-box-bossbar";
-function hh(t = th()) {
+var Eh = "wfrp4e-compatibility-box-bossbar";
+function Dh(t = sh()) {
 	if (!t?.element || t.id !== "boss-bar") return;
 	let n = t.element;
-	n.classList.toggle("wfrp4e-compatibility-box-bossbar-frameless", game?.settings.get(e, W.frameless) === !0);
-	let r = du() && game?.settings.get("wfrp4e-compatibility-box", W.stacked) === !0 && Zm(lm());
-	if (!r && !n.classList.contains(mh)) return;
-	let i = game?.settings.get(vs, "barStyles"), a = game?.settings.get(e, W.woundsStyle), o = ph(i, a);
-	n.classList.toggle(mh, r && !!o);
+	n.classList.toggle("wfrp4e-compatibility-box-bossbar-frameless", game?.settings.get(e, vs.frameless) === !0);
+	let r = mu() && game?.settings.get("wfrp4e-compatibility-box", vs.stacked) === !0 && rh(hm());
+	if (!r && !n.classList.contains(Eh)) {
+		Ch(t);
+		return;
+	}
+	let i = game?.settings.get(_s, "barStyles"), a = game?.settings.get(e, vs.woundsStyle), o = Th(i, a);
+	n.classList.toggle(Eh, r && !!o);
 	for (let e of n.querySelectorAll(".bar-list-item")) {
 		let n = t.bars.find((t) => t.actor.uuid === e.dataset.uuid)?.actor;
 		if (!n) continue;
 		let i = e.querySelector(".boss-bar-container:not(.wfrp-bossbar-wounds)");
 		if (!i) continue;
 		if (!r || !o) {
-			uh(i), e.querySelectorAll("[data-wfrp-bossbar-extra]").forEach((e) => e.remove()), i.dataset.wfrpBossbarPrimary && (i.style.removeProperty("--bar-percent"), i.removeAttribute("role"), i.removeAttribute("aria-label"), i.removeAttribute("aria-valuenow"), i.removeAttribute("aria-valuemax"), i.removeAttribute("aria-valuemin"), delete i.dataset.wfrpBossbarPrimary);
+			gh(i), e.querySelectorAll("[data-wfrp-bossbar-extra]").forEach((e) => e.remove()), i.dataset.wfrpBossbarPrimary && (i.style.removeProperty("--bar-percent"), i.removeAttribute("role"), i.removeAttribute("aria-label"), i.removeAttribute("aria-valuenow"), i.removeAttribute("aria-valuemax"), i.removeAttribute("aria-valuemin"), delete i.dataset.wfrpBossbarPrimary);
 			continue;
 		}
-		let a = rh(n), s = $m(a);
-		uh(i, s.max), i.dataset.wfrpBossbarPrimary = "true", i.style.setProperty("--bar-percent", `${Qm(s.remaining, s.max)}%`), gh(i, sm("CriticalCapacity"), s.remaining, s.max);
+		let a = lh(n), s = ah(a);
+		gh(i, s.max), i.dataset.wfrpBossbarPrimary = "true", i.style.setProperty("--bar-percent", `${ih(s.remaining, s.max)}%`), Oh(i, pm("CriticalCapacity"), s.remaining, s.max);
 		let c = e.querySelector(".wfrp-bossbar-wounds");
-		c?.dataset.style !== o.id && (e.querySelectorAll("[data-wfrp-bossbar-extra]").forEach((e) => e.remove()), c = fh(e.ownerDocument, o), c.dataset.wfrpBossbarExtra = "", c.dataset.style = o.id, i.before(c)), c && (c.style.setProperty("--bar-percent", `${Qm(a.wounds, a.maxWounds)}%`), c.classList.toggle("wfrp-bossbar-threat", a.wounds <= 0), gh(c, sm("Wounds"), Math.max(0, a.wounds), a.maxWounds));
+		c?.dataset.style !== o.id && (e.querySelectorAll("[data-wfrp-bossbar-extra]").forEach((e) => e.remove()), c = wh(e.ownerDocument, o), c.dataset.wfrpBossbarExtra = "", c.dataset.style = o.id, i.before(c)), c && (c.style.setProperty("--bar-percent", `${ih(a.wounds, a.maxWounds)}%`), c.classList.toggle("wfrp-bossbar-threat", a.wounds <= 0), Oh(c, pm("Wounds"), Math.max(0, a.wounds), a.maxWounds));
 	}
+	Ch(t);
 }
-function gh(e, t, n, r) {
+function Oh(e, t, n, r) {
 	e.setAttribute("role", "progressbar"), e.setAttribute("aria-label", t), e.setAttribute("aria-valuemin", "0"), e.setAttribute("aria-valuemax", String(Math.max(0, r))), e.setAttribute("aria-valuenow", String(Math.min(n, Math.max(0, r))));
 }
-var _h = !1;
-function vh() {
-	_h || (_h = !0, queueMicrotask(() => {
-		_h = !1;
-		let e = th();
+var kh = !1;
+function Ah() {
+	kh || (kh = !0, queueMicrotask(() => {
+		kh = !1;
+		let e = sh();
 		if (e?.element?.isConnected) try {
-			(game?.settings.get("wfrp4e-compatibility-box", W.stacked) === !0 || e.element.classList.contains(mh)) && e.updateBars(), hh(e);
+			(game?.settings.get("wfrp4e-compatibility-box", vs.stacked) === !0 || e.element.classList.contains(Eh)) && e.updateBars(), Dh(e);
 		} catch (e) {
-			cm(e);
+			mm(e);
 		}
 	}));
 }
 // src/module/foundry/integrations/bossbar/settings.ts
-function yh() {
+function jh() {
 	if (!game) return;
 	let t = {
-		automatic: lu("bossBarAutomatic") !== !1,
+		automatic: fu("bossBarAutomatic") !== !1,
 		frameless: !0,
-		stacked: lu("bossBarStacked") !== !1
-	}, n = uu();
-	for (let r of ys) game.settings.register(e, W[r], {
+		stacked: fu("bossBarStacked") !== !1
+	}, n = pu();
+	for (let r of ys) game.settings.register(e, vs[r], {
 		name: `${e}.BossBar.Settings.${r}.Name`,
 		hint: `${e}.BossBar.Settings.${r}.Hint`,
 		config: !1,
@@ -8212,43 +8263,43 @@ function yh() {
 		scope: "world",
 		type: Boolean
 	});
-	game.settings.register(e, W.woundsStyle, {
+	game.settings.register(e, vs.woundsStyle, {
 		name: `${e}.BossBar.Settings.woundsStyle.Name`,
 		hint: `${e}.BossBar.Settings.woundsStyle.Hint`,
 		config: !1,
 		default: "default-grass",
 		scope: "world",
 		type: String,
-		choices: () => Object.fromEntries((game?.settings.get(vs, "barStyles")).map((e) => [e.id, e.name]))
+		choices: () => Object.fromEntries((game?.settings.get(_s, "barStyles")).map((e) => [e.id, e.name]))
 	});
 }
-function bh(e) {
+function Mh(e) {
 	if (!game?.user?.isGM || !Y("bossBar")) return;
-	let t = e.querySelector(`[name="${vs}.currentHpPath"]`)?.closest(".form-group");
+	let t = e.querySelector(`[name="${_s}.currentHpPath"]`)?.closest(".form-group");
 	if (!t || e.querySelector("[data-wfrp-bossbar-setup]")) return;
 	let n = e.ownerDocument.createElement("div");
 	n.className = "form-group", n.dataset.wfrpBossbarSetup = "";
 	let r = e.ownerDocument.createElement("button");
-	r.type = "button", r.textContent = sm("Configure"), r.addEventListener("click", async () => {
+	r.type = "button", r.textContent = pm("Configure"), r.addEventListener("click", async () => {
 		r.disabled = !0;
 		try {
-			let t = await um();
+			let t = await gm();
 			for (let [n, r] of Object.entries(t)) {
 				let t = e.querySelector(`[name="bossbar.${n}"]`);
 				t && (typeof r == "boolean" ? t.checked = r : t.value = r);
 			}
 		} catch (e) {
-			cm(e);
+			mm(e);
 		} finally {
 			r.disabled = !1;
 		}
 	}), n.append(r), t.insertAdjacentElement("beforebegin", n);
 }
 // src/module/foundry/integrations/bossbar/register-integration.ts
-function xh() {
-	if (game?.system.id === "wfrp4e" && U("bossbar")) {
-		yh(), Hooks.on("combatStart", (e) => void ah(e).catch(cm)), Hooks.on("renderBossBar", (e) => hh(e)), Hooks.on("renderSettingsConfig", (e, t) => {
-			t instanceof HTMLElement && bh(t);
+function Nh() {
+	if (game?.system.id === "wfrp4e" && W("bossbar")) {
+		jh(), Hooks.on("combatStart", (e) => void dh(e).catch(mm)), Hooks.on("renderBossBar", (e) => Dh(e)), Hooks.on("renderSettingsConfig", (e, t) => {
+			t instanceof HTMLElement && Mh(t);
 		});
 		for (let e of [
 			"updateActor",
@@ -8258,91 +8309,91 @@ function xh() {
 			"createActiveEffect",
 			"updateActiveEffect",
 			"deleteActiveEffect"
-		]) Hooks.on(e, vh);
+		]) Hooks.on(e, Ah);
 		Hooks.on("updateSetting", (e) => {
 			let t = e.key;
 			[
 				"bossbar.currentHpPath",
 				"bossbar.maxHpPath",
 				"bossbar.woundsSystem"
-			].includes(t) && game?.settings.get("wfrp4e-compatibility-box", W.stacked) === !0 && th()?.render(!0).catch(cm), (t.startsWith("bossbar.") || t.startsWith("wfrp4e-compatibility-box.bossBar") || t === "wfrp4e.uiaCrits") && vh();
+			].includes(t) && game?.settings.get("wfrp4e-compatibility-box", vs.stacked) === !0 && sh()?.render(!0).catch(mm), (t.startsWith("bossbar.") || t.startsWith("wfrp4e-compatibility-box.bossBar") || t === "wfrp4e.uiaCrits") && Ah();
 		});
 	}
 }
 // src/module/functions/integrations/enhancedcombathud/argon-logic.ts
-var Sh = /* @__PURE__ */ new Set([
+var Ph = /* @__PURE__ */ new Set([
 	"weapon",
 	"bite",
 	"horn",
 	"horns"
 ]);
-function Ch(e) {
+function Fh(e) {
 	if (e.type !== "skill" || typeof e.advances != "number" || typeof e.advanced != "string" || typeof e.grouped != "string") throw Error(`Argon skill snapshot ${e.id} is missing its classification fields.`);
 }
-function wh(e) {
+function Ih(e) {
 	if (e.type !== "spell" || typeof e.lore != "string" || typeof e.memorized != "boolean") throw Error(`Argon spell snapshot ${e.id} is missing its visibility fields.`);
 }
-function Th(e) {
+function Lh(e) {
 	if (e.type !== "trait" || typeof e.disabled != "boolean" || typeof e.rollable != "boolean" || typeof e.traitBaseName != "string") throw Error(`Argon trait snapshot ${e.id} is missing its action fields.`);
 }
-function Eh(e) {
+function Rh(e) {
 	return e.trim().toLowerCase();
 }
-function Dh(e) {
+function zh(e) {
 	return e.replace(/\s*\([^)]*\)\s*$/, "").trim();
 }
-function Oh(e) {
-	return e.type === "trait" && (Th(e), e.rollable && !e.disabled && Sh.has(e.traitBaseName.toLowerCase()));
+function Bh(e) {
+	return e.type === "trait" && (Lh(e), e.rollable && !e.disabled && Ph.has(e.traitBaseName.toLowerCase()));
 }
-function kh(e) {
-	return e.type === "weapon" || Oh(e);
+function Vh(e) {
+	return e.type === "weapon" || Bh(e);
 }
-function Ah(e) {
+function Hh(e) {
 	return e.type === "weapon";
 }
-function jh(e) {
-	return Ch(e), e.advanced === "adv" || e.grouped === "isSpec";
+function Uh(e) {
+	return Fh(e), e.advanced === "adv" || e.grouped === "isSpec";
 }
-function Mh(e) {
-	return Ch(e), e.advances > 0;
+function Wh(e) {
+	return Fh(e), e.advances > 0;
 }
-function Nh(e, t) {
-	return e.forEach(Ch), t === "basic" ? e.filter((e) => !jh(e)).map((e) => e.id) : t === "advanced" ? e.filter(jh).map((e) => e.id) : t === "trained" ? e.filter(Mh).map((e) => e.id) : e.map((e) => e.id);
+function Gh(e, t) {
+	return e.forEach(Fh), t === "basic" ? e.filter((e) => !Uh(e)).map((e) => e.id) : t === "advanced" ? e.filter(Uh).map((e) => e.id) : t === "trained" ? e.filter(Wh).map((e) => e.id) : e.map((e) => e.id);
 }
-function Ph(e, t) {
-	return e.forEach(wh), (t === "memorized" ? e.filter((e) => e.lore === "petty" || e.memorized) : e).map((e) => e.id);
+function Kh(e, t) {
+	return e.forEach(Ih), (t === "memorized" ? e.filter((e) => e.lore === "petty" || e.memorized) : e).map((e) => e.id);
 }
-function Fh(e) {
-	return e.filter((e) => e.type === "weapon" || Oh(e)).map((e) => e.id);
+function qh(e) {
+	return e.filter((e) => e.type === "weapon" || Bh(e)).map((e) => e.id);
 }
-function Ih(e) {
-	return e.filter((e) => e.type === "trait" && (Th(e), e.rollable && !e.disabled)).map((e) => e.id);
+function Jh(e) {
+	return e.filter((e) => e.type === "trait" && (Lh(e), e.rollable && !e.disabled)).map((e) => e.id);
 }
-function Lh(e, t) {
-	return e.forEach(Ch), t.flatMap((t) => {
-		let n = Eh(t.name), r = e.find((e) => Eh(e.name) === n);
-		return !r || t.trained && !Mh(r) ? [] : [r.id];
+function Yh(e, t) {
+	return e.forEach(Fh), t.flatMap((t) => {
+		let n = Rh(t.name), r = e.find((e) => Rh(e.name) === n);
+		return !r || t.trained && !Wh(r) ? [] : [r.id];
 	});
 }
-function Rh(e) {
+function Xh(e) {
 	return e.split(/[\n,;]+/).map((e) => e.trim()).filter(Boolean);
 }
-function zh(e, t) {
+function Zh(e, t) {
 	let n = t.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*");
 	return RegExp(`^${n}$`, "i").test(e);
 }
-function Bh(e, t) {
+function Qh(e, t) {
 	return t.length ? e.filter((e) => ![
 		"skill",
 		"weapon",
 		"trait",
 		"spell",
 		"prayer"
-	].includes(e.type) && (e.quantity === null || e.quantity > 0) && t.some((t) => zh(e.name, t))).map((e) => e.id) : [];
+	].includes(e.type) && (e.quantity === null || e.quantity > 0) && t.some((t) => Zh(e.name, t))).map((e) => e.id) : [];
 }
-function Vh(e) {
+function $h(e) {
 	let t = [];
-	return (e.type === "weapon" || Oh(e)) && t.push({
+	return (e.type === "weapon" || Bh(e)) && t.push({
 		label: "wfrp4e-compatibility-box.Argon.Tooltip.Damage",
 		value: e.damage
 	}, {
@@ -8374,7 +8425,7 @@ function Vh(e) {
 		value: e.duration
 	}), t.filter((e) => e.value !== void 0 && e.value !== "");
 }
-function Hh(e, t) {
+function eg(e, t) {
 	let n = e.find((e) => e.id === t);
 	if (!n) throw Error(`Argon weapon set ${t} does not exist.`);
 	let r = new Map(n.items.map((e) => [e.id, e])), i = new Map(e.filter((e) => e.id !== t).flatMap((e) => e.items).filter((e) => !r.has(e.id)).map((e) => [e.id, e]));
@@ -8387,10 +8438,10 @@ function Hh(e, t) {
 	}] : []).flat()];
 }
 // src/module/foundry/settings/register-module-settings.ts
-var Uh = "argonCombatItemPatterns", Wh = "*Draught*, *Potion*";
-function Gh(t, n) {
-	let r = gs[n];
-	r.settingKey && _s(n) && t.register(e, r.settingKey, {
+var tg = "argonCombatItemPatterns", ng = "*Draught*, *Potion*";
+function rg(t, n) {
+	let r = hs[n];
+	r.settingKey && gs(n) && t.register(e, r.settingKey, {
 		config: !1,
 		default: !0,
 		hint: `${e}.Settings.Features.${n}.Hint`,
@@ -8400,84 +8451,84 @@ function Gh(t, n) {
 		type: Boolean
 	});
 }
-function Kh(t) {
-	_s("argonCombatHud") && t.register(e, Uh, {
+function ig(t) {
+	gs("argonCombatHud") && t.register(e, tg, {
 		config: !1,
-		default: Wh,
+		default: ng,
 		hint: `${e}.Settings.ArgonCombatItemPatterns.Hint`,
 		name: `${e}.Settings.ArgonCombatItemPatterns.Name`,
-		onChange: ap,
+		onChange: dp,
 		scope: "world",
 		type: String
 	});
 }
-function qh() {
+function ag() {
 	if (!game) throw Error(`${e} | Foundry game is unavailable during settings registration.`);
-	Gh(game.settings, "argonCombatHud"), Gh(game.settings, "healthEstimate"), Gh(game.settings, "paperDoll"), Gh(game.settings, "paperDollArgonBridge"), Gh(game.settings, "simpleCalendar"), Gh(game.settings, "simpleTimekeeping"), Kh(game.settings);
+	rg(game.settings, "argonCombatHud"), rg(game.settings, "healthEstimate"), rg(game.settings, "paperDoll"), rg(game.settings, "paperDollArgonBridge"), rg(game.settings, "simpleCalendar"), rg(game.settings, "simpleTimekeeping"), ig(game.settings);
 }
 // src/module/foundry/integrations/enhancedcombathud/actor-flags.ts
-var Jh = [
+var og = [
 	"skillVisibility",
 	"spellVisibility",
 	"switchEquip"
 ];
-function Yh(e, t) {
-	return e.flags?.[$f]?.[t];
+function sg(e, t) {
+	return e.flags?.[ap]?.[t];
 }
-function Xh(e, t) {
-	return e.getFlag("wfrp4e-compatibility-box", t) ?? Yh(e, t);
+function cg(e, t) {
+	return e.getFlag("wfrp4e-compatibility-box", t) ?? sg(e, t);
 }
-async function Zh(t) {
+async function lg(t) {
 	let n = {};
-	for (let r of Jh) {
+	for (let r of og) {
 		if (t.getFlag("wfrp4e-compatibility-box", r) !== void 0) continue;
-		let i = Yh(t, r);
+		let i = sg(t, r);
 		i !== void 0 && (n[`flags.${e}.${r}`] = i);
 	}
 	Object.keys(n).length && await t.update(n);
 }
 // src/module/foundry/integrations/enhancedcombathud/argon-helpers.ts
-function Qh(t, n) {
+function ug(t, n) {
 	if (typeof t != "object" || !t) throw Error(`${e} | ${n} must be an object.`);
 	return t;
 }
-function $h(t, n) {
+function dg(t, n) {
 	if (typeof t != "string" || !t.trim()) throw Error(`${e} | ${n} must be a non-empty string.`);
 	return t;
 }
-function eg(t, n) {
+function fg(t, n) {
 	if (typeof t != "boolean") throw Error(`${e} | ${n} must be a boolean.`);
 	return t;
 }
-function tg(t, n) {
+function pg(t, n) {
 	if (!Number.isNumeric(t)) throw Error(`${e} | ${n} must be numeric.`);
 	return Number(t);
 }
-function ng(e) {
-	return e == null || e === "" ? null : tg(e, "item quantity");
+function mg(e) {
+	return e == null || e === "" ? null : pg(e, "item quantity");
 }
-function rg(t, n, r, i) {
-	let a = Xh(t, n);
+function hg(t, n, r, i) {
+	let a = cg(t, n);
 	if (a === void 0) return i;
-	if (!r.includes(a)) throw Error(`${e} | Argon actor flag ${Qf}.${n} has invalid value ${String(a)}.`);
+	if (!r.includes(a)) throw Error(`${e} | Argon actor flag ${ip}.${n} has invalid value ${String(a)}.`);
 	return a;
 }
-function ig(e, t, n) {
-	(n === "weapon" || n === "trait") && (e.damage = t.DamageString, e.range = eg(t.isRanged, `${n} ${e.name} ranged state`) ? t.Range : void 0, e.reach = t.Reach), n === "skill" && (e.total = t.total?.value), n === "spell" && (e.castingNumber = t.cn?.value), (n === "spell" || n === "prayer") && (e.duration = t.Duration, e.range = t.Range, e.target = t.Target);
+function gg(e, t, n) {
+	(n === "weapon" || n === "trait") && (e.damage = t.DamageString, e.range = fg(t.isRanged, `${n} ${e.name} ranged state`) ? t.Range : void 0, e.reach = t.Reach), n === "skill" && (e.total = t.total?.value), n === "spell" && (e.castingNumber = t.cn?.value), (n === "spell" || n === "prayer") && (e.duration = t.Duration, e.range = t.Range, e.target = t.Target);
 }
-function ag(e, t = !1) {
-	let n = Qh(e, "Argon item"), r = $h(n.type, "Argon item type"), i = $h(n.name, `${r} item name`), a = {
-		id: $h(n.id, `${r} ${i} id`),
+function _g(e, t = !1) {
+	let n = ug(e, "Argon item"), r = dg(n.type, "Argon item type"), i = dg(n.name, `${r} item name`), a = {
+		id: dg(n.id, `${r} ${i} id`),
 		name: i,
-		quantity: ng(n.quantity?.value ?? n.system?.quantity?.value),
+		quantity: mg(n.quantity?.value ?? n.system?.quantity?.value),
 		type: r
 	};
-	return r === "skill" && (a.advanced = $h(n.advanced?.value, `${i} advanced classification`), a.grouped = $h(n.grouped?.value, `${i} grouped classification`), a.advances = tg(n.advances?.value ?? n.system?.advances?.value, `${i} advances`)), r === "spell" && (a.lore = $h(n.lore?.value, `${i} lore`), a.memorized = eg(n.memorized?.value, `${i} memorized state`)), r === "trait" && (a.disabled = eg(n.system?.disabled, `${i} disabled state`), a.rollable = eg(n.rollable?.value, `${i} rollable state`), a.traitBaseName = Dh(i)), t && ig(a, n, r), a;
+	return r === "skill" && (a.advanced = dg(n.advanced?.value, `${i} advanced classification`), a.grouped = dg(n.grouped?.value, `${i} grouped classification`), a.advances = pg(n.advances?.value ?? n.system?.advances?.value, `${i} advances`)), r === "spell" && (a.lore = dg(n.lore?.value, `${i} lore`), a.memorized = fg(n.memorized?.value, `${i} memorized state`)), r === "trait" && (a.disabled = fg(n.system?.disabled, `${i} disabled state`), a.rollable = fg(n.rollable?.value, `${i} rollable state`), a.traitBaseName = zh(i)), t && gg(a, n, r), a;
 }
-function og(e) {
-	return [...e].map((e) => ag(e));
+function vg(e) {
+	return [...e].map((e) => _g(e));
 }
-function sg(t, n) {
+function yg(t, n) {
 	let r = new Map([...t].map((e) => [e.id, e]));
 	return n.map((t) => {
 		let n = r.get(t);
@@ -8485,66 +8536,66 @@ function sg(t, n) {
 		return n;
 	});
 }
-function cg(e) {
-	return Vh(ag(e, !0));
+function bg(e) {
+	return $h(_g(e, !0));
 }
-function lg(e) {
-	let t = rg(e, "skillVisibility", [
+function xg(e) {
+	let t = hg(e, "skillVisibility", [
 		"all",
 		"basic",
 		"advanced",
 		"trained"
 	], "all"), n = [...e.itemTypes.skill];
-	return sg(n, Nh(og(n), t));
+	return yg(n, Gh(vg(n), t));
 }
-function ug(e) {
-	let t = rg(e, "spellVisibility", ["all", "memorized"], "all"), n = [...e.itemTypes.spell];
-	return sg(n, Ph(og(n), t));
+function Sg(e) {
+	let t = hg(e, "spellVisibility", ["all", "memorized"], "all"), n = [...e.itemTypes.spell];
+	return yg(n, Kh(vg(n), t));
 }
-function dg(e) {
+function Cg(e) {
 	let t = [...e.itemTypes.weapon, ...e.itemTypes.trait];
-	return sg(t, Fh(og(t)));
+	return yg(t, qh(vg(t)));
 }
-function fg(e) {
+function wg(e) {
 	let t = [...e.itemTypes.trait];
-	return sg(t, Ih(og(t)));
+	return yg(t, Jh(vg(t)));
 }
-function pg(e) {
-	let t = rp.map((e) => ({
+function Tg(e) {
+	let t = lp.map((e) => ({
 		...e,
 		type: "characteristic"
-	})), n = ip.map((e) => ({
-		name: mg(e),
+	})), n = up.map((e) => ({
+		name: Eg(e),
 		trained: !!e.trained
-	})), r = [...e.itemTypes.skill], i = sg(r, Lh(og(r), n));
+	})), r = [...e.itemTypes.skill], i = yg(r, Yh(vg(r), n));
 	return [...t, ...i.map((e) => ({
 		item: e,
 		type: "skill"
 	}))];
 }
-function mg({ nameKey: e, fallback: t, specKey: n, specFallback: r }) {
-	let i = yg(`NAME.${e}`, t);
-	return n ? `${i} (${yg(n, r)})` : i;
+function Eg({ nameKey: e, fallback: t, specKey: n, specFallback: r }) {
+	let i = jg(`NAME.${e}`, t);
+	return n ? `${i} (${jg(n, r)})` : i;
 }
-function hg(e) {
-	let t = game.settings.get("wfrp4e-compatibility-box", "argonCombatItemPatterns") ?? "*Draught*, *Potion*", n = Rh(String(t)), r = [...e.items];
-	return sg(r, Bh(og(r), n));
+function Dg(e) {
+	let t = game.settings.get("wfrp4e-compatibility-box", "argonCombatItemPatterns") ?? "*Draught*, *Potion*", n = Xh(String(t)), r = [...e.items];
+	return yg(r, Qh(vg(r), n));
 }
-function gg(e) {
+function Og(e) {
 	return Number(e?.quantity?.value ?? e?.system?.quantity?.value);
 }
-function _g(e) {
-	return kh(ag(e));
+function kg(e) {
+	return Vh(_g(e));
 }
-function vg(e) {
-	return Ah(ag(e));
+function Ag(e) {
+	return Hh(_g(e));
 }
-function yg(e, t) {
+function jg(e, t) {
 	let n = game.i18n.localize(e);
 	return n === e ? t : n;
 }
 // src/module/foundry/integrations/enhancedcombathud/buttons.ts
-function bg(e) {
+function Mg(e) {
 	let t = e.ARGON;
 	class n extends t.MAIN.BUTTONS.ItemButton {
 		get hasTooltip() {
@@ -8566,13 +8617,13 @@ function bg(e) {
 			return {
 				title: this.item.name,
 				description: e,
-				details: cg(this.item)
+				details: bg(this.item)
 			};
 		}
 	}
 	class r extends n {
 		get quantity() {
-			let e = gg(this.item);
+			let e = Og(this.item);
 			return Number.isNumeric(e) ? e : null;
 		}
 		async _onLeftClick(e) {
@@ -8635,7 +8686,7 @@ function bg(e) {
 			return "wfrp4e-compatibility-box.Argon.Panel.Actions";
 		}
 		async _getButtons() {
-			let e = ug(this.actor), t = dg(this.actor), s = fg(this.actor), c = pg(this.actor).map((e) => e.type === "characteristic" ? new i(e) : new n({ item: e.item })), l = hg(this.actor), u = [
+			let e = Sg(this.actor), t = Cg(this.actor), s = wg(this.actor), c = Tg(this.actor).map((e) => e.type === "characteristic" ? new i(e) : new n({ item: e.item })), l = Dg(this.actor), u = [
 				new n({
 					item: null,
 					isWeaponSet: !0,
@@ -8680,12 +8731,12 @@ function bg(e) {
 				id: "combat-skills",
 				label: "wfrp4e-compatibility-box.Argon.Group.Skills",
 				buttons: c,
-				icon: `${tp}/dodging.webp`
+				icon: `${sp}/dodging.webp`
 			})), l.length && u.push(new o({
 				id: "combat-items",
 				label: "wfrp4e-compatibility-box.Argon.Group.Items",
 				items: l,
-				icon: `${tp}/drink-me.webp`,
+				icon: `${sp}/drink-me.webp`,
 				buttonClass: r
 			})), u;
 		}
@@ -8696,7 +8747,7 @@ function bg(e) {
 	};
 }
 // src/module/foundry/integrations/enhancedcombathud/legacy-module-check.ts
-function xg() {
+function Ng() {
 	let e = CONFIG.ARGON?.CORE?.CoreHud;
 	if (!e || typeof e.prototype.performModuleCheck != "function") throw Error("Argon CoreHud.performModuleCheck is unavailable.");
 	let t = e.prototype.performModuleCheck;
@@ -8705,11 +8756,11 @@ function xg() {
 	};
 }
 // src/module/functions/integrations/enhancedcombathud/movement.ts
-function Sg(e, t) {
+function Pg(e, t) {
 	if (!Number.isFinite(e) || e < 0) throw Error(`Argon movement ${t} must be a finite, non-negative number.`);
 }
-function Cg(e, t, n) {
-	Sg(e, "move score"), Sg(t, "maximum distance"), Sg(n, "used distance");
+function Fg(e, t, n) {
+	Pg(e, "move score"), Pg(t, "maximum distance"), Pg(n, "used distance");
 	let r = Math.max(Math.round(e), 1), i = t > 0 ? t / r : 0, a = t ? Math.floor(n / t) : 0, o = t ? n % t : 0, s = i ? Math.min(Math.ceil(o / i), r) : 0, c = (a + 1) * t;
 	return {
 		availableBubbles: Math.max(r - s, 0),
@@ -8720,31 +8771,31 @@ function Cg(e, t, n) {
 		usedBubbles: s
 	};
 }
-function wg(e) {
-	return Sg(e, "display distance"), Number.isInteger(e) ? String(e) : e.toFixed(1);
+function Ig(e) {
+	return Pg(e, "display distance"), Number.isInteger(e) ? String(e) : e.toFixed(1);
 }
 // src/module/foundry/integrations/enhancedcombathud/panels.ts
-function Tg(e, t) {
+function Lg(e, t) {
 	let n = typeof e == "number" ? e : typeof e == "string" && e.trim() ? Number(e) : NaN;
 	if (!Number.isFinite(n)) throw Error(`WFRP actor movement ${t} must be numeric.`);
 	return n;
 }
-function Eg(e) {
+function Rg(e) {
 	if (typeof e != "string" || !e.trim()) throw Error("The active scene must define movement units for the Argon movement HUD.");
 	return e;
 }
-function Dg(e) {
+function zg(e) {
 	let t = e.ARGON;
 	class n extends t.PORTRAIT.PortraitPanel {
 		get configurationTemplate() {
-			return ep;
+			return op;
 		}
 		async _getButtons() {
 			let e = await super._getButtons(), t = e.find((e) => e.id === "open-sheet");
 			return t && (t.icon = "fas fa-user", t.label = "Open Actor Sheet"), e;
 		}
 		async _onConfigure(e) {
-			await Zh(this.actor), await super._onConfigure(e);
+			await lg(this.actor), await super._onConfigure(e);
 		}
 		get description() {
 			return this.actor.type === "character" ? this.actor.details.career.value : this.actor.details.species.value;
@@ -8769,7 +8820,7 @@ function Dg(e) {
 			return "wfrp4e-compatibility-box.Argon.Drawer.Title";
 		}
 		get categories() {
-			let e = np.map((e) => {
+			let e = cp.map((e) => {
 				let n = this.actor.characteristics[e], r = async () => {
 					await (await this.actor.setupCharacteristic(e)).roll();
 				};
@@ -8787,7 +8838,7 @@ function Dg(e) {
 						onClick: r
 					}
 				]);
-			}), n = lg(this.actor).sort((e, t) => e.name.localeCompare(t.name)).map((e) => {
+			}), n = xg(this.actor).sort((e, t) => e.name.localeCompare(t.name)).map((e) => {
 				let n = async () => {
 					await (await this.actor.setupSkill(e)).roll();
 				};
@@ -8845,13 +8896,13 @@ function Dg(e) {
 	}
 	class i extends t.MovementHud {
 		get moveScore() {
-			return Tg(this.actor.details.move.value, "value");
+			return Lg(this.actor.details.move.value, "value");
 		}
 		get movementMax() {
-			return Tg(this.actor.details.move.run, "run distance");
+			return Lg(this.actor.details.move.run, "run distance");
 		}
 		get movementUnits() {
-			return Eg(canvas.scene.grid.units);
+			return Rg(canvas.scene.grid.units);
 		}
 		get movementColor() {
 			return this.movementMax ? super.movementColor : "base-movement";
@@ -8859,16 +8910,16 @@ function Dg(e) {
 		updateMovementUsed() {
 			let e = this.token.document.movementHistory;
 			if (!Array.isArray(e)) throw Error("The active token must expose movement history for the Argon movement HUD.");
-			this.movementUsed = Math.round(e.reduce((e, t, n) => (e += Tg(t?.cost, `history entry ${n + 1} cost`), e), 0));
+			this.movementUsed = Math.round(e.reduce((e, t, n) => (e += Lg(t?.cost, `history entry ${n + 1} cost`), e), 0));
 		}
 		updateMovement() {
 			this.updateMovementUsed();
-			let e = this.movementMax, t = Cg(this.moveScore, e, this.movementUsed), n = this.movementColor, r = game.i18n.localize(t.movementBlock === 0 ? "wfrp4e-compatibility-box.Argon.Movement.Run" : "wfrp4e-compatibility-box.Argon.Movement.Sprint"), i = this.element.querySelector(".movement-spaces"), a = "";
+			let e = this.movementMax, t = Fg(this.moveScore, e, this.movementUsed), n = this.movementColor, r = game.i18n.localize(t.movementBlock === 0 ? "wfrp4e-compatibility-box.Argon.Movement.Run" : "wfrp4e-compatibility-box.Argon.Movement.Sprint"), i = this.element.querySelector(".movement-spaces"), a = "";
 			for (let e = 0; e < t.availableBubbles; e++) a += `<div class="movement-space ${n}"></div>`;
 			for (let e = 0; e < t.usedBubbles; e++) a += "<div class=\"movement-space\"></div>";
-			this.element.querySelector(".movement-current").innerText = `${r} ${wg(t.remainingDistance)} ${this.movementUnits}`, this.element.querySelector(".movement-max").innerText = `${wg(t.blockLimit)} ${this.movementUnits}`, this.element.title = game.i18n.format("wfrp4e-compatibility-box.Argon.Movement.Hint", {
+			this.element.querySelector(".movement-current").innerText = `${r} ${Ig(t.remainingDistance)} ${this.movementUnits}`, this.element.querySelector(".movement-max").innerText = `${Ig(t.blockLimit)} ${this.movementUnits}`, this.element.title = game.i18n.format("wfrp4e-compatibility-box.Argon.Movement.Hint", {
 				move: this.moveScore,
-				distance: wg(t.bubbleDistance),
+				distance: Ig(t.bubbleDistance),
 				units: this.movementUnits
 			}), i.innerHTML = a;
 		}
@@ -8880,7 +8931,7 @@ function Dg(e) {
 	};
 }
 // src/module/foundry/integrations/enhancedcombathud/weapon-sets.ts
-function Og(t) {
+function Bg(t) {
 	let n = t.ARGON;
 	class r extends n.WeaponSets {
 		async getDefaultSets() {
@@ -8905,17 +8956,17 @@ function Og(t) {
 			let n = JSON.parse(t.dataTransfer.getData("text/plain"));
 			if (n.type !== "Item") return;
 			let r = await fromUuid(n.uuid);
-			if (!_g(r) || r.actor !== this.actor) throw Error(`${e} | Weapon sets only accept weapons or weapon-like traits owned by the active actor.`);
+			if (!kg(r) || r.actor !== this.actor) throw Error(`${e} | Weapon sets only accept weapons or weapon-like traits owned by the active actor.`);
 			let i = t.currentTarget.dataset.set, a = t.currentTarget.dataset.slot;
 			if (!i || !a) throw Error(`${e} | Argon weapon-set drop target has no set or slot identifier.`);
 			let o = foundry.utils.deepClone(this.actor.getFlag("enhancedcombathud", "weaponSets") ?? {});
 			o[i] ??= {}, o[i][a] = r.uuid, await this.actor.setFlag("enhancedcombathud", "weaponSets", o), await this.render();
 		}
 		async _onSetChange({ sets: e, active: t }) {
-			if (!Xh(this.actor, "switchEquip")) return;
-			let n = Hh(Object.entries(e).map(([e, t]) => ({
+			if (!cg(this.actor, "switchEquip")) return;
+			let n = eg(Object.entries(e).map(([e, t]) => ({
 				id: e,
-				items: Object.values(t).filter(Boolean).filter(vg).map((e) => ({
+				items: Object.values(t).filter(Boolean).filter(Ag).map((e) => ({
 					equipped: !!e.isEquipped,
 					id: e.id
 				}))
@@ -8926,12 +8977,12 @@ function Og(t) {
 	return r;
 }
 // src/module/foundry/integrations/enhancedcombathud/register-integration.ts
-function kg() {
-	U("enhancedcombathud") ? Y("argonCombatHud") ? (Bm("argonLegacy", () => (xg(), !0), "Legacy enhancedcombathud-wfrp4e package check bypass installed.", {
+function Vg() {
+	W("enhancedcombathud") ? Y("argonCombatHud") ? (Km("argonLegacy", () => (Ng(), !0), "Legacy enhancedcombathud-wfrp4e package check bypass installed.", {
 		status: "unavailable",
 		detail: "Argon's legacy module-check API is unavailable."
 	}), Hooks.on("argonInit", (e) => {
-		let { WFRPActionPanel: t } = bg(e), { WFRPDrawerPanel: n, WFRPMovementHud: r, WFRPPortraitPanel: i } = Dg(e), a = Og(e);
+		let { WFRPActionPanel: t } = Mg(e), { WFRPDrawerPanel: n, WFRPMovementHud: r, WFRPPortraitPanel: i } = zg(e), a = Bg(e);
 		e.definePortraitPanel(i), e.defineDrawerPanel(n), e.defineMainPanels([t, e.ARGON.PREFAB.PassTurnPanel]), e.defineMovementHud(r), e.defineWeaponSets(a), e.defineSupportedActorTypes([
 			"character",
 			"npc",
@@ -8940,46 +8991,46 @@ function kg() {
 	})) : $("argonLegacy", "inactive", "Argon compatibility is disabled.") : $("argonLegacy", "inactive", "Argon Combat HUD is not active.");
 }
 // src/module/foundry/integrations/paper-doll-argon/panels.ts
-function Ag(e) {
-	let t = e.ARGON, { WFRPCombatItemButton: n } = bg(e);
+function Hg(e) {
+	let t = e.ARGON, { WFRPCombatItemButton: n } = Mg(e);
 	class r extends t.MAIN.ActionPanel {
 		get label() {
 			return "wfrp4e-compatibility-box.PaperDollArgon.Panel.QuickItems";
 		}
 		async _getButtons() {
-			return rm(this.actor).map((e) => new n({ item: e }));
+			return lm(this.actor).map((e) => new n({ item: e }));
 		}
 	}
 	return { PaperDollQuickItemsPanel: r };
 }
 // src/module/foundry/integrations/paper-doll-argon/report-bridge-error.ts
-function jg(e) {
+function Ug(e) {
 	return e instanceof Error ? e.message : String(e);
 }
-function Mg(e, n) {
-	hs(`${t}: ${e}. ${jg(n)}`, n);
+function Wg(e, n) {
+	ms(`${t}: ${e}. ${Ug(n)}`, n);
 }
-function Ng(e, t) {
-	e.catch((e) => Mg(t, e));
+function Gg(e, t) {
+	e.catch((e) => Wg(t, e));
 }
 // src/module/foundry/integrations/paper-doll-argon/register-integration.ts
-function Pg() {
+function Kg() {
 	return Y("paperDoll") && Y("argonCombatHud") && Y("paperDollArgonBridge");
 }
-function Fg(e, t) {
-	Pg() && pf(e) && im(t) && Ng(am(e), `could not synchronize Paper Doll slots with Argon for ${e.uuid}`);
+function qg(e, t) {
+	Kg() && yf(e) && um(t) && Gg(dm(e), `could not synchronize Paper Doll slots with Argon for ${e.uuid}`);
 }
-function Ig() {
-	U("fvtt-paper-doll-ui") && U("enhancedcombathud") && Pg() && (Hooks.on("argonInit", (e) => {
+function Jg() {
+	W("fvtt-paper-doll-ui") && W("enhancedcombathud") && Kg() && (Hooks.on("argonInit", (e) => {
 		if (!e || typeof e != "object" && typeof e != "function" || !("defineMainPanels" in e) || typeof e.defineMainPanels != "function") throw Error("Argon main panel registration API is unavailable.");
-		let { PaperDollQuickItemsPanel: t } = Ag(e);
+		let { PaperDollQuickItemsPanel: t } = Hg(e);
 		e.defineMainPanels([t]);
-	}), Hooks.on("updateActor", Fg));
+	}), Hooks.on("updateActor", qg));
 }
 // src/module/foundry/settings/conflicts/register.ts
-function Lg() {
+function Yg() {
 	Hooks.once("setup", () => {
-		game?.settings.register(e, kd, {
+		game?.settings.register(e, Fd, {
 			name: "Settings preset conflict choices",
 			hint: "Preferred sources for conflicting settings presets.",
 			scope: "world",
@@ -9007,16 +9058,16 @@ function Lg() {
 							default: !0
 						}],
 						rejectClose: !1
-					}) === "reset" && await Md.reset(), this;
+					}) === "reset" && await Rd.reset(), this;
 				}
 			}
 		});
 	});
 }
 // src/module/foundry/settings/presets/register.ts
-function Rg() {
-	Ss("presets"), Lg();
-	let t = Ku().filter(id);
+function Xg() {
+	Ss("presets"), Yg();
+	let t = Yu().filter(sd);
 	Hooks.once("setup", () => {
 		Cs("presets", "exportSettingsPreset", {
 			name: "Settings presets",
@@ -9027,17 +9078,17 @@ function Rg() {
 			type: class extends foundry.applications.api.ApplicationV2 {
 				async render() {
 					try {
-						await Sd();
+						await Td();
 					} catch (e) {
-						gd(e);
+						yd(e);
 					}
 					return this;
 				}
 			}
 		});
 		for (let n of t) {
-			let t = md(n);
-			game?.settings.register(e, hd(n), {
+			let t = _d(n);
+			game?.settings.register(e, vd(n), {
 				name: `Ignore ${t} setup prompts`,
 				hint: `Do not prompt when ${t} settings differ from the included preset. Uncheck to resume startup checks for all GMs in this world.`,
 				config: !1,
@@ -9046,7 +9097,7 @@ function Rg() {
 				type: Boolean
 			}), ["foundryvtt-simple-calendar-reborn", "simple-timekeeping"].includes(n.namespace) || Cs("presets", n.menuKey ?? `configureSettingsPreset-${n.namespace}`, {
 				name: `${t} settings preset`,
-				settingKey: hd(n),
+				settingKey: vd(n),
 				label: `Apply ${t} Preset`,
 				hint: `Apply only the settings included in Compatibility Box's ${t} preset.`,
 				icon: "fa-solid fa-gears",
@@ -9054,9 +9105,9 @@ function Rg() {
 				type: class extends foundry.applications.api.ApplicationV2 {
 					async render() {
 						try {
-							await _d(n);
+							await bd(n);
 						} catch (e) {
-							gd(e);
+							yd(e);
 						}
 						return this;
 					}
@@ -9065,19 +9116,19 @@ function Rg() {
 		}
 	}), Hooks.on("updateSetting", (e) => {
 		let n = e.key;
-		for (let e of t.filter((e) => e.watchSettings?.includes(n))) vd(e, !0).catch(gd);
+		for (let e of t.filter((e) => e.watchSettings?.includes(n))) xd(e, !0).catch(yd);
 	}), Hooks.once("ready", async () => {
 		for (let e of t) try {
-			await vd(e);
+			await xd(e);
 		} catch (e) {
-			gd(e);
+			yd(e);
 		}
 	});
 }
 // src/module/foundry/integrations/scene-packer/repair-mad-prefab-exclusions.ts
-var zg = /* @__PURE__ */ new WeakSet();
-function Bg(t) {
-	if (zg.has(t)) return !1;
+var Zg = /* @__PURE__ */ new WeakSet();
+function Qg(t) {
+	if (Zg.has(t)) return !1;
 	let n = t.Initialise, r = /* @__PURE__ */ new Set();
 	return t.Initialise = function(t, ...i) {
 		let a = t?.moduleName, o = a ? game?.modules.get(a) : void 0, s = t?.ignoredCompendiumPacks;
@@ -9087,28 +9138,28 @@ function Bg(t) {
 			...t,
 			ignoredCompendiumPacks: s.filter((e) => e !== c)
 		}, ...i));
-	}, zg.add(t), !0;
+	}, Zg.add(t), !0;
 }
 // src/module/foundry/integrations/scene-packer/register-integration.ts
-function Vg() {
-	U("scene-packer") ? game?.system.id === "wfrp4e" ? typeof ScenePacker > "u" || typeof ScenePacker.Initialise != "function" ? $("scenePacker", "unavailable", "Scene Packer is active but its initialization API is unavailable at init.") : Bm("scenePacker", () => Bg(ScenePacker), "Guard installed for unavailable MAD prefab exclusions.", {
+function $g() {
+	W("scene-packer") ? game?.system.id === "wfrp4e" ? typeof ScenePacker > "u" || typeof ScenePacker.Initialise != "function" ? $("scenePacker", "unavailable", "Scene Packer is active but its initialization API is unavailable at init.") : Km("scenePacker", () => Qg(ScenePacker), "Guard installed for unavailable MAD prefab exclusions.", {
 		status: "not-needed",
 		detail: "The exclusion guard was already installed."
 	}) : $("scenePacker", "inactive", "Requires a WFRP4e world.") : $("scenePacker", "inactive", "Scene Packer is not active.");
 }
 // src/module/foundry/integrations/fa-nexus/repair-forge-owner-detection.ts
-var Hg = /* @__PURE__ */ new WeakSet();
-function Ug(e, t) {
-	if (Hg.has(e)) return !1;
+var e_ = /* @__PURE__ */ new WeakSet();
+function t_(e, t) {
+	if (e_.has(e)) return !1;
 	let n = e._detectForgeAccountId;
 	return e._detectForgeAccountId = async function() {
 		let e = t();
 		return this.isRunningOnForge() && typeof e == "string" && /^[a-zA-Z0-9_-]+$/.test(e) && e !== "bazaar" ? (this.forgeAccountId = e, !0) : n.call(this);
-	}, Hg.add(e), !0;
+	}, e_.add(e), !0;
 }
 // src/module/foundry/integrations/fa-nexus/register-integration.ts
-async function Wg() {
-	if (!U("fa-nexus")) {
+async function n_() {
+	if (!W("fa-nexus")) {
 		$("forgeOwner", "inactive", "FA Nexus is not active.");
 		return;
 	}
@@ -9127,13 +9178,13 @@ async function Wg() {
 			t.src
 )).forgeIntegration;
 		if (typeof e?._detectForgeAccountId != "function" || typeof e.isRunningOnForge != "function") throw Error("FA Nexus Forge integration API is unavailable.");
-		Ug(e, () => ForgeAPI.lastStatus?.ownerUserId), $("forgeOwner", "applied", "Forge owner-metadata fallback installed on the loaded Nexus service.");
+		t_(e, () => ForgeAPI.lastStatus?.ownerUserId), $("forgeOwner", "applied", "Forge owner-metadata fallback installed on the loaded Nexus service.");
 	} catch (t) {
 		$("forgeOwner", "failed", t instanceof Error ? t.message : String(t)), console.error(`${e} | Could not install FA Nexus Forge compatibility.`, t);
 	}
 }
 // src/module/foundry/integrations/simple-quest/journal-theme.ts
-function Gg() {
+function r_() {
 	let e = /* @__PURE__ */ new WeakMap(), t = (t) => {
 		e.get(t)?.disconnect(), e.delete(t);
 	};
@@ -9159,8 +9210,8 @@ function Gg() {
 	}), Hooks.on("closeJournalEntrySheet", (e) => t(e));
 }
 // src/module/foundry/integrations/simple-quest/apply-template.ts
-var Kg = "https://source.unsplash.com/random", qg = "<div style=\"background:#9ca7a5;border-top:2px solid #252525;border-bottom:2px solid #252525;padding:0 0.5em\">\n<p><span style=\"color:#252525;text-transform:uppercase\"><strong>Lorem Ipsum</strong></span></p>\n<p><span style=\"color:#252525\">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Magni asperiores dicta vitae veritatis. Aut atque nobis voluptatem at alias, quam similique corrupti mollitia nihil laboriosam, consequuntur quibusdam ut, quos nesciunt.</span></p>\n</div>";
-function Jg(e) {
+var i_ = "https://source.unsplash.com/random", a_ = "<div style=\"background:#9ca7a5;border-top:2px solid #252525;border-bottom:2px solid #252525;padding:0 0.5em\">\n<p><span style=\"color:#252525;text-transform:uppercase\"><strong>Lorem Ipsum</strong></span></p>\n<p><span style=\"color:#252525\">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Magni asperiores dicta vitae veritatis. Aut atque nobis voluptatem at alias, quam similique corrupti mollitia nihil laboriosam, consequuntur quibusdam ut, quos nesciunt.</span></p>\n</div>";
+function o_(e) {
 	return new Promise((t, n) => {
 		let r = new e.applications.apps.FilePicker.implementation({
 			type: "image",
@@ -9171,22 +9222,22 @@ function Jg(e) {
 		}, Promise.resolve(r.browse()).catch(n);
 	});
 }
-async function Yg(e, t, n) {
+async function s_(e, t, n) {
 	await t.close({ force: !0 });
 	try {
-		let r = t.document.text?.content ?? "", i = new URL(e, document.baseURI).pathname.endsWith("/modules/simple-quest/templates/JournalTemplates/boxed-text.html") ? qg : await fetch(e).then((e) => {
+		let r = t.document.text?.content ?? "", i = new URL(e, document.baseURI).pathname.endsWith("/modules/simple-quest/templates/JournalTemplates/boxed-text.html") ? a_ : await fetch(e).then((e) => {
 			if (!e.ok) throw Error(`Simple Quest template request failed: ${e.status}`);
 			return e.text();
 		}), a = i.match(/https:\/\/source\.unsplash\.com\/random/g) ?? [], o = [];
-		for (let e of a) o.push(await Jg(n));
+		for (let e of a) o.push(await o_(n));
 		let s = 0;
-		i = i.replaceAll(Kg, () => o[s++] || Kg), await t.document.update({ "text.content": r + "\n" + i });
+		i = i.replaceAll(i_, () => o[s++] || i_), await t.document.update({ "text.content": r + "\n" + i });
 	} finally {
 		t.render(!0);
 	}
 }
 // src/module/foundry/integrations/simple-quest/template-dialog.ts
-var Xg = {
+var c_ = {
 	banner: "fad fa-scroll-old",
 	character: "fad fa-user",
 	"dynamic-columns": "fad fa-columns",
@@ -9200,7 +9251,7 @@ var Xg = {
 	wiki: "fad fa-book",
 	event: "fad fa-calendar"
 };
-async function Zg(e, t) {
+async function l_(e, t) {
 	let n = t.applications.apps.FilePicker.implementation, r = (await n.browse("data", "modules/simple-quest/templates/JournalTemplates")).files, i = [];
 	try {
 		i = (await n.browse("user", "modules/simple-quest/storage", { extensions: [".html"] })).files;
@@ -9212,8 +9263,8 @@ async function Zg(e, t) {
 		return {
 			action: r,
 			label: r.split("-").map((e) => e.charAt(0).toUpperCase() + e.slice(1)).join(" "),
-			icon: Xg[r] ?? "fad fa-file-invoice",
-			callback: () => Yg(n, e, t)
+			icon: c_[r] ?? "fad fa-file-invoice",
+			callback: () => s_(n, e, t)
 		};
 	});
 	(await new t.applications.api.DialogV2({
@@ -9224,27 +9275,31 @@ async function Zg(e, t) {
 	}).render({ force: !0 })).classList.add("simple-quest-dialog", "page-template-dialog");
 }
 // src/module/foundry/integrations/simple-quest/register-integration.ts
-var Qg = ["simpleQuestBox", "simpleQuestContent"];
-function $g() {
-	if (!U("simple-quest")) for (let e of Qg) $(e, "inactive", "Simple Quest is not active.");
-	else if (game?.system.id !== "wfrp4e") for (let e of Qg) $(e, "inactive", "Requires a WFRP4e world.");
-	else if (Gg(), !["5.3.0", "5.4.5"].includes(game.modules.get("simple-quest")?.version ?? "") || !["14.368", "14.369"].includes(game.version)) {
-		for (let e of Qg) $(e, "unsupported", "Requires SQ 5.3.0 or 5.4.5 on Foundry 14.368 or 14.369.");
+var u_ = ["simpleQuestBox", "simpleQuestContent"];
+function d_() {
+	if (!W("simple-quest")) for (let e of u_) $(e, "inactive", "Simple Quest is not active.");
+	else if (game?.system.id !== "wfrp4e") for (let e of u_) $(e, "inactive", "Requires a WFRP4e world.");
+	else if (r_(), ![
+		"5.3.0",
+		"5.4.5",
+		"5.4.7"
+	].includes(game.modules.get("simple-quest")?.version ?? "") || !["14.368", "14.369"].includes(game.version)) {
+		for (let e of u_) $(e, "unsupported", "Requires SQ 5.3.0, 5.4.5 or 5.4.7 on Foundry 14.368 or 14.369.");
 		console.warn(`${e} | Simple Quest page-template fixes skipped for unverified versions.`);
 	} else {
 		Hooks.on("getHeaderControlsJournalEntryPageHandlebarsSheet", (e, t) => {
 			let n = e;
 			if (!n?.document || !Array.isArray(t)) return;
 			let r = t.find((e) => e.class === "simple-quest-page-template");
-			r && typeof r.onClick == "function" && (r.onClick = () => Zg(n, foundry));
+			r && typeof r.onClick == "function" && (r.onClick = () => l_(n, foundry));
 		});
-		for (let e of Qg) $(e, "applied", "Replacement Page Template action registered for the supported versions.");
+		for (let e of u_) $(e, "applied", "Replacement Page Template action registered for the supported versions.");
 	}
 }
 // src/module/foundry/integrations/image-context/register-integration.ts
-var e_ = /* @__PURE__ */ new WeakSet(), t_ = "#token-hud .status-effects .effect-control[data-status-id], #token-hud .condition-effects .effect-control[data-status-id]";
-function n_() {
-	if (!U("image-context")) {
+var f_ = /* @__PURE__ */ new WeakSet(), p_ = "#token-hud .status-effects .effect-control[data-status-id], #token-hud .condition-effects .effect-control[data-status-id]";
+function m_() {
+	if (!W("image-context")) {
 		$("imageContext", "inactive", "Image Context is not active.");
 		return;
 	}
@@ -9256,17 +9311,17 @@ function n_() {
 		$("imageContext", "unavailable", "Image Context is active but its context-menu API is unavailable at init.");
 		return;
 	}
-	if (e_.has(ImageContext)) {
+	if (f_.has(ImageContext)) {
 		$("imageContext", "applied", "The token HUD condition exclusion is already installed.");
 		return;
 	}
 	let e = ImageContext.onContextMenu;
 	ImageContext.onContextMenu = function(t) {
-		if (!(t.target instanceof Element && t.target.closest(t_))) return e.call(this, t);
-	}, e_.add(ImageContext), $("imageContext", "applied", "Image menus are excluded only from WFRP token HUD condition controls.");
+		if (!(t.target instanceof Element && t.target.closest(p_))) return e.call(this, t);
+	}, f_.add(ImageContext), $("imageContext", "applied", "Image menus are excluded only from WFRP token HUD condition controls.");
 }
 // src/module/functions/patches/wfrp4e/migration-return-support.ts
-function r_(e) {
+function h_(e) {
 	if ([
 		"9.6.1",
 		"9.6.2",
@@ -9277,69 +9332,69 @@ function r_(e) {
 	return t && Number(t[1]) >= 10 ? "fixed" : "unknown";
 }
 // src/module/foundry/patches/wfrp4e/repair-data-model-migrations.ts
-var i_ = /* @__PURE__ */ new WeakSet();
-function a_(e) {
+var g_ = /* @__PURE__ */ new WeakSet();
+function __(e) {
 	let t = e.migrateData;
-	return typeof t != "function" || i_.has(e) ? !1 : (e.migrateData = function(e) {
+	return typeof t != "function" || g_.has(e) ? !1 : (e.migrateData = function(e) {
 		let n = t.call(this, e);
 		return n === void 0 ? e : n;
-	}, i_.add(e), !0);
+	}, g_.add(e), !0);
 }
-function o_() {
-	return game?.system.id !== "wfrp4e" || r_(game.system.version) !== "affected" ? 0 : [...Object.values(CONFIG.Actor.dataModels), ...Object.values(CONFIG.Item.dataModels)].reduce((e, t) => e + Number(a_(t)), 0);
+function v_() {
+	return game?.system.id !== "wfrp4e" || h_(game.system.version) !== "affected" ? 0 : [...Object.values(CONFIG.Actor.dataModels), ...Object.values(CONFIG.Item.dataModels)].reduce((e, t) => e + Number(__(t)), 0);
 }
 // src/module/foundry/patches/wfrp4e/repair-roll-modes.ts
-function s_() {
+function y_() {
 	let e = game?.wfrp4e?.config, t = CONFIG.ChatMessage.modes;
 	return !e || !t ? !1 : (e.rollModes = foundry.utils.deepClone(t), !0);
 }
 // src/module/functions/patches/wfrp4e/chat-card-references.ts
-function c_(e) {
+function b_(e) {
 	return typeof e == "object" && e ? e : {};
 }
-function l_(e) {
+function x_(e) {
 	return typeof e == "string" ? e : "";
 }
-function u_(e) {
-	let t = c_(e);
+function S_(e) {
+	let t = b_(e);
 	return {
 		kind: "speaker",
-		actor: l_(t.actor),
-		scene: l_(t.scene),
-		token: l_(t.token)
+		actor: x_(t.actor),
+		scene: x_(t.scene),
+		token: x_(t.token)
 	};
 }
-function d_(e) {
-	return u_(c_(c_(e).context).speaker);
+function C_(e) {
+	return S_(b_(b_(e).context).speaker);
 }
-function f_(e) {
+function w_(e) {
 	let t = e.system ?? {};
 	switch (e.type) {
-		case "test": return [d_(t.testData)];
+		case "test": return [C_(t.testData)];
 		case "opposed": {
-			let e = c_(t.opposedTestData);
-			return [d_(e.attackerTestData), d_(e.defenderTestData)];
+			let e = b_(t.opposedTestData);
+			return [C_(e.attackerTestData), C_(e.defenderTestData)];
 		}
 		case "magic": {
-			let e = c_(t.sourceData), n = [{
+			let e = b_(t.sourceData), n = [{
 				kind: "uuid",
-				uuid: l_(e.actor)
+				uuid: x_(e.actor)
 			}];
 			return e.test && n.push({
 				kind: "message",
-				id: l_(e.test),
+				id: x_(e.test),
 				required: !1
 			}), n;
 		}
 		case "handler": {
-			let e = c_(t.opposedData), n = [{
+			let e = b_(t.opposedData), n = [{
 				kind: "message",
-				id: l_(e.attackerMessageId),
+				id: x_(e.attackerMessageId),
 				required: !0
 			}];
-			return e.targetSpeakerData && n.push(u_(e.targetSpeakerData)), e.defenderMessageId && n.push({
+			return e.targetSpeakerData && n.push(S_(e.targetSpeakerData)), e.defenderMessageId && n.push({
 				kind: "message",
-				id: l_(e.defenderMessageId),
+				id: x_(e.defenderMessageId),
 				required: !0
 			}), n;
 		}
@@ -9347,7 +9402,7 @@ function f_(e) {
 	}
 }
 // src/module/foundry/patches/wfrp4e/chat-card-text.ts
-function p_(e) {
+function T_(e) {
 	let t = new DOMParser().parseFromString(e, "text/html").body;
 	for (let e of t.querySelectorAll("script, style, template, button, input, select, textarea, .chat-button, a[data-action], [role='button'], .dice-tooltip, .applied-breakdown, .secret:not(.revealed), [hidden], [aria-hidden='true']")) e.remove();
 	for (let e of t.querySelectorAll("img")) e.replaceWith(t.ownerDocument.createTextNode(e.alt ? ` ${e.alt} ` : ""));
@@ -9355,47 +9410,47 @@ function p_(e) {
 	for (let e of t.querySelectorAll("td, th")) e.append(t.ownerDocument.createTextNode(" "));
 	return (t.textContent ?? "").split("\n").map((e) => e.replace(/\s+/g, " ").trim()).filter(Boolean).join("\n");
 }
-function m_(e) {
+function E_(e) {
 	let t = document.createElement("p");
 	return t.textContent = e, t.style.whiteSpace = "pre-line", t;
 }
 // src/module/foundry/patches/wfrp4e/render-orphaned-chat-cards.ts
-var h_ = /* @__PURE__ */ new WeakSet();
-function g_(e) {
+var D_ = /* @__PURE__ */ new WeakSet();
+function O_(e) {
 	if (!game) return !1;
 	switch (e.kind) {
 		case "speaker": return e.scene && e.token ? !!game.scenes.get(e.scene)?.tokens.get(e.token)?.actor : !!(e.actor && game.actors.get(e.actor));
 		case "uuid": return !!(e.uuid && fromUuidSync(e.uuid)?.documentName === "Actor");
 		case "message": {
 			let t = game.messages.get(e.id);
-			return t ? t._source.type === "test" && f_(t._source).every(g_) : !e.required;
+			return t ? t._source.type === "test" && w_(t._source).every(O_) : !e.required;
 		}
 	}
 }
-async function __(e, t) {
-	let n = e.toObject(), r = e.visible && e.isContentVisible, i = r ? p_(n.content) : "", a = new foundry.documents.ChatMessage({
+async function k_(e, t) {
+	let n = e.toObject(), r = e.visible && e.isContentVisible, i = r ? T_(n.content) : "", a = new foundry.documents.ChatMessage({
 		...n,
 		type: "base",
 		system: {},
 		flags: {},
-		content: m_(i).outerHTML
+		content: E_(i).outerHTML
 	}), o = await a.renderHTML(t), s = o.querySelector(".message-content");
 	if (s) {
-		let e = r && a.isContentVisible ? i : p_(s.innerHTML);
-		s.replaceChildren(m_(e));
+		let e = r && a.isContentVisible ? i : T_(s.innerHTML);
+		s.replaceChildren(E_(e));
 	}
 	return o.addEventListener("contextmenu", (e) => e.stopPropagation(), { capture: !0 }), o;
 }
-function v_() {
+function A_() {
 	let e = CONFIG.ChatMessage.documentClass?.prototype;
-	if (!e || typeof e.renderHTML != "function" || h_.has(e)) return !1;
+	if (!e || typeof e.renderHTML != "function" || D_.has(e)) return !1;
 	let t = e.renderHTML;
 	return e.renderHTML = function(e) {
-		return f_(this._source).some((e) => !g_(e)) ? __(this, e) : t.call(this, e);
-	}, h_.add(e), !0;
+		return w_(this._source).some((e) => !O_(e)) ? k_(this, e) : t.call(this, e);
+	}, D_.add(e), !0;
 }
 // src/module/foundry/patches/wfrp4e/active-effect-schema.ts
-function y_(e) {
+function j_(e) {
 	let t = e.schema;
 	if (t.fields.changes) return !1;
 	let n = e.defineSchema;
@@ -9404,19 +9459,19 @@ function y_(e) {
 		return e.changes ||= foundry.data.ActiveEffectTypeDataModel.defineSchema().changes, e;
 	}, t.extendFields({ changes: foundry.data.ActiveEffectTypeDataModel.defineSchema().changes }), !0;
 }
-function b_() {
-	return Object.values(CONFIG.ActiveEffect?.dataModels ?? {}).reduce((e, t) => e + Number(y_(t)), 0);
+function M_() {
+	return Object.values(CONFIG.ActiveEffect?.dataModels ?? {}).reduce((e, t) => e + Number(j_(t)), 0);
 }
 // src/module/foundry/patches/wfrp4e/guard-actorless-token-ruler.ts
-var x_ = /* @__PURE__ */ new WeakSet(), S_ = /* @__PURE__ */ new WeakSet();
-function C_() {
+var N_ = /* @__PURE__ */ new WeakSet(), P_ = /* @__PURE__ */ new WeakSet();
+function F_() {
 	let e = CONFIG.Token?.rulerClass?.prototype, t = foundry.canvas?.placeables?.tokens?.TokenRuler?.prototype;
-	if (!e || !t || e === t || !Object.prototype.isPrototypeOf.call(t, e) || typeof e._getSegmentStyle != "function" || typeof t._getSegmentStyle != "function" || x_.has(e)) return !1;
+	if (!e || !t || e === t || !Object.prototype.isPrototypeOf.call(t, e) || typeof e._getSegmentStyle != "function" || typeof t._getSegmentStyle != "function" || N_.has(e)) return !1;
 	let n = e._getSegmentStyle, r = t._getSegmentStyle;
 	return e._getSegmentStyle = function(...e) {
 		if (this.token.actor) return n.apply(this, e);
-		if (!S_.has(this.token)) {
-			S_.add(this.token);
+		if (!P_.has(this.token)) {
+			P_.add(this.token);
 			let { uuid: e, actorId: t, actorLink: n } = this.token.document;
 			console.warn("WFRP4e Compatibility Box | Token has no actor; using the core ruler style.", {
 				tokenUuid: e,
@@ -9426,47 +9481,47 @@ function C_() {
 			});
 		}
 		return r.apply(this, e);
-	}, x_.add(e), !0;
+	}, N_.add(e), !0;
 }
 // src/module/foundry/patches/wfrp4e/official-compendiums.ts
-function w_(e, t) {
+function I_(e, t) {
 	return [...e.packs.entries()].flatMap(([n, r]) => {
 		let i = r.metadata?.packageName;
 		if (r.documentName !== t || !r.visible || !i) return [];
 		let a = e.modules.get(i);
-		return i === "wfrp4e" || a?.active && mm(i, a.authors ?? []) ? [{
+		return i === "wfrp4e" || a?.active && bm(i, a.authors ?? []) ? [{
 			key: n,
 			pack: r,
 			packageId: i
 		}] : [];
 	}).sort((e, t) => e.key.localeCompare(t.key));
 }
-function T_(e, t, n, r) {
-	let i = w_(e, t).filter(({ pack: e }) => e.index.has(n)), a = r?.pack?.split(".")[0] ?? hm(r?.flags ?? {}, r?._stats?.compendiumSource, new Set(i.map(({ packageId: e }) => e)));
+function L_(e, t, n, r) {
+	let i = I_(e, t).filter(({ pack: e }) => e.index.has(n)), a = r?.pack?.split(".")[0] ?? xm(r?.flags ?? {}, r?._stats?.compendiumSource, new Set(i.map(({ packageId: e }) => e)));
 	return i.sort((e, t) => Number(t.packageId === a) - Number(e.packageId === a));
 }
 // src/module/foundry/patches/wfrp4e/journal-compendium-links.ts
-var E_ = /^(Actor|Item|JournalEntry|RollTable|Scene|Macro|Playlist|Cards)\.([a-z\d]{16})((?:\.[a-z]+\.[a-z\d]{16})*)$/i, D_ = /* @__PURE__ */ new WeakSet();
-async function O_(e, t, n) {
+var R_ = /^(Actor|Item|JournalEntry|RollTable|Scene|Macro|Playlist|Cards)\.([a-z\d]{16})((?:\.[a-z]+\.[a-z\d]{16})*)$/i, z_ = /* @__PURE__ */ new WeakSet();
+async function B_(e, t, n) {
 	let r = t.relativeTo, i = r?.documentName === "JournalEntryPage" ? r.parent : r;
 	if (i?.documentName !== "JournalEntry") return null;
-	let [, a, o, s = ""] = E_.exec(n) ?? [];
+	let [, a, o, s = ""] = R_.exec(n) ?? [];
 	if (!a || !o) return null;
-	for (let { pack: t } of T_(e, a, o, i)) {
+	for (let { pack: t } of L_(e, a, o, i)) {
 		let e = await foundry.utils.fromUuid(t.getUuid(o) + s);
 		if (e && t.visible) return e;
 	}
 	return null;
 }
-function k_() {
+function V_() {
 	let e = CONFIG.ux?.TextEditor;
-	if (!e || typeof e._createContentLink != "function" || typeof e._embedContent != "function" || typeof e._parseEmbedConfig != "function" || typeof foundry.utils.fromUuid != "function" || D_.has(e)) return !1;
+	if (!e || typeof e._createContentLink != "function" || typeof e._embedContent != "function" || typeof e._parseEmbedConfig != "function" || typeof foundry.utils.fromUuid != "function" || z_.has(e)) return !1;
 	let t = e._createContentLink, n = e._embedContent;
 	return e._createContentLink = async function(e, n = {}) {
 		let r = await t.call(this, e, n);
 		if (!game || !r.matches("a.content-link.broken")) return r;
 		let [, i, a, o, s] = e;
-		return a ? (await O_(game, n, i === "UUID" ? a : `${i}.${a}`))?.toAnchor({
+		return a ? (await B_(game, n, i === "UUID" ? a : `${i}.${a}`))?.toAnchor({
 			name: s,
 			dataset: { hash: o }
 		}) ?? r : r;
@@ -9475,19 +9530,19 @@ function k_() {
 		if (!game || !i || !r?.matches("p.broken.content-embed")) return r;
 		let a = this._parseEmbedConfig(i, { relative: t.relativeTo });
 		if (!a.uuid) return r;
-		let o = await O_(game, t, a.uuid);
+		let o = await B_(game, t, a.uuid);
 		return o ? await o.toEmbed({
 			label: e.groups?.label,
 			...a,
 			uuid: o.uuid
 		}, t) ?? r : r;
-	}, D_.add(e), !0;
+	}, z_.add(e), !0;
 }
 // src/module/foundry/patches/wfrp4e/map-pin-compendium-links.ts
-var A_ = /* @__PURE__ */ new WeakSet();
-function j_() {
+var H_ = /* @__PURE__ */ new WeakSet();
+function U_() {
 	let t = CONFIG.Note?.documentClass?.prototype, n = CONFIG.Note?.objectClass?.prototype;
-	if (!t || !n || A_.has(t) || typeof foundry.utils.fromUuid != "function") return !1;
+	if (!t || !n || H_.has(t) || typeof foundry.utils.fromUuid != "function") return !1;
 	let r = Object.getOwnPropertyDescriptor(t, "entry"), i = n._draw;
 	if (!r?.get || typeof i != "function") return !1;
 	let a = r.get, o = /* @__PURE__ */ new WeakMap(), s = /* @__PURE__ */ new Map();
@@ -9498,7 +9553,7 @@ function j_() {
 	async function l(e) {
 		o.delete(e);
 		let { entryId: t, pageId: n } = e;
-		if (game && t && !a.call(e)) for (let { pack: r } of T_(game, "JournalEntry", t, e.parent)) {
+		if (game && t && !a.call(e)) for (let { pack: r } of L_(game, "JournalEntry", t, e.parent)) {
 			let i = await c(r.getUuid(t));
 			if (e.entryId !== t || e.pageId !== n) return;
 			if (i?.pages && r.visible && (!n || i.pages.get(n))) {
@@ -9531,25 +9586,25 @@ function j_() {
 		n && typeof n == "object" && ("entryId" in n || "pageId" in n) && t.object?.draw().catch((t) => {
 			console.error(`${e} | Could not redraw the updated map pin.`, t);
 		});
-	}), A_.add(t), !0;
+	}), H_.add(t), !0;
 }
 // src/module/foundry/patches/wfrp4e/roll-table-compendium-lookup.ts
-var M_ = /* @__PURE__ */ new Set([
+var W_ = /* @__PURE__ */ new Set([
 	"menu",
 	"scatter",
 	"hitloc"
-]), N_ = ["flags.wfrp4e.key", "flags.wfrp4e.column"], P_ = /* @__PURE__ */ new WeakSet(), F_ = /* @__PURE__ */ new WeakMap();
-function I_(e) {
-	let t = F_.get(e);
-	return t || (t = e.getIndex({ fields: N_ }).finally(() => F_.delete(e)), F_.set(e, t)), t;
+]), G_ = ["flags.wfrp4e.key", "flags.wfrp4e.column"], K_ = /* @__PURE__ */ new WeakSet(), q_ = /* @__PURE__ */ new WeakMap();
+function J_(e) {
+	let t = q_.get(e);
+	return t || (t = e.getIndex({ fields: G_ }).finally(() => q_.delete(e)), q_.set(e, t)), t;
 }
-function L_(e, t, n) {
+function Y_(e, t, n) {
 	return e.settings.get("wfrp4e", "tableSettings")?.[n ? `${t}-${n}` : t]?.split(",").filter(Boolean) ?? [];
 }
-function R_(e) {
+function X_(e) {
 	return e.getFlag("wfrp4e", "column");
 }
-function z_(e, t, n) {
+function Z_(e, t, n) {
 	let r = e.find((e) => (n(e) || null) === (t || null));
 	if (r) return [r];
 	if (t) return [];
@@ -9560,15 +9615,15 @@ function z_(e, t, n) {
 	}
 	return [...i.values()];
 }
-function B_(e) {
+function Q_(e) {
 	let t = e[0];
 	return t && e.length > 1 ? {
 		name: t.name.split("-")[0].trim(),
 		columns: e
 	} : t;
 }
-function V_(e, t, n, r) {
-	let i = L_(e, n, r), a = i.length > 1 ? i.map((t) => e.tables.get(t)) : [], o = a.includes(void 0);
+function $_(e, t, n, r) {
+	let i = Y_(e, n, r), a = i.length > 1 ? i.map((t) => e.tables.get(t)) : [], o = a.includes(void 0);
 	if (!o) return {
 		stale: o,
 		table: t.findTable(n, r)
@@ -9576,50 +9631,50 @@ function V_(e, t, n, r) {
 	let s = a.filter((e) => e !== void 0);
 	return {
 		stale: o,
-		table: B_(z_(s.length ? s : [...e.tables].filter((e) => e.getFlag("wfrp4e", "key") === n), r, R_))
+		table: Q_(Z_(s.length ? s : [...e.tables].filter((e) => e.getFlag("wfrp4e", "key") === n), r, X_))
 	};
 }
-async function H_(e, t, n) {
-	let r = w_(e, "RollTable").sort((e, t) => Number(t.packageId === "wfrp4e-core") - Number(e.packageId === "wfrp4e-core")), i = (await Promise.all(r.map(async ({ pack: e }) => ({
+async function ev(e, t, n) {
+	let r = I_(e, "RollTable").sort((e, t) => Number(t.packageId === "wfrp4e-core") - Number(e.packageId === "wfrp4e-core")), i = (await Promise.all(r.map(async ({ pack: e }) => ({
 		pack: e,
-		index: await I_(e)
+		index: await J_(e)
 	})))).filter(({ pack: e }) => e.visible).map(({ pack: e, index: t }) => [...t].map((t) => ({
 		pack: e,
 		id: t._id,
 		name: t.name,
 		key: t.flags?.wfrp4e?.key,
 		column: t.flags?.wfrp4e?.column
-	}))), a = L_(e, t, n), o = a.length ? a : n ? L_(e, t, null) : [];
+	}))), a = Y_(e, t, n), o = a.length ? a : n ? Y_(e, t, null) : [];
 	if (o.length) {
 		let e = i.flat(), t = o.flatMap((t) => {
 			let r = e.find((e) => e.id === t && (!n || a.length > 0 || e.column === n));
 			return r ? [r] : [];
-		}), r = n && t.length > 1 ? z_(t, n, (e) => e.column) : t;
+		}), r = n && t.length > 1 ? Z_(t, n, (e) => e.column) : t;
 		if (r.length) return r;
 	}
 	for (let e of i) {
-		let r = z_(e.filter((e) => e.key === t), n, (e) => e.column);
+		let r = Z_(e.filter((e) => e.key === t), n, (e) => e.column);
 		if (r.length) return r;
 	}
 	return [];
 }
-function U_() {
+function tv() {
 	let e = game?.wfrp4e?.tables;
-	if (!e || P_.has(e) || typeof e.formatChatRoll != "function" || typeof e.findTable != "function" || typeof e.generalizeTable != "function" || typeof foundry.utils.fromUuid != "function") return !1;
+	if (!e || K_.has(e) || typeof e.formatChatRoll != "function" || typeof e.findTable != "function" || typeof e.generalizeTable != "function" || typeof foundry.utils.fromUuid != "function") return !1;
 	let t = e.formatChatRoll;
 	e.formatChatRoll = async function(e, n, r) {
 		if (!game) return t.call(this, e, n, r);
 		let i = this.generalizeTable(e);
-		if (M_.has(i)) return t.call(this, e, n, r);
-		let a = game, o = V_(a, this, i, r);
+		if (W_.has(i)) return t.call(this, e, n, r);
+		let a = game, o = $_(a, this, i, r);
 		if (o.table && !o.stale) return t.call(this, e, n, r);
-		let s = o.table ? [] : await H_(a, i, r), c = B_((await Promise.all(s.map(async ({ pack: e, id: t }) => {
+		let s = o.table ? [] : await ev(a, i, r), c = Q_((await Promise.all(s.map(async ({ pack: e, id: t }) => {
 			if (!e.visible) return null;
 			let n = await foundry.utils.fromUuid(e.getUuid(t));
 			return e.visible ? n : null;
 		}))).filter((e) => e !== null));
 		if (!c && !o.stale) return t.call(this, e, n, r);
-		let l = V_(a, this, i, r).table ?? c, u = Object.create(this);
+		let l = $_(a, this, i, r).table ?? c, u = Object.create(this);
 		return u.findTable = (e, t) => e === i && (t ?? null) === (r ?? null) ? l : this.findTable(e, t), t.call(u, e, n, r);
 	};
 	let n = CONFIG.TextEditor?.enrichers.find(({ pattern: e }) => e.source.startsWith("@Table\\["));
@@ -9628,7 +9683,7 @@ function U_() {
 		n.enricher = async function(n, r) {
 			let [i, a] = n[1]?.split(",") ?? [];
 			if (!game || !i || n[2]) return t.call(this, n, r);
-			let o = e.generalizeTable(i), s = V_(game, e, o, null).table, c = s || M_.has(o) ? [] : await H_(game, o, null), l = s?.name ?? (c.length > 1 ? c[0]?.name.split("-")[0]?.trim() : c[0]?.name) ?? i, u = document.createElement("a");
+			let o = e.generalizeTable(i), s = $_(game, e, o, null).table, c = s || W_.has(o) ? [] : await ev(game, o, null), l = s?.name ?? (c.length > 1 ? c[0]?.name.split("-")[0]?.trim() : c[0]?.name) ?? i, u = document.createElement("a");
 			u.className = "action-link", Object.assign(u.dataset, {
 				action: "clickTable",
 				table: i,
@@ -9638,29 +9693,33 @@ function U_() {
 			return d.className = "fas fa-list", u.append(d, l), u;
 		};
 	}
-	return P_.add(e), !0;
+	return K_.add(e), !0;
 }
 // src/module/foundry/patches/wfrp4e/dual-wielder-cleanup.ts
-function W_(e) {
+function nv(e) {
 	return typeof e == "object" && !!e;
 }
-var G_ = /* @__PURE__ */ new WeakSet(), K_ = ["10.0.3", "10.1.2"];
-function q_() {
-	if (!game || !K_.includes(game.system.version)) return !1;
+var rv = /* @__PURE__ */ new WeakSet(), iv = [
+	"10.0.3",
+	"10.1.2",
+	"10.2.0"
+];
+function av() {
+	if (!game || !iv.includes(game.system.version)) return !1;
 	let e = CONFIG.Actor.documentClass;
 	if (typeof e != "function") return !1;
 	let t = e.prototype;
-	if (!W_(t) || typeof t.getScripts != "function") return !1;
+	if (!nv(t) || typeof t.getScripts != "function") return !1;
 	let n = t;
-	if (G_.has(n)) return !1;
+	if (rv.has(n)) return !1;
 	let r = n.getScripts;
 	return n.getScripts = function(e, ...t) {
 		let n = r.call(this, e, ...t);
 		return e === "startTurn" ? n.filter((e) => !(e.context?.effect?.statuses.has("dualwielder") && /^this\.effect\.delete\(\);?$/.test(e.script.trim()))) : n;
-	}, G_.add(n), !0;
+	}, rv.add(n), !0;
 }
 // src/module/foundry/patches/wfrp4e/apply-compatibility-patches.ts
-function J_() {
+function ov() {
 	if (game?.system.id !== "wfrp4e") {
 		for (let e of [
 			"rollModes",
@@ -9675,62 +9734,62 @@ function J_() {
 		]) $(e, "inactive", "Requires a WFRP4e world.");
 		return;
 	}
-	Bm("rollModes", s_, "WFRP received an independent copy of core roll modes.", {
+	Km("rollModes", y_, "WFRP received an independent copy of core roll modes.", {
 		status: "unavailable",
 		detail: "WFRP configuration or core Chat Message roll modes are unavailable."
 	});
-	let e = r_(game.system.version);
-	e === "fixed" ? $("migrationReturns", "not-needed", "WFRP 10.0.0+ returns migrated data natively; no wrapper installed.") : e === "unknown" ? $("migrationReturns", "unsupported", "Migration fallback is verified only for WFRP 9.6.1–9.6.4; inspect this version.") : Bm("migrationReturns", o_, "Fallback installed for WFRP 9.6.1–9.6.4 Actor/Item migration returns.", {
+	let e = h_(game.system.version);
+	e === "fixed" ? $("migrationReturns", "not-needed", "WFRP 10.0.0+ returns migrated data natively; no wrapper installed.") : e === "unknown" ? $("migrationReturns", "unsupported", "Migration fallback is verified only for WFRP 9.6.1–9.6.4; inspect this version.") : Km("migrationReturns", v_, "Fallback installed for WFRP 9.6.1–9.6.4 Actor/Item migration returns.", {
 		status: "unavailable",
 		detail: "No callable Actor/Item migration methods were available."
-	}), Object.keys(CONFIG.ActiveEffect?.dataModels ?? {}).length ? Bm("effectSchema", b_, "Missing changes fields supplied using Foundry's schema factory.", {
+	}), Object.keys(CONFIG.ActiveEffect?.dataModels ?? {}).length ? Km("effectSchema", M_, "Missing changes fields supplied using Foundry's schema factory.", {
 		status: "not-needed",
 		detail: "All registered effect models already define changes."
-	}) : $("effectSchema", "unavailable", "Active Effect data-model registry is unavailable or empty."), Bm("orphanedChat", v_, "Text fallback installed for chat cards with missing actor/token references.", {
+	}) : $("effectSchema", "unavailable", "Active Effect data-model registry is unavailable or empty."), Km("orphanedChat", A_, "Text fallback installed for chat cards with missing actor/token references.", {
 		status: "unavailable",
 		detail: "The chat document renderer is unavailable."
-	}), Bm("journalCompendiumLinks", k_, "Compendium fallback installed for missing journal links and embeds.", {
+	}), Km("journalCompendiumLinks", V_, "Compendium fallback installed for missing journal links and embeds.", {
 		status: "unavailable",
 		detail: "Foundry's text enrichment or UUID resolution API is unavailable."
-	}), Bm("mapPinCompendiumLinks", j_, "Compendium fallback installed for map pins with missing world journals.", {
+	}), Km("mapPinCompendiumLinks", U_, "Compendium fallback installed for map pins with missing world journals.", {
 		status: "unavailable",
 		detail: "Foundry's map note or UUID resolution API is unavailable."
-	}), Bm("rollTableCompendiumLookup", U_, "Compendium fallback installed for WFRP chat table rolls.", {
+	}), Km("rollTableCompendiumLookup", tv, "Compendium fallback installed for WFRP chat table rolls.", {
 		status: "unavailable",
 		detail: "WFRP's chat table or Foundry's UUID resolution API is unavailable."
 	});
 	let t = CONFIG.Token?.rulerClass?.prototype === foundry.canvas?.placeables?.tokens?.TokenRuler?.prototype;
-	Bm("actorlessRuler", C_, "Core-style fallback installed for tokens without actors.", {
+	Km("actorlessRuler", F_, "Core-style fallback installed for tokens without actors.", {
 		status: t && CONFIG.Token?.rulerClass ? "not-needed" : "unavailable",
 		detail: t && CONFIG.Token?.rulerClass ? "The world uses Foundry's core ruler." : "The expected WFRP/core ruler methods are unavailable."
-	}), K_.includes(game.system.version) ? Bm("dualWielder", q_, "Duplicate status deletion filtered; the unique GM retains turn-start cleanup.", {
+	}), iv.includes(game.system.version) ? Km("dualWielder", av, "Duplicate status deletion filtered; the unique GM retains turn-start cleanup.", {
 		status: "unavailable",
 		detail: "Actor script collection is unavailable."
-	}) : $("dualWielder", "unsupported", "Cleanup is verified for WFRP 10.0.3 and 10.1.2; inspect this version before enabling.");
+	}) : $("dualWielder", "unsupported", "Cleanup is verified for WFRP 10.0.3, 10.1.2 and 10.2.0; inspect this version before enabling.");
 }
 // src/module/wfrp/folders/hooks.ts
-var Y_, X_ = !1, Z_ = !1;
-function Q_() {
-	game?.ready && game.user?.isActiveGM && (X_ ? Z_ = !0 : (clearTimeout(Y_), Y_ = setTimeout(() => {
-		$_();
+var sv, cv = !1, lv = !1;
+function uv() {
+	game?.ready && game.user?.isActiveGM && (cv ? lv = !0 : (clearTimeout(sv), sv = setTimeout(() => {
+		dv();
 	}, 1e3)));
 }
-async function $_() {
-	if (game?.ready && game.user?.isActiveGM && !X_) {
-		X_ = !0, Z_ = !1;
+async function dv() {
+	if (game?.ready && game.user?.isActiveGM && !cv) {
+		cv = !0, lv = !1;
 		try {
-			await Om();
+			await Pm();
 		} catch (e) {
 			console.error(`${t}: WFRP folder cleanup failed.`, e), ui?.notifications?.error(`${t}: WFRP cleanup failed and may be incomplete. See the console for details.`, {
 				console: !1,
 				permanent: !0
 			});
 		} finally {
-			X_ = !1, Z_ && Q_();
+			cv = !1, lv && uv();
 		}
 	}
 }
-function ev() {
+function fv() {
 	for (let e of [
 		"Folder",
 		"Actor",
@@ -9747,15 +9806,15 @@ function ev() {
 		"delete"
 	]) Hooks.on(`${t}${e}`, (e) => {
 		let t = e;
-		!t.pack && !t.parent && Q_();
+		!t.pack && !t.parent && uv();
 	});
 	Hooks.on("updateSetting", (e) => {
 		let t = e;
-		(t.key === "core.compendiumConfiguration" || t.key?.startsWith("wfrp4e-compatibility-box.keepWfrp")) && Q_();
-	}), Hooks.on("updateUser", Q_), Hooks.on("userConnected", Q_), Hooks.once("ready", Q_);
+		(t.key === "core.compendiumConfiguration" || t.key?.startsWith("wfrp4e-compatibility-box.keepWfrp")) && uv();
+	}), Hooks.on("updateUser", uv), Hooks.on("userConnected", uv), Hooks.once("ready", uv);
 }
 // src/module/functions/imported-content/folders.ts
-function tv(e, t, n, r) {
+function pv(e, t, n, r) {
 	let i = new Map(e.map((e) => [e.id, e])), a = /* @__PURE__ */ new Map(), o = /* @__PURE__ */ new Set();
 	function s(e) {
 		if (e === null) return [];
@@ -9792,21 +9851,21 @@ function tv(e, t, n, r) {
 	};
 }
 // src/module/functions/imported-content/source.ts
-function nv(e, t) {
+function mv(e, t) {
 	return typeof e == "string" && e.startsWith(`Compendium.${t}.`);
 }
-function rv(e, t) {
+function hv(e, t) {
 	let n = e._stats?.compendiumSource;
-	if (n?.startsWith("Compendium.")) return nv(n, t);
+	if (n?.startsWith("Compendium.")) return mv(n, t);
 	let r = e.flags?.core;
-	return nv(r?.sourceId, t);
+	return mv(r?.sourceId, t);
 }
 // src/module/foundry/imported-content/settings.ts
-var iv = "keepImportedContentTidy";
-function av(t) {
-	game?.settings.register(e, iv, {
-		name: `${e}.Settings.ImportedContent.${iv}.Name`,
-		hint: `${e}.Settings.ImportedContent.${iv}.Hint`,
+var gv = "keepImportedContentTidy";
+function _v(t) {
+	game?.settings.register(e, gv, {
+		name: `${e}.Settings.ImportedContent.${gv}.Name`,
+		hint: `${e}.Settings.ImportedContent.${gv}.Hint`,
 		config: !1,
 		default: !1,
 		onChange: t,
@@ -9815,30 +9874,30 @@ function av(t) {
 	});
 }
 // src/module/foundry/imported-content/tidy.ts
-var ov = "importedContentRoot";
-function sv(e) {
+var vv = "importedContentRoot";
+function yv(e) {
 	return e;
 }
-function cv(e) {
+function bv(e) {
 	return e?.ready === !0 && e.user?.isGM === !0 && e.user.isActiveGM === !0 && e.settings.get("wfrp4e-compatibility-box", "keepImportedContentTidy") === !0;
 }
-function lv(e) {
-	return e.flags?.[n]?.[ov] === !0;
+function xv(e) {
+	return e.flags?.[n]?.[vv] === !0;
 }
-async function uv(e, t) {
+async function Sv(e, t) {
 	let n = t?.id ?? null;
 	if ((e.folder?.id ?? null) !== n && (await e.update({ folder: n }), (e.folder?.id ?? null) !== n)) throw Error(`Could not move ${e.name}.`);
 }
-async function dv(e, t) {
-	let r = (sv(e).collections.get(t)?.contents ?? []).filter((e) => !e.pack && !e.parent), i = new Map(r.map((e) => [e.id, e])), a = r.map((e) => ({
+async function Cv(e, t) {
+	let r = (yv(e).collections.get(t)?.contents ?? []).filter((e) => !e.pack && !e.parent), i = new Map(r.map((e) => [e.id, e])), a = r.map((e) => ({
 		id: e.id,
 		folderId: e.folder?.id ?? null,
-		imported: rv(e, n)
+		imported: hv(e, n)
 	}));
 	if (!a.some((e) => e.imported)) return;
-	let o = [...sv(e).folders].filter((e) => e.type === t), s = o.filter(lv), c = s.find((e) => !e.folder) ?? s[0];
-	c?.folder && await uv(c, null);
-	let l = CONST.FOLDER_MAX_DEPTH, u = tv(o, a, c?.id, l);
+	let o = [...yv(e).folders].filter((e) => e.type === t), s = o.filter(xv), c = s.find((e) => !e.folder) ?? s[0];
+	c?.folder && await Sv(c, null);
+	let l = CONST.FOLDER_MAX_DEPTH, u = pv(o, a, c?.id, l);
 	if (!u.branches.size && !u.documents.length) return;
 	async function d(e) {
 		let n = await CONFIG.Folder.documentClass.create({
@@ -9851,7 +9910,7 @@ async function dv(e, t) {
 	let f = c ?? await d({
 		name: "Drowsy's WFRP4e Compatibility Box",
 		sorting: "a",
-		flags: { "wfrp4e-compatibility-box": { [ov]: !0 } }
+		flags: { "wfrp4e-compatibility-box": { [vv]: !0 } }
 	});
 	async function p(e) {
 		let t = f, n = Math.min(e.length, l - 1);
@@ -9866,69 +9925,69 @@ async function dv(e, t) {
 		}
 		return t;
 	}
-	for (let [e, t] of u.branches) await uv(e, await p(t));
-	for (let { id: e, path: t } of u.documents) await uv(i.get(e), await p(t));
+	for (let [e, t] of u.branches) await Sv(e, await p(t));
+	for (let { id: e, path: t } of u.documents) await Sv(i.get(e), await p(t));
 }
-async function fv() {
+async function wv() {
 	let e = game;
-	e && cv(e) && await fm(e, async () => {
-		if (cv(e)) for (let t of CONST.FOLDER_DOCUMENT_TYPES) t !== "Compendium" && await dv(e, t);
+	e && bv(e) && await vm(e, async () => {
+		if (bv(e)) for (let t of CONST.FOLDER_DOCUMENT_TYPES) t !== "Compendium" && await Cv(e, t);
 	});
 }
 // src/module/hooks/imported-content.ts
-function pv(e) {
+function Tv(e) {
 	return typeof e == "object" && !!e && !Array.isArray(e);
 }
-var mv, hv = !1, gv = !1;
-function _v() {
-	cv(game) && (hv ? gv = !0 : (clearTimeout(mv), mv = setTimeout(() => void vv(), 1e3)));
+var Ev, Dv = !1, Ov = !1;
+function kv() {
+	bv(game) && (Dv ? Ov = !0 : (clearTimeout(Ev), Ev = setTimeout(() => void Av(), 1e3)));
 }
-async function vv() {
-	hv = !0, gv = !1;
+async function Av() {
+	Dv = !0, Ov = !1;
 	try {
-		await fv();
+		await wv();
 	} catch (e) {
 		console.error(`${r}: Imported content cleanup failed.`, e), ui?.notifications?.error(`${r}: Imported content cleanup failed. See the console for details.`, {
 			permanent: !0,
 			console: !1
 		});
 	} finally {
-		hv = !1, gv && _v();
+		Dv = !1, Ov && kv();
 	}
 }
-function yv(e) {
+function jv(e) {
 	let t = e;
-	!t.pack && !t.parent && rv(t, "wfrp4e-compatibility-box") && _v();
+	!t.pack && !t.parent && hv(t, "wfrp4e-compatibility-box") && kv();
 }
-function bv() {
-	Hooks.once("setup", () => av(_v)), Hooks.once("ready", _v), Hooks.on("userConnected", _v), Hooks.on("updateUser", _v);
-	for (let e of CONST.FOLDER_DOCUMENT_TYPES) e !== "Compendium" && (Hooks.on(`create${e}`, yv), Hooks.on(`update${e}`, (e, t) => {
-		Object.hasOwn(t, "folder") && yv(e);
+function Mv() {
+	Hooks.once("setup", () => _v(kv)), Hooks.once("ready", kv), Hooks.on("userConnected", kv), Hooks.on("updateUser", kv);
+	for (let e of CONST.FOLDER_DOCUMENT_TYPES) e !== "Compendium" && (Hooks.on(`create${e}`, jv), Hooks.on(`update${e}`, (e, t) => {
+		Object.hasOwn(t, "folder") && jv(e);
 	}));
 	Hooks.on("updateFolder", (e, t) => {
 		let n = e;
-		n.type !== "Compendium" && !n.pack && Object.hasOwn(t, "folder") && _v();
+		n.type !== "Compendium" && !n.pack && Object.hasOwn(t, "folder") && kv();
 	}), Hooks.on("deleteFolder", (e) => {
 		let t = e;
-		t.type !== "Compendium" && !t.pack && _v();
+		t.type !== "Compendium" && !t.pack && kv();
 	}), Hooks.on("preImportAdventure", (e, t, n, r) => {
 		let i = e, a = n, o = r;
-		if (nv(i.uuid, "wfrp4e-compatibility-box")) for (let e of CONST.FOLDER_DOCUMENT_TYPES) for (let t of [...a[e] ?? [], ...o[e] ?? []]) {
+		if (mv(i.uuid, "wfrp4e-compatibility-box")) for (let e of CONST.FOLDER_DOCUMENT_TYPES) for (let t of [...a[e] ?? [], ...o[e] ?? []]) {
 			let e = t._stats;
 			t._stats = {
-				...pv(e) ? e : {},
+				...Tv(e) ? e : {},
 				compendiumSource: i.uuid
 			};
 		}
-	}), Hooks.on("importAdventure", _v);
+	}), Hooks.on("importAdventure", kv);
 }
 // src/module/hooks/register-module-hooks.ts
-function xv() {
-	qs(), Km(), Hooks.once("setup", () => ym(Q_)), ev(), bv(), Hooks.once("canvasInit", () => au("canvasInit")), Hooks.once("ready", () => au("ready")), Hooks.once("init", () => {
-		J_(), qh(), ql(), Nc(), Yl(), Gc(), Rl(), Vg(), Vm("forgeOwner", Wg()), $g(), n_(), Jm(), xh(), kg(), Jp(), Ig(), Rg();
+function Nv() {
+	qs(), Qm(), Hooks.once("setup", () => Tm(uv)), fv(), Mv(), Hooks.once("canvasInit", () => cu("canvasInit")), Hooks.once("ready", () => cu("ready")), Hooks.once("init", () => {
+		ov(), ag(), ql(), Nc(), Yl(), Gc(), Rl(), $g(), qm("forgeOwner", n_()), d_(), m_(), eh(), Nh(), Vg(), em(), Jg(), Xg();
 	});
 }
 // src/module/init/index.ts
-xv();
+Nv();
 
 //# sourceMappingURL=wfrp4e-compatibility-box.mjs.map
